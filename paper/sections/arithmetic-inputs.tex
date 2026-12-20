@@ -1,0 +1,61 @@
+\section{The arithmetic inputs}
+
+The previous section is a relative result. We now state exactly which external arithmetic inputs turn it into classification algorithms.
+
+\subsection{Height and primary finiteness}
+
+The height input is supplied by an effective plane-curve height theorem of the type recorded in \cite{AlpogeAnonymousClaude2026}; its independent proof artifact and verification record are tracked separately in \cite{Project11MordellProof2026}. The theorem must be available over the presented number field and must return a correct bound for every point on the chosen absolutely irreducible affine model. A reference to a bound without a field and model transport is not enough: the proof uses the bound after the birational changes in \cref{lem:effective-curve-decomposition}.
+
+For an elliptic curve $E/K$, define
+\[
+ \Sha(E/K)=\ker\left(H^1(K,E)\longrightarrow\prod_v H^1(K_v,E)\right).
+\]
+The primary stability input is
+\[
+ \forall E/K\ \exists p\text{ prime}:\quad \Sha(E/K)[p^\infty]\text{ is finite}.
+\]
+The quantifier order matters. The algorithm does not know $p$ or the exponent at which the primary group stabilises. The independent Lean record cited for this input distinguishes a challenge statement from its solution and comparator; the challenge file alone is not used as a proof of $(S)$. The current repository therefore exposes $(S)$ as the explicit \texttt{ShaPrimaryStability} contract and does not import that external record into the theorem assembly \cite{ShaAVVerification2026}.
+
+\begin{prop}[Dovetailed rank computation]
+Assume $\Shyp$. A rank algorithm can be obtained by dovetailing the computation of $p$-Selmer groups over rational primes $p$ and levels $j\ge1$ with an enumeration of $K$-points on $E$.
+\end{prop}
+
+\begin{proof}
+For each pair $(p,j)$, effective descent computes the finite group $\Sel_{p^j}(E/K)$ and its size. Let
+\[
+ s_{p,j}=\log_p\#\Sel_{p^j}(E/K).
+\]
+The exact sequence for the Selmer group gives
+\[
+ s_{p,j}=jr+\log_p\#E(K)[p^j]+\log_p\#\Sha(E/K)[p^j],
+\]
+where $r=\rank E(K)$. Consequently the finite differences
+\[
+ u_{p,j}=s_{p,j+1}-s_{p,j}
+\]
+are at least $r$ and equal $r$ for all sufficiently large $j$ whenever $\Sha(E/K)[p^\infty]$ is finite, after the torsion contribution has stabilised.
+
+In parallel, enumerate independent points and obtain lower bounds for $r$. For a candidate $(p,j)$, enumerate the soluble $2$-Selmer classes and let $M$ be their number. The exact count satisfies
+\[
+ M\le 2^r\#E(K)[2].
+\]
+If the current lower bound and the finite-difference upper bound agree, and the enumeration reaches
+\[
+ M\ge 2^{u_{p,j}}\#E(K)[2],
+\]
+then $M=2^r\#E(K)[2]$ and all $2$-Selmer classes have been accounted for. The point search and the Selmer searches are interleaved, so the branch terminates for the prime guaranteed by $\Shyp$. If no such prime exists, no termination claim is made.
+\end{proof}
+
+\subsection{Classification under the inputs}
+
+\begin{thm}
+Assume $\Hhyp$ and $\Shyp$. Every finite system of polynomial equations in two variables over a presented number field has a uniform classification algorithm.
+\end{thm}
+
+\begin{proof}
+Replace the finite system by its common locally closed zero locus, retaining inequations as open conditions. Apply the effective curve decomposition lemma. The exceptional $K$-points are checked directly.
+
+On a genus at least two component, use $\Hhyp$ to obtain a finite height box and enumerate all points in it. On a genus-one component, use $\Shyp$ and the preceding proposition to compute a Mordell--Weil generating set, then apply the genus-one classification proposition. On a genus-zero component, first test conic solubility. If there is no $K$-point, return the empty component; if there is one, use it to identify the conic with $\PP^1$ and apply the parameter analysis in the next section. The output is complete because the decomposition is a disjoint union and every branch has a complete point or parameter certificate.
+
+For a common zero locus in $n$ variables of geometric dimension at most one, use the same decomposition in $\A^n$. The curve maps and their finite exceptional sets are computed by elimination, and the field algorithms depend only on the resulting curve data. The proof never uses that the ambient affine space has dimension two except in the input encoding of the plane oracle.
+\end{proof}

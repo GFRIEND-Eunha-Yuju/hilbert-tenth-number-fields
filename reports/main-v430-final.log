@@ -1,0 +1,3 @@
+'HilbertTenth.theorem43_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertTenth.theorem53_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertTenth.theorem72_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,17 @@
+# Local build products
+paper/build/
+paper/*.aux
+paper/*.bbl
+paper/*.bcf
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.synctex.gz
+lean/.lake/
+lean/**/*.olean
+lean/**/*.ilean
+lean/**/*.log
+.DS_Store

@@ -1,0 +1,59 @@
+\section{Formalisation status and reproducibility}
+
+The formalisation follows the Nero scientific-writing contract: definitions expose the objects consumed by each proof, assumptions are named at the point where they enter, and the manuscript distinguishes proved statements, external inputs and assembly lemmas. The repository contains the source PDF checksum, the revised manuscript, the Lean source, build logs, the proof-dependency inventory and the independent review record.
+
+\subsection{Lean interfaces}
+
+The file \texttt{lean/HilbertTenth/Foundations.lean} defines:
+\begin{itemize}[leftmargin=2em]
+\item \texttt{NumberFieldPresentation}, with a field presentation name and module-finite number-field condition;
+\item \texttt{PlaneEquation} and its evaluation and solution-set definitions;
+\item \texttt{CurveInput}, \texttt{HeightOracle}, \texttt{EllipticCurveInput} and \texttt{RankOracle};
+\item \texttt{ParameterDescription} and \texttt{ClassificationOutput}, including finite indexed lists without a hidden decidable-equality assumption;
+\item \texttt{Theorem43Data}, \texttt{Theorem53Data} and \texttt{Theorem72Data}, whose fields are explicit bridge contracts;
+\item the composition theorem \texttt{theorem43\_relative} and the two conditional assembly theorems \texttt{theorem53\_conditional} and \texttt{theorem72\_conditional}.
+\end{itemize}
+
+The theorem fields for the geometric decomposition, Selmer computation, height theorem, primary stability and unit equations are data in the corresponding structures. They are therefore visible assumptions. In particular, \texttt{ShaPrimaryStability} exposes a prime, a Selmer-slope function and an eventual equality with the rank; it does not assert the Tate--Shafarevich theorem internally. The Lean code does not introduce a project-specific axiom and does not use \texttt{sorry} or \texttt{admit}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{p{0.28\textwidth}p{0.28\textwidth}p{0.34\textwidth}}
+\toprule
+Manuscript result & Lean status & Boundary \ \\
+\midrule
+Definition of $\Dtwo$, $\Dplus$ and classifications & Structures and definitions compile & Machine encodings are abstracted to semantic contracts. \\
+Lemma 2.1 and Lemma 2.3 & Documented proof and external algorithm contracts & Elimination, normalisation and local lifting libraries are not formalised here. \\
+Propositions 3.3 and 3.4 & Proof in manuscript; interfaces named in data structures & Faltings, effective Selmer and descent are external inputs. \\
+Theorem 4.3 & Conditional assembly theorem compiles & The geometric reductions are not represented as executable Lean programs. \\
+Proposition 5.1 and Theorem 5.3 & Conditional statement and assembly interface compile & $\Hhyp$, $\Shyp$ and the bridge to classical $\Sha$ are external. \\
+Sections 6 and 7 & Proofs and residue contracts in manuscript & Effective $S$-unit, conic and number-field algorithms are cited inputs. \\
+\bottomrule
+\end{tabular}
+\caption{Correspondence between the manuscript and the current Lean development.}
+\label{tab:formalization}
+\end{table}
+
+\subsection{Build evidence}
+
+The reproducible build was run on the host \texttt{ZhangLabCQMU-3} using Lean 4.30.0 and the cached mathlib revision \texttt{c5ea00351c28e24afc9f0f84379aa41082b1188f}. The direct command was
+\begin{verbatim}
+LEAN_PATH=<cached mathlib and dependency paths> \\
+  lean -R . -o HilbertTenth/Foundations.olean \\
+  HilbertTenth/Foundations.lean
+LEAN_PATH=<cached mathlib and dependency paths> \\
+  lean -R . -o Main.olean Main.lean
+\end{verbatim}
+The first command succeeds with one unused-field warning for the subring parameter in the abstract assembly interface. The second command prints
+\begin{verbatim}
+HilbertTenth.theorem43_relative:
+  [propext, Classical.choice, Quot.sound]
+HilbertTenth.theorem53_conditional:
+  [propext, Classical.choice, Quot.sound]
+HilbertTenth.theorem72_conditional:
+  [propext, Classical.choice, Quot.sound]
+\end{verbatim}
+These are the standard logical axioms used by Lean and Mathlib. They are not evidence that the external arithmetic inputs have been proved in this repository.
+
+The historical plane-curve modules copied from the earlier project are retained as an archive and are not imported by the current number-field entry point. Their prior clean rebuild is recorded separately because it used a different Lean toolchain and a different mathematical scope.

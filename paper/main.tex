@@ -1,0 +1,81 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,array,longtable,enumitem}
+\usepackage[margin=30mm,top=28mm,bottom=30mm,headheight=14pt]{geometry}
+\usepackage{xcolor,xurl,fancyhdr}
+\definecolor{ink}{HTML}{193B56}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\usepackage[nameinlink,capitalise,noabbrev]{cleveref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{ex}[thm]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[thm]{Remark}
+\crefname{thm}{Theorem}{Theorems}
+\crefname{lem}{Lemma}{Lemmas}
+\crefname{prop}{Proposition}{Propositions}
+\crefname{cor}{Corollary}{Corollaries}
+\crefname{defn}{Definition}{Definitions}
+\crefname{ex}{Example}{Examples}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\Sel}{\mathop{\mathrm{Sel}}}
+\newcommand{\Jac}{\mathop{\mathrm{Jac}}}
+\newcommand{\rank}{\mathop{\mathrm{rank}}}
+\newcommand{\height}{\mathop{\mathrm{height}}}
+\newcommand{\Spec}{\mathop{\mathrm{Spec}}}
+\newcommand{\Sol}{\mathop{\mathrm{Sol}}}
+\newcommand{\Inf}{\mathop{\mathrm{Inf}}}
+\newcommand{\Dtwo}{D_2}
+\newcommand{\Dplus}{D_2^+}
+\newcommand{\Hhyp}{\mathrm{(H)}}
+\newcommand{\Shyp}{\mathrm{(S)}}
+\newcommand{\Turing}{\equiv_{\mathrm T}}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Norm}{N}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\Pic}{Pic}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape Taoyu Zhu}
+\fancyhead[R]{\small\itshape Hilbert's tenth problem in two variables}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.7em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\title{\bfseries Hilbert's Tenth Problem in Two Variables\\[2pt]\large Number Fields and Finitely Generated Subrings}
+\author{Taoyu Zhu}
+\date{20 December 2026}
+\hypersetup{pdftitle={Hilbert's Tenth Problem in Two Variables: Number Fields and Finitely Generated Subrings},pdfauthor={Taoyu Zhu},pdfsubject={Conditional relative computability for Diophantine equations}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study uniform procedures for deciding and classifying solutions of polynomial equations in two variables over number fields and finitely generated subrings. The central reduction is conditional only where the arithmetic inputs are conditional: existence on arbitrary plane curves is uniformly equivalent to the pair consisting of elliptic-curve rank computation and effective height bounds, while classification over number fields uses a height algorithm together with a primary finiteness input for Tate--Shafarevich groups. For finitely generated subrings, effective unit equations replace the rank input on genus-one pieces. We give complete reduction proofs at the level of explicit algorithm contracts, isolate every external theorem, and record a Lean formalisation of the contracts and assembly lemmas.
+\end{abstract}
+\section*{AI Disclosure}
+The author developed the problem statement and the mathematical scope. OpenAI's ChatGPT and collaborating Codex agents assisted with source auditing, proof exposition, the Lean interfaces and reproducibility files. The formalisation repository is available at \url{https://github.com/GFRIEND-Eunha-Yuju/hilbert-tenth-number-fields}.
+\tableofcontents
+\input{sections/introduction}
+\input{sections/curves}
+\input{sections/existence}
+\input{sections/classification}
+\input{sections/arithmetic-inputs}
+\input{sections/integral-values}
+\input{sections/subrings}
+\input{sections/formalization}
+\input{sections/discussion}
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}

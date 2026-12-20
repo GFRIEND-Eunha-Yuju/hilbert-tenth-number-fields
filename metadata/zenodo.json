@@ -1,0 +1,28 @@
+{
+  "upload_type": "software",
+  "title": "Hilbert's Tenth Problem in Two Variables: Number Fields and Finitely Generated Subrings",
+  "description": "Revised manuscript and Lean formalization of conditional relative computability and classification algorithms for polynomial equations in two variables over number fields and finitely generated subrings. The Lean project formally checks semantic contracts and conditional assembly lemmas; deep arithmetic inputs remain explicit external assumptions.",
+  "creators": [
+    {
+      "name": "Zhu, Taoyu"
+    }
+  ],
+  "publication_date": "2026-12-20",
+  "version": "0.1.0",
+  "license": "MIT",
+  "keywords": [
+    "Hilbert's tenth problem",
+    "Diophantine equations",
+    "number fields",
+    "elliptic curves",
+    "Lean",
+    "formalization"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/GFRIEND-Eunha-Yuju/hilbert-tenth-number-fields/releases/tag/v0.1.0",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ]
+}

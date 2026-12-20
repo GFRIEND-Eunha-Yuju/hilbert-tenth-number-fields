@@ -1,0 +1,48 @@
+\section{Introduction}
+
+The equation $x^2+y^2=1$ already separates existence from classification. Over $\Q$, it has infinitely many points. If the denominators of $x$ and $y$ are supported at the prime $3$, the only points are $(\pm1,0)$ and $(0,\pm1)$. If denominators supported at $5$ are allowed, the points corresponding to
+\[
+ x+iy=i^a\eta^b,
+ \qquad 0\leq a<4,\quad b\in\Z,
+ \qquad \eta=\frac{3+4i}{5},
+\]
+form an infinite family. The difference is controlled by the factorisation of the allowed primes in $\Z[i]$. The purpose of this paper is to make the same distinction algorithmic for arbitrary equations and for arbitrary number fields.
+
+Let $K$ be a number field presented by an irreducible polynomial over $\Q$ and a power basis. A finitely generated unital subring will be presented by finitely many algebraic generators in a common number field. All uniformity statements below refer to these presentations. We write $K[X,Y]$ for the polynomial ring in two variables and use $K$-points of a locally closed $K$-scheme through an explicit affine or projective chart.
+
+\begin{defn}
+For $F\in K[X,Y]$, the problem $\Dtwo(K)$ asks whether $F(x,y)=0$ for some $(x,y)\in K^2$. The restricted problem $\Dplus(K)$ takes as input a smooth geometrically integral affine plane curve whose smooth projective model has positive genus and asks the same existence question. A classification procedure returns either a complete finite list, including the empty list, or a certificate of infinitude together with a point and a finite description of all points.
+\end{defn}
+
+A finite description may use a rational parameter with finitely many excluded values, finitely many local congruence conditions, or a finitely generated group with integer exponents. Parameters need not be unique. The word ``algorithm'' means a terminating procedure on inputs satisfying the stated contract; it does not assert a practical complexity bound.
+
+\subsection{Main results}
+
+Write $\operatorname{Rank}(K)$ for the task of computing $\rank E(K)$ for an elliptic curve $E/K$. Write $\operatorname{Height}(K)$ for the task that, given an absolutely irreducible affine plane curve of geometric genus at least two, returns an integer bounding the absolute logarithmic heights of both coordinates of every $K$-point. The returned integer is only required to be correct; the reduction must work with any correct answer.
+
+\begin{thm}[Relative equivalence]
+Uniformly in a presented number field,
+\[
+ \Dtwo(K)\Turing \Dplus(K)\Turing
+ \bigl(\operatorname{Rank}(K),\operatorname{Height}(K)\bigr).
+\]
+The same equivalence holds when the curve problem includes any finite family of clopen local tests at finite places. The statement is a relative computability result and contains no conjectural arithmetic input.
+\end{thm}
+
+The proof is split into three reductions. Smooth positive-genus queries are a special case of arbitrary plane queries. A $\Dplus$ oracle decides the existence of points on genus-one torsors arising in descent and therefore computes ranks. The same oracle produces a height bound by deleting finitely many bad fibres and repeatedly querying the remaining curve. Conversely, a rank algorithm handles genus one, a height algorithm handles genus at least two, and effective conic arithmetic handles genus zero.
+
+\begin{defn}[Arithmetic inputs]
+The height hypothesis $\Hhyp$ is the assertion that $\operatorname{Height}(K)$ has a uniform algorithm over presented number fields. The stability hypothesis $\Shyp$ is the assertion that for every elliptic curve $E/K$ there is a rational prime $p$ for which $\Sha(E/K)[p^\infty]$ is finite. No prime or bound is supplied to the algorithm; it searches primes and Selmer levels in dovetailed fashion.
+\end{defn}
+
+\begin{thm}[Number-field classification]
+Assume $\Hhyp$ and $\Shyp$. There is a uniform algorithm that classifies the common $K$-solutions of every finite system of polynomial equations in two variables. The same conclusion holds for a finite system in any number of variables whose common affine zero locus over $\overline K$ has dimension at most one.
+\end{thm}
+
+\begin{thm}[Finitely generated subrings]
+Assume $\Hhyp$. Let $A\subset K$ be a finitely generated unital subring of a number field. There is a uniform algorithm that classifies the common solutions of every finite system in two variables over $A$. This includes $\Z$, rings of integers and rings of $S$-integers. The genus-one branch uses effective $S$-unit equations and does not call a rank algorithm.
+\end{thm}
+
+\subsection{Formalisation scope}
+
+The manuscript separates semantic contracts from their implementations. The Lean development in the accompanying repository defines number-field presentations, plane equations, local curve contracts, height and rank oracle contracts, finite classifications and the composition theorem for the three reductions. Its assembly lemmas compile without `sorry`, `admit` or project-specific axioms. The implementation of the geometric decomposition, the Selmer computation, the effective height theorem and the $S$-unit theorem remains an external input in the present development. This distinction is part of the mathematical statement: a compiled interface theorem is not a formal proof of an external arithmetic theorem.

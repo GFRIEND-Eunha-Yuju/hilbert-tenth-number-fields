@@ -1,0 +1,49 @@
+\section{Curves, finite sets and local tests}
+
+We first describe the finite data that make the geometric reductions effective. The discussion is deliberately explicit because the later algorithms rely on the distinction between a curve, its normalisation and the original affine piece.
+
+\subsection{Effective presentations and decomposition}
+
+An affine input is a finite list of polynomial equations together with a finite list of inequations. Gröbner-basis computations over a presented number field decide radical membership, dimension and the equations of the reduced closure. A rational map is represented by finitely many charts, coordinate fractions and denominator guards. A proposed inverse is checked by substitution after clearing denominators. Thus a map and its inverse are finite certificates rather than informal references to a birational equivalence.
+
+\begin{lem}[Effective curve decomposition]\label{lem:effective-curve-decomposition}
+Let $V\subset\A^n_K$ be a locally closed set whose geometric dimension is at most one. One can compute a finite set $E\subset V(K)$ and finitely many smooth projective geometrically integral curves $C_i/K$, finite subsets $B_i\subset C_i(\overline K)$, and explicit isomorphisms
+\[
+ \phi_i:C_i\setminus B_i\longrightarrow U_i\subset V
+\]
+onto disjoint locally closed pieces such that
+\[
+ V(K)=E\;\sqcup\;\bigsqcup_i \phi_i\bigl((C_i\setminus B_i)(K)\bigr).
+\]
+The genus of every $C_i$ is computable.
+\end{lem}
+
+\begin{proof}
+Compute the reduced geometric components after passing to a finite normal extension $L/K$ that splits the finite coefficient data. The extension and its Galois action are found by enumerating defining polynomials and checking the resulting factorisation and descent identities. A component moved by the Galois group cannot contain a $K$-point away from its intersections with its conjugates: a $K$-point lies on every conjugate component, hence belongs to the finite intersection set. Record those intersections, all isolated points, the singular locus and the boundary of the original locally closed set in $E$.
+
+A component fixed by the full Galois group descends to $K$. In a fixed monomial order, the reduced Gröbner basis is unique, so equality with every conjugate is a finite coefficient test. For each retained curve component, choose a nonconstant function in its function field. The primitive element theorem gives a finite plane model after shrinking by finitely many points. Enumerate the model and the chart maps simultaneously; coverage, disjointness and inverse identities are verified by elimination, so a correct tuple is eventually found.
+
+Normalise the plane model by the standard finite birational normalisation procedure. If the reduced model is singular, blow up the reduced singular locus. On a chart with centre ideal $(f_1,\ldots,f_m)$ and $f_i\neq0$, the new coordinate ring is obtained by adjoining the fractions $f_j/f_i$ and saturating the chart equation. Each nontrivial blow-up strictly enlarges the subring inside the finite normalisation. The quotient of the normalisation by the original one-dimensional structure sheaf has finite length, so this process stops. In characteristic zero, a regular curve is smooth. The projective Hilbert polynomial then gives the genus. The inverse images of the deleted affine points and points at infinity form $B_i$.
+
+The singular and boundary points were recorded before normalisation, so a $K$-point that does not lift to a $K$-point of the normalisation is still tested through the finite set $E$. This is the step that prevents singular rational points from being lost.
+\end{proof}
+
+\subsection{Local tests}
+
+At a finite place $v$ of $K$, let $\mathcal O_v$ be the valuation ring and $\mathfrak p_v$ its maximal ideal. A local test consists of a morphism $C\to\PP^m$ and a Boolean condition on primitive coordinate tuples modulo $\mathfrak p_v^r$, up to multiplication by a common unit. We allow finitely many places and finite Boolean combinations.
+
+\begin{lem}[Local stability]\label{lem:local-stability}
+For a smooth projective $K$-variety, a finite Boolean combination of the local tests above is clopen in the local topology. On a projective curve, one can compute a depth $b$ such that every residue box of depth at least $b$ has a constant test value. Emptiness of the intersection of the test with the local points is semidecidable; a nonempty box is accepted only after a local-point certificate, such as a smooth Hensel lift, has been found.
+\end{lem}
+
+\begin{proof}
+The reduction map from a projective integral model over $\mathcal O_v$ to its finite residue scheme is continuous. A condition on primitive coordinates modulo $\mathfrak p_v^r$ is a union of residue balls, hence is open and closed. Finite Boolean combinations preserve this property. A rational map on a smooth projective curve extends across a pole after cancelling the minimum valuation of its coordinates, so finitely many charts suffice.
+
+To compute a stability depth, cover the curve by the chosen charts and enumerate residue levels. On each residue class, either the defining equations have no solution modulo a level, or a Jacobian minor becomes a unit and Hensel's lemma supplies a stable lift. If neither certificate is available, refine the box. Compactness of the projective local curve implies that finitely many stable boxes cover it. The search therefore terminates at a common depth $b$.
+
+The equation check is kept separate from the test check. A shallow residue class may satisfy the congruence defining the equation without containing a genuine local point; for example, a singular residue class can persist to several levels without a Hensel lift. Thus a marked box is accepted only with an actual local solution certificate, and a box with a proved empty reduction is discarded.
+\end{proof}
+
+\begin{remark}
+The finite exceptional set in the decomposition lemma is not absorbed into the local-box argument. Every exceptional point is substituted into the original equations and local conditions directly.
+\end{remark}

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the manuscript and the accompanying Lean formalization."
+title: "Hilbert's Tenth Problem in Two Variables: Number Fields and Finitely Generated Subrings"
+authors:
+  - family-names: Zhu
+    given-names: Taoyu
+type: software
+version: "0.1.0"
+date-released: 2026-12-20
+license: MIT
+repository-code: "https://github.com/GFRIEND-Eunha-Yuju/hilbert-tenth-number-fields"
+abstract: >-
+  Conditional relative computability and classification algorithms for polynomial equations in
+  two variables over number fields and finitely generated subrings, with an auditable Lean
+  formalization of the semantic contracts and assembly lemmas.
+keywords:
+  - Hilbert's tenth problem
+  - Diophantine equations
+  - number fields
+  - elliptic curves
+  - Tate-Shafarevich groups
+  - Lean
+  - formalization

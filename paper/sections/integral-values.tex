@@ -1,0 +1,67 @@
+\section{Integral values on a curve}
+
+Let $A\subset K$ be a finitely generated unital subring. The main extra condition is that selected regular functions on a curve take values in $A$. We first reduce the condition away from finitely many places to integrality and then analyse the remaining genus-one and genus-zero cases.
+
+\subsection{A finite set of places controls the poles}
+
+\begin{lem}[Pole reduction]
+Let $C/K$ be a smooth projective curve and let $f\in K(C)$ be nonconstant. There is a finite set of places $T$ of $K$ and a finite set of points $D$ containing the poles of $f$ such that, outside $T$, the condition $f(P)\in\mathcal O_{K,T}$ is equivalent to a finite family of local integrality conditions on $P$ and on the coordinate functions of an explicit affine map from $C\setminus D$.
+\end{lem}
+
+\begin{proof}
+Let $D$ be the polar divisor of $f$. The morphism $C\setminus D\to\A^1$ is finite. Hence every coordinate function on an affine chart of $C\setminus D$ is integral over $K[f]$ and satisfies a monic relation whose coefficients have denominators at only finitely many places. Enlarge $T$ to contain those places, the places of bad reduction of the chart and the places needed for the local equations. At every place outside $T$, integrality of $f(P)$ implies integrality of the chart coordinates. Conversely, the original affine coordinates are regular functions of the integral chart coordinates, so their integrality can be checked by the same finite list of relations. The points in $D$ are tested separately.
+
+To choose $f$ with the desired pole support, take a general $K$-linear combination of the prescribed functions. The bad combinations form finitely many proper linear subspaces because the polar divisors are finite. Since $K$ is infinite, an element outside their union exists and is found by enumeration. The construction over a splitting field uses the ramification indices to transport the finite set of places back to $K$.
+\end{proof}
+
+\subsection{Genus one and unit equations}
+
+\begin{prop}[Genus-one integral values]
+On a smooth genus-one curve, the condition that a nonconstant coordinate lie in $\mathcal O_{K,T}$ is reducible to finitely many effective $S$-unit equations together with finite local tests. Consequently it is uniformly classifiable using the effective $S$-unit theorem of Gyory--Yu and its later effective formulation \cite{GyoryYu2006,Gyory2019} and does not require a rank algorithm.
+\end{prop}
+
+\begin{proof}
+Use the pole-reduction lemma and pass to a fixed finite extension in which the relevant poles split. For a genus-one function, the divisor of poles has degree at least one. A relation between the coordinate functions gives, after clearing the finite set of denominators, an equation of the form
+\[
+ U+V=1,
+ \qquad U,V\in\mathcal O_{L,W}^{\times},
+\]
+where $L/K$ and $W$ are effective and fixed by the input. The effective $S$-unit theorem gives a finite list of solutions, with a finite description when the equation is parameterised by a free unit group.
+
+Every exceptional branch is retained: a vanishing denominator, a repeated pole, a zero coordinate or a point in the deleted set is sent to the finite exceptional list and checked in the original equation. Candidates found over $L$ are filtered by the Galois descent equations and then substituted back into the original $K$-curve. Thus no extension point is silently promoted to a $K$-point.
+\end{proof}
+
+\subsection{Genus zero and the conic branch}
+
+\begin{prop}[Genus-zero integral values]
+Let $C/K$ be a smooth projective genus-zero curve with a finite set of local integrality tests. There is an effective classification procedure. It first decides whether $C(K)$ is empty. If it is nonempty, it chooses a $K$-point and identifies $C$ with $\PP^1_K$; the remaining conditions are reduced to linear congruences and $S$-unit or norm-one $S$-unit conditions.
+\end{prop}
+
+\begin{proof}
+A genus-zero curve need not be $K$-isomorphic to $\PP^1$. Run the effective conic solubility test first. If it is negative, return the empty set. If it is positive, use the found point to compute a $K$-parameter $t$ on $\PP^1$.
+
+If the relevant function has one pole, it is a polynomial in $t$ and the integrality conditions are ordinary $S$-integrality plus finitely many residue tests. If it has two split poles, choose a coordinate $u$ carrying them to $0$ and $\infty$; the conditions become $u\in\mathcal O_{K,T}^{\times}$ with local restrictions. If the two poles are conjugate over a quadratic extension $L/K$, use
+\[
+ u=\frac{t-\alpha}{t-\sigma\alpha}.
+\]
+For a $K$-point, $\sigma(u)=u^{-1}$, so the parameter group is
+\[
+ \ker\bigl(\Norm_{L/K}:\mathcal O_{L,T_L}^{\times}\to\mathcal O_{K,T}^{\times}\bigr).
+\]
+With three or more poles, remove one pole and use the finite $S$-unit equation produced by the divisor relation. All unit groups have effective finite presentations by the number-field unit and class-group algorithms.
+
+Write a candidate as $u=\zeta\prod_j\gamma_j^{n_j}$. At the finitely many places in $T$, pull back the local tests to the $u$-line. If $q=\ord_w(u)$ is outside a finite interval, the reduction is $0$ or $\infty$ and the test is constant. For the finitely many remaining values of $q$, the residue condition is a Boolean combination of linear congruences in the exponent vector $(n_j)$. Presburger arithmetic decides the resulting set. It also decides whether the allowed exponent set is finite and, if infinite, provides an unbounded direction from which a witness is enumerated.
+\end{proof}
+
+\begin{ex}[The Gaussian circle]
+For $x^2+y^2=1$, put $u=x+iy$. Then $u^{-1}=x-iy$, and
+\[
+ x=\frac{u+u^{-1}}2,\qquad y=\frac{u-u^{-1}}{2i}.
+\]
+Over $\Z[1/p]$, the point condition is equivalent to $u\in\Z[i,1/p]^{\times}$ and $\Norm_{\Q(i)/\Q}(u)=1$. The prime $3$ is inert, so its exponent is zero and only the four Gaussian units remain. Since $5=(2+i)(2-i)$, the norm-one condition gives
+\[
+ u=i^a\left(\frac{2+i}{2-i}\right)^b
+   =i^a\left(\frac{3+4i}{5}\right)^b,
+\]
+with $0\le a<4$ and $b\in\Z$. A further congruence modulo $3$ imposes $a-b\equiv0\pmod4$.
+\end{ex}

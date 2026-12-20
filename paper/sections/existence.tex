@@ -1,0 +1,67 @@
+\section{What a bivariate existence test computes}
+
+This section proves the two reductions from a smooth positive-genus existence oracle to the arithmetic tasks used later. The constructions keep the input in two variables.
+
+\subsection{Deleting fibres without adding a variable}
+
+Let $G(X,Y)\in K[X,Y]$ be an absolutely irreducible equation and let $a_1,\ldots,a_s$ be the abscissas of the finitely many fibres that meet the singular or exceptional locus. Choose a polynomial $h_0(X)$ vanishing at exactly those abscissas, with distinct minimal polynomials as factors. Choose $c\in K$ so that $h_0$ and $G(X,c)$ are coprime. Such a $c$ exists because only finitely many horizontal choices make a common factor possible.
+
+\begin{lem}[Fibre deletion]
+With $h_0$ and $c$ as above, define
+\[
+ G^*(X,Z)=G\bigl(X,c+h_0(X)Z\bigr).
+\]
+Then $G^*=0$ has no point over a root of $h_0$, and away from those fibres the maps
+\[
+ (x,y)\longmapsto \left(x,\frac{y-c}{h_0(x)}\right),
+ \qquad
+ (x,z)\longmapsto (x,c+h_0(x)z)
+\]
+are inverse isomorphisms between the original curve with the selected fibres removed and the new affine curve.
+\end{lem}
+
+\begin{proof}
+The first assertion follows from $h_0(x)=0$ and $G(x,c)\neq0$. Since $h_0$ and $G(X,c)$ are coprime, there are $A,B\in K[X]$ with
+\[
+ A(X)h_0(X)+B(X)G(X,c)=1.
+\]
+Modulo $G^*$, the second term is zero after setting $Z=0$, so $A(X)h_0(X)=1$ on the relevant coordinate ring. Hence $h_0$ is invertible there, and the two displayed maps are regular and inverse. The construction preserves geometric integrality and the smooth projective model because it is an isomorphism on the open curve.
+\end{proof}
+
+\subsection{Height from the existence oracle}
+
+\begin{prop}
+The task $\operatorname{Height}(K)$ reduces to $\Dplus(K)$. The same oracle decides whether a smooth projective geometrically integral curve of positive genus has a $K$-point.
+\end{prop}
+
+\begin{proof}
+Start with an absolutely irreducible affine plane curve of genus at least two. Use \cref{lem:effective-curve-decomposition} in the plane and record all fibres through singular, boundary or deleted points. Their $K$-points are finite and are computed directly. Apply the fibre-deletion lemma to the remaining open curve; every query is smooth, geometrically integral, affine and of positive genus.
+
+If a query has a positive answer, enumerate $K^2$ in the fixed power-basis encoding until a point appears. Delete the complete vertical fibre through its abscissa by multiplying $h_0$ by $X-a$. The remaining open curve is again an admissible query. The process terminates because the original smooth projective curve has only finitely many $K$-points by Faltings' theorem \cite{Faltings1983}; every positive answer removes at least one new point. When the oracle returns negative, all remaining points are in the recorded finite fibres or have already been found. Their heights have a maximum, which is computed by increasing rational upper approximations to the exact height values. The empty list receives bound $1$.
+
+For a projective curve, first compute a birational plane model and inverse maps on cofinite opens. The finite complement is tested separately. The same fibre-deletion construction handles the open part, and the exceptional points are added to the final height bound. Genus one is included in the existence assertion because a projective genus-one curve has a point exactly when one of its affine models has a point after the finite exceptional set has been tested.
+\end{proof}
+
+\subsection{Rank from the existence oracle}
+
+Fix an elliptic curve $E/K$ and an integer $m\ge2$. Effective descent computes the finite Selmer group $\Sel_m(E/K)$, labels its elements by torsors $C_\xi$, and constructs a smooth projective genus-one model for each torsor \cite{PoonenSelmer2002}. The standard exact sequence is
+\[
+ 0\longrightarrow E(K)/mE(K)\longrightarrow \Sel_m(E/K)
+ \longrightarrow \Sha(E/K)[m]\longrightarrow0.
+\]
+
+\begin{prop}
+The task $\operatorname{Rank}(K)$ reduces to $\Dplus(K)$.
+\end{prop}
+
+\begin{proof}
+For every $\xi\in\Sel_m(E/K)$, use the explicit descent model and its affine charts. A torsor has a $K$-point exactly when its labelled class is zero in $H^1(K,E)$; equivalently, its $K$-points can be found by the $\Dplus$ query followed by enumeration on a positive answer. The existence oracle therefore counts the soluble labelled Selmer classes.
+
+For $m=2$, the soluble classes are exactly the image of $E(K)/2E(K)$. If $r=\rank E(K)$, then
+\[
+ \#(E(K)/2E(K))=2^r\#E(K)[2].
+\]
+The torsion subgroup and its $2$-torsion are computed by standard number-field elliptic-curve arithmetic. Thus the number of soluble Selmer labels determines $r$ by taking the base-two logarithm after division by $\#E(K)[2]$. The computation is finite and does not use the finiteness of $\Sha(E/K)$.
+
+The torsor may initially be projective. Choose a finite affine cover and query an admissible smooth positive-genus affine chart; if the point lies in the finite complement, test that complement directly. Hence the oracle is used only on inputs satisfying the contract of $\Dplus$.
+\end{proof}

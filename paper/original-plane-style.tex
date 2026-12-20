@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[margin=30mm,top=28mm,bottom=30mm,headheight=14pt]{geometry}
+\usepackage{tikz-cd,xcolor,xurl,fancyhdr}
+\definecolor{ink}{HTML}{193B56}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Deciding rational points on plane curves},pdfauthor={Taoyu Zhu},pdfsubject={Conditional decidability in two variables and a one-query reduction}}
+\usepackage[nameinlink,capitalise,noabbrev]{cleveref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{ex}[thm]{Example}
+\crefname{thm}{Theorem}{Theorems}\crefname{lem}{Lemma}{Lemmas}\crefname{prop}{Proposition}{Propositions}\crefname{cor}{Corollary}{Corollaries}\crefname{defn}{Definition}{Definitions}\crefname{ex}{Example}{Examples}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathbb A}\newcommand{\PP}{\mathbb P}
+\newcommand{\cQ}{\overline{\mathbb Q}}
+\newcommand{\Sha}{\mathop{\mbox{\normalfont\sffamily Sh}}\nolimits}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\amord}{\mathrm{(M)}}\newcommand{\hg}{\mathrm{(H)}}\newcommand{\rk}{\mathrm{(R)}}
+\DeclareMathOperator{\Jac}{Jac}\DeclareMathOperator{\Sel}{Sel}\DeclareMathOperator{\rank}{rank}\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Spec}{Spec}\DeclareMathOperator{\Infq}{Inf_2}\DeclareMathOperator{\Sol}{Sol_2}
+\newcommand{\maintheorem}{Assume the rank algorithm $\rk$ and either Algorithmic Mordell $\amord$ or the explicit height bound $\hg$. There is a single algorithm that classifies $Z(F)$ for every $F\in\Z[X,Y]$ and returns its complete list of points whenever it is finite. In particular, $\mathrm{H10}(\Q,2)$ is decidable.}
+\newcommand{\querytheorem}{Unconditionally, one can compute $T(F)\in\Z[X,Y]$ such that
+\[\Infq(F)\quad\Longleftrightarrow\quad\Sol(T(F))\quad\Longleftrightarrow\quad\Infq(T(F)).\]
+For nonconstant $F$ of total degree $D$, one can take $\deg T(F)\le D\bigl(16+\binom{D-1}{2}\bigr)$.}
+\newcommand{\lineartheorem}{Unconditionally, one can compute $L(F)\in\Z[X,Y]$ with
+\[\Infq(F)\quad\Longleftrightarrow\quad\Sol(L(F))\quad\Longleftrightarrow\quad\Infq(L(F)).\]
+For nonconstant $F$ one can take $3\deg L(F)\le16\deg F$.}
+\newcommand{\restate}[2]{\par\medskip\noindent\textbf{Theorem~\ref{#1}.} {\itshape #2}\par\medskip}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Taoyu Zhu}\fancyhead[R]{\small\itshape Deciding rational points on plane curves}\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setcounter{tocdepth}{1}\setlength{\emergencystretch}{1.7em}
+\allowdisplaybreaks[2]\raggedbottom
+\title{\bfseries Deciding rational points on plane curves}
+\author{Taoyu Zhu}\date{20 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can we decide whether an integer polynomial in two variables vanishes at a rational pair? Assuming Algorithmic Mordell and the Birch--Swinnerton-Dyer rank equality over $\Q$, we distinguish empty, finite nonempty and infinite zero sets and list all points in the finite cases. An explicit affine height bound gives an alternative to listing points on smooth projective curves. Unconditionally, we reduce infinitude to a single existence question in two variables. Deleting vertical fibres gives an elementary construction, while changing the plane model bounds the output degree by $16/3$ times the input degree for nonconstant equations.
+\end{abstract}
+\section*{AI Disclosure}
+The author proposed the conditional decision problem and its division by genus.
+OpenAI's ChatGPT and collaborating Codex agents developed the arguments, checked sources, drafted the text and assisted with the Lean proofs.
+The Lean development verifies parts of the argument, not the full decision algorithm.
+\tableofcontents
+\input{introduction}
+\input{geometry}
+\input{arithmetic}
+\input{decision}
+\input{query}
+\input{linear}
+\input{references}
+\end{document}
