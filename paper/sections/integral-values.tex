@@ -1,67 +1,68 @@
 \section{Integral values on a curve}
 
-Let $A\subset K$ be a finitely generated unital subring. The main extra condition is that selected regular functions on a curve take values in $A$. We first reduce the condition away from finitely many places to integrality and then analyse the remaining genus-one and genus-zero cases.
+Throughout this section, $K$ is a number field and $A\subset K$ is a finitely generated unital subring. The main extra condition is that selected regular functions on a curve take values in $A$. Since $A$ need not be integrally closed or equal to a ring of $T$-integers, membership in $A$ is retained as the finite residue-class and valuation conditions supplied by the subring decomposition. Away from the finitely many places used by those conditions, the requirements reduce to integrality. We then analyse the remaining genus-one and genus-zero cases.
 
 \subsection{A finite set of places controls the poles}
 
 \begin{lem}[Pole reduction]
-Let $C/K$ be a smooth projective curve and let $f\in K(C)$ be nonconstant. There is a finite set of places $T$ of $K$ and a finite set of points $D$ containing the poles of $f$ such that, outside $T$, the condition $f(P)\in\mathcal O_{K,T}$ is equivalent to a finite family of local integrality conditions on $P$ and on the coordinate functions of an explicit affine map from $C\setminus D$.
+Let $C/K$ be a smooth projective curve and let $f_1,\ldots,f_r\in K(C)$ be a finite family whose union of pole supports $D$ is nonempty. There is an effective choice of a finite set $T$ of places of $K$ and an affine presentation of $C\setminus D$ for which, for every $P\in C(K)\setminus D$, all values $f_i(P)$ lie in $\mathcal O_{K,T}$ if and only if the finitely many affine coordinates of $P$ are integral outside $T$.
 \end{lem}
 
 \begin{proof}
-Let $D$ be the polar divisor of $f$. The morphism $C\setminus D\to\A^1$ is finite. Hence every coordinate function on an affine chart of $C\setminus D$ is integral over $K[f]$ and satisfies a monic relation whose coefficients have denominators at only finitely many places. Enlarge $T$ to contain those places, the places of bad reduction of the chart and the places needed for the local equations. At every place outside $T$, integrality of $f(P)$ implies integrality of the chart coordinates. Conversely, the original affine coordinates are regular functions of the integral chart coordinates, so their integrality can be checked by the same finite list of relations. The points in $D$ are tested separately.
-
-To choose $f$ with the desired pole support, take a general $K$-linear combination of the prescribed functions. The bad combinations form finitely many proper linear subspaces because the polar divisors are finite. Since $K$ is infinite, an element outside their union exists and is found by enumeration. The construction over a splitting field uses the ramification indices to transport the finite set of places back to $K$.
+Choose an $A$-linear combination $f=\sum_i a_i f_i$ whose pole support is exactly $D$. For each point of $D$, the coefficient tuples for which all principal parts cancel form a proper $K$-linear subspace. Their union is finite. Since $A$ contains $\Z$, it is infinite and Zariski dense in $K$; enumerate $A^r$ until a tuple outside this union is found. The morphism $C\setminus D\to\A^1$ induced by $f$ is finite. Choose generators $x_1,\ldots,x_m$ for the coordinate ring of this affine curve. Each $x_j$ is integral over $K[f]$, so it satisfies a monic relation with coefficients in $K[f]$. Enlarge $T$ to include the denominator support of the generators of $A$, the moduli used by its finite residue tests, the finitely many coefficient denominators (including those of the chosen $A$-linear combination), and the places needed for the chosen affine presentation. Then $f(P)\in\mathcal O_{K,T}$ implies that every $x_j(P)$ is integral outside $T$. Conversely, every $f_i$ is in the coordinate ring of $C\setminus D$, hence is a polynomial in the chosen generators with coefficients in $K$. Enlarge $T$ to include their denominators. Integrality of all $x_j(P)$ then implies integrality of each $f_i(P)$. This proves the equivalence outside $T$.
 \end{proof}
 
-\subsection{Genus one and unit equations}
+\subsection{Genus one and the effective integral-point input}
 
-\begin{prop}[Genus-one integral values]
-On a smooth genus-one curve, the condition that a nonconstant coordinate lie in $\mathcal O_{K,T}$ is reducible to finitely many effective $S$-unit equations together with finite local tests. Consequently it is uniformly classifiable using the effective $S$-unit theorem of Gyory--Yu and its later effective formulation \cite{GyoryYu2006,Gyory2019} and does not require a rank algorithm.
+\begin{prop}[Genus-one integral-value contract]
+Let $C/K$ be a smooth projective genus-one curve, let $f_1,\ldots,f_r\in K(C)$ be a finite family with nonempty union of pole supports, and fix a finite set $T$ of places and an explicit finite list of local conditions for the requirements $f_i(P)\in A$. Assume an effective integral-point package: (i) a computable height bound $B$, in a fixed projective model of $C$, for every $K$-point satisfying the integral-value and local conditions; and (ii) an effective enumeration of the $K$-points of that model of height at most $B$. Then the integral-value locus can be classified exactly. This contract does not assert that $B$ can be computed without effective Mordell--Weil or integral-point input.
 \end{prop}
 
 \begin{proof}
-Use the pole-reduction lemma and pass to a fixed finite extension in which the relevant poles split. For a genus-one function, the divisor of poles has degree at least one. A relation between the coordinate functions gives, after clearing the finite set of denominators, an equation of the form
-\[
- U+V=1,
- \qquad U,V\in\mathcal O_{L,W}^{\times},
-\]
-where $L/K$ and $W$ are effective and fixed by the input. The effective $S$-unit theorem gives a finite list of solutions, with a finite description when the equation is parameterised by a free unit group.
+Apply bounded-height enumeration and retain exactly the points passing the original value and local tests. This tests all chart and pole exceptions in the original predicates. If no point survives, return the empty set; otherwise the surviving finite list is the exact output. A method for obtaining $B$ may require effective Mordell--Weil data for the Jacobian and effective integral-point estimates.
 
-Every exceptional branch is retained: a vanishing denominator, a repeated pole, a zero coordinate or a point in the deleted set is sent to the finite exceptional list and checked in the original equation. Candidates found over $L$ are filtered by the Galois descent equations and then substituted back into the original $K$-curve. Thus no extension point is silently promoted to a $K$-point.
+The cited Gy\H{o}ry--Yu paper and Gy\H{o}ry's later formulation give effective height bounds for solutions of specified $S$-unit equations under their stated hypotheses \cite{GyoryYu2006,Gyory2019}. Those results bound solutions of such an equation only after the number field, set of places, coefficients and exceptional branches have been specified; they apply to a curve only after a separate valid reduction. No such reduction is established here, so the citations do not supply the genus-one height bound $B$.
 \end{proof}
 
 \subsection{Genus zero and the conic branch}
 
 \begin{prop}[Genus-zero integral values]
-Let $C/K$ be a smooth projective genus-zero curve with a finite set of local integrality tests. There is an effective classification procedure. It first decides whether $C(K)$ is empty. If it is nonempty, it chooses a $K$-point and identifies $C$ with $\PP^1_K$; the remaining conditions are reduced to linear congruences and $S$-unit or norm-one $S$-unit conditions.
+Let $C/K$ be a smooth projective genus-zero curve with finitely many selected rational functions and an explicit finite list of local valuation and residue conditions. Assume effective conic solubility and parametrisation. After parametrising a soluble conic, the integral-value locus has the following effective exact description. With at most two geometric poles in the union of the selected functions, it is described in an affine or unit parameter by the pulled-back predicates. With at least three geometric poles, it is a finite, effectively computable set, provided an effective $S$-unit equation solver is available.
 \end{prop}
 
 \begin{proof}
-A genus-zero curve need not be $K$-isomorphic to $\PP^1$. Run the effective conic solubility test first. If it is negative, return the empty set. If it is positive, use the found point to compute a $K$-parameter $t$ on $\PP^1$.
+First run the effective conic solubility test. If $C(K)=\varnothing$, return the empty set. Otherwise use the found point to compute a $K$-isomorphism $C\simeq\PP^1_K$. If all selected functions are constant, their values are tested directly. Otherwise let $D$ be the union of their geometric pole supports and enlarge the finite set of places effectively to absorb denominators and bad reduction of the parametrisation.
 
-If the relevant function has one pole, it is a polynomial in $t$ and the integrality conditions are ordinary $S$-integrality plus finitely many residue tests. If it has two split poles, choose a coordinate $u$ carrying them to $0$ and $\infty$; the conditions become $u\in\mathcal O_{K,T}^{\times}$ with local restrictions. If the two poles are conjugate over a quadratic extension $L/K$, use
+If $D$ consists of one geometric point, it is $K$-rational. Choose an affine parameter $t$ with that pole at infinity. Every selected function is a polynomial in $t$. Pole reduction therefore gives $t\in\mathcal O_{K,W}$ outside the enlarged finite set $W$; substituting the parametrisation into the stated local conditions gives the remaining exact finite local predicates on $t$. This is the output description in the one-pole branch.
+
+If $D$ consists of two geometric points defined over $K$, choose a coordinate $u$ carrying them to $0$ and $\infty$. The integral locus is described by $u\in\mathcal O_{K,W}^{\times}$ together with the pulled-back local predicates. If the two points are conjugate over a quadratic extension $L/K$, choose $\alpha$ for one of them and use
 \[
  u=\frac{t-\alpha}{t-\sigma\alpha}.
 \]
-For a $K$-point, $\sigma(u)=u^{-1}$, so the parameter group is
+For $K$-points, $\sigma(u)=u^{-1}$. Conversely, a norm-one element $u\ne1$ gives $t=(u\,\sigma\alpha-\alpha)/(u-1)\in K$, while $u=1$ corresponds to $t=\infty$. Thus the parameter group is exactly the norm-one subgroup
 \[
- \ker\bigl(\Norm_{L/K}:\mathcal O_{L,T_L}^{\times}\to\mathcal O_{K,T}^{\times}\bigr).
+ \ker\bigl(\Norm_{L/K}:\mathcal O_{L,W_L}^{\times}\to\mathcal O_{K,W}^{\times}\bigr).
 \]
-With three or more poles, remove one pole and use the finite $S$-unit equation produced by the divisor relation. All unit groups have effective finite presentations by the number-field unit and class-group algorithms.
+Effective unit-group algorithms give finite generators for these parameter groups. The exact classification in either two-pole case consists of those parameters satisfying the explicitly pulled-back local predicates.
 
-Write a candidate as $u=\zeta\prod_j\gamma_j^{n_j}$. At the finitely many places in $T$, pull back the local tests to the $u$-line. If $q=\ord_w(u)$ is outside a finite interval, the reduction is $0$ or $\infty$ and the test is constant. For the finitely many remaining values of $q$, the residue condition is a Boolean combination of linear congruences in the exponent vector $(n_j)$. Presburger arithmetic decides the resulting set. It also decides whether the allowed exponent set is finite and, if infinite, provides an unbounded direction from which a witness is enumerated.
+If $D$ has at least three geometric points, pass to an effective finite splitting field $L$ and choose a fractional-linear coordinate $u$ sending three distinct points of $D$ to $0,1,\infty$. Include the archimedean places and enlarge the finite part of $W$ to absorb the coefficients and bad reduction. Since $u,u^{-1},1-u$ and $(1-u)^{-1}$ are regular on the complement of $D$, pole reduction makes $u$ and $1-u$ $W$-units on the integral-value locus. Solve the effective $S$-unit equation $u+(1-u)=1$, then impose the remaining pole exclusions, local predicates and Galois descent conditions. This produces a finite exact list. The cited height bounds apply to this two-unit equation; the cited effective $S$-unit results apply to precisely this type of equation under their stated hypotheses \cite{GyoryYu2006,Gyory2019}.
+
+The one- and two-pole descriptions are exact parameter descriptions. No general finiteness or Presburger-decision claim for their pulled-back local predicates is used here.
 \end{proof}
 
 \begin{ex}[The Gaussian circle]
-For $x^2+y^2=1$, put $u=x+iy$. Then $u^{-1}=x-iy$, and
+For $x,y\in\Z[1/5]$ with $x^2+y^2=1$, put $u=x+iy$. Then $u^{-1}=x-iy$, and
 \[
  x=\frac{u+u^{-1}}2,\qquad y=\frac{u-u^{-1}}{2i}.
 \]
-Over $\Z[1/p]$, the point condition is equivalent to $u\in\Z[i,1/p]^{\times}$ and $\Norm_{\Q(i)/\Q}(u)=1$. The prime $3$ is inert, so its exponent is zero and only the four Gaussian units remain. Since $5=(2+i)(2-i)$, the norm-one condition gives
+Thus the circle points are in bijection with $u\in\Z[i,1/5]^{\times}$ satisfying $\Norm_{\Q(i)/\Q}(u)=1$. Since $5=(2+i)(2-i)$, unique factorisation in $\Z[i]$ gives
 \[
  u=i^a\left(\frac{2+i}{2-i}\right)^b
    =i^a\left(\frac{3+4i}{5}\right)^b,
 \]
-with $0\le a<4$ and $b\in\Z$. A further congruence modulo $3$ imposes $a-b\equiv0\pmod4$.
+with $0\le a<4$ and $b\in\Z$. If we impose the additional local condition $u\equiv1\pmod{3\Z[i]}$, then $3$ is inert and
+\[
+ \frac{2+i}{2-i}\equiv-i\pmod{3\Z[i]},
+\]
+so this condition is exactly $a-b\equiv0\pmod4$.
 \end{ex}

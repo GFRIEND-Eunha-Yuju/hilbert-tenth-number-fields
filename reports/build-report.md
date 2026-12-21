@@ -1,52 +1,49 @@
-# Build report
+# Build and evidence report
 
-Date: **20 December 2026**.
+**Final build date:** 21 December 2026 (CST)
+**Build host:** `ZhangLabCQMU-3` (`172.16.47.3`)
+**Remote project:** `/data1/home/zhuty/results/proof_remote/lab3/htnf-repair`
 
-## Paper build
+## Command and pinned environment
 
-Host: `ZhangLabCQMU-3` (`172.16.47.3`)
+The final check used:
 
-```text
-latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build main.tex
+```bash
+cd /data1/home/zhuty/results/proof_remote/lab3/htnf-repair
+export PATH=/home/zhuty/.elan/toolchains/leanprover--lean4---v4.30.0/bin:$PATH
+bash scripts/check-build.sh
 ```
 
-The final build completed without undefined citations, undefined references, or multiply defined
-labels. The compiled PDF is `paper/main.pdf` with SHA-256:
+The script checked Lean `4.30.0` and Mathlib revision
+`c5ea00351c28e24afc9f0f84379aa41082b1188f`. The remote project retained the Mathlib checkout and
+compiled artifacts on the data disk. The complete command log is retained at
+`reports/check-build-v020.log` on the remote project.
+
+## Results
+
+- `latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build main.tex`: **PASS**.
+- The final LaTeX log has no undefined citations or references. It records only layout notices such
+  as overfull and underfull boxes.
+- `lake build HilbertTenth`: **PASS**.
+- `lake env lean Main.lean`: **PASS**.
+- The three `#print axioms` outputs list `propext`, `Classical.choice`, and `Quot.sound` for the
+  interface assembly theorems. This is an axiom report for the compiled Lean layer, not a proof of
+  the external arithmetic contracts.
+
+The final PDF is 28 pages, 475,147 bytes, and has SHA-256:
 
 ```text
-cd57d72b0b9c64780e5c8ede6a72589f7678aa17b6fd2572cf65dd796c8c574f
+cbf27a8cd90bf259c050b17e67d6630cefb07b7ab69a27b55a3cea5acdf392db  paper/main.pdf
 ```
 
-The aggregate `latexmk` log is preserved as `reports/build-paper-3.log`; the final TeX pass is preserved as `reports/build-main-3.log`. The final pass has no undefined citations or references; it only reports ordinary underfull-box layout notices.
+The hash was recomputed after the final `.3` build and copied back to the release tree. Earlier
+reports contain hashes for different intermediate snapshots; they are historical and do not
+identify this release artifact.
 
-## Lean build
+## Scope of the evidence
 
-Pinned files:
-
-```text
-lean/lean-toolchain: leanprover/lean4:v4.30.0
-lean/lakefile.toml: mathlib c5ea00351c28e24afc9f0f84379aa41082b1188f
-```
-
-The final direct checks were:
-
-```text
-lean -R . -o HilbertTenth/Foundations.olean HilbertTenth/Foundations.lean
-lean -R . -o Main.olean Main.lean
-```
-
-Both commands succeeded on `.3` using the cached Mathlib library. The axiom output is preserved in:
-
-- `reports/foundations-v430-final.log`
-- `reports/main-v430-final.log`
-- `reports/build-main-3.log`
-
-The output lists only `propext`, `Classical.choice`, and `Quot.sound` for the three assembly
-theorems.
-
-## Independent review host
-
-The final tree was copied to `.1` (`ZhangLabCQMU`) for an independent static review. That review
-checks file hashes, PDF metadata/text, author and acknowledgement fields, assumptions `(H)` and
-`(S)`, citations, and forbidden placeholders. Its output is preserved as
-`reports/review-1.log`.
+This evidence certifies the reproducible paper build and the Lean interface/assembly build for the
+source snapshot. It does not prove the external hypotheses `(H)`, `(S)`, `(T)`, effective curve
+normalization, the labelled Selmer covering bridge, Mordell--Weil generation, genus-one torsor
+solubility, or effective `S`-unit algorithms. Those are stated as assumptions or supplied bridge
+contracts in the manuscript and the Lean source.

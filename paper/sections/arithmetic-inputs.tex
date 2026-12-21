@@ -1,61 +1,121 @@
 \section{The arithmetic inputs}
 
-The previous section is a relative result. We now state exactly which external arithmetic inputs turn it into classification algorithms.
+There are two ways to handle genus one. A decision procedure for projective torsors gives ranks by labelled $2$-descent. In the other direction, a rank computation tells us how many fibres of a map to the Jacobian suffice to decide solubility. The second route uses primary finiteness to compute the rank. Both routes use the same height hypothesis in higher genus.
 
-\subsection{Height and primary finiteness}
+\subsection{The height input $(H)$}
 
-The height input is supplied by an effective plane-curve height theorem of the type recorded in \cite{AlpogeAnonymousClaude2026}; its independent proof artifact and verification record are tracked separately in \cite{Project11MordellProof2026}. The theorem must be available over the presented number field and must return a correct bound for every point on the chosen absolutely irreducible affine model. A reference to a bound without a field and model transport is not enough: the proof uses the bound after the birational changes in \cref{lem:effective-curve-decomposition}.
+The hypothesis $\Hhyp$ is that, uniformly in a presented number field $K$ and an absolutely irreducible affine plane equation $F(X,Y)=0$ whose smooth projective model has genus at least two, one can compute an integer $B(F,K)$ such that
+\begin{equation*}
+ (x,y)\in K^2,\quad F(x,y)=0
+ \quad\Longrightarrow\quad \max\{h(x),h(y)\}\leq B(F,K)\,.
+\end{equation*}
+Here $h$ is the absolute logarithmic height. The existence of a uniform algorithm for this bound is an assumption.
 
-For an elliptic curve $E/K$, define
-\[
- \Sha(E/K)=\ker\left(H^1(K,E)\longrightarrow\prod_v H^1(K_v,E)\right).
-\]
-The primary stability input is
-\[
- \forall E/K\ \exists p\text{ prime}:\quad \Sha(E/K)[p^\infty]\text{ is finite}.
-\]
-The quantifier order matters. The algorithm does not know $p$ or the exponent at which the primary group stabilises. The independent Lean record cited for this input distinguishes a challenge statement from its solution and comparator; the challenge file alone is not used as a proof of $(S)$. The current repository therefore exposes $(S)$ as the explicit \texttt{ShaPrimaryStability} contract and does not import that external record into the theorem assembly \cite{ShaAVVerification2026}.
+No enumeration oracle is needed. Put $d:=[K:\Q]$ and $L:=\max\{1,B(F,K)\}$. By the coefficient estimate in \cref{lem:generators}, the primitive integral minimal polynomial of either coordinate has degree at most $d$ and coefficients of absolute value at most $2^d3^{dL}$. Take the $K$-roots of all nonzero polynomials in this finite box and test every pair of roots against $F$. This gives the exact list without comparing real heights. On the plane opens of \cref{lem:effective-curve-decomposition} we transport the resulting points, not the height bound, through the inverse maps.
 
-\begin{prop}[Dovetailed rank computation]
-Assume $\Shyp$. A rank algorithm can be obtained by dovetailing the computation of $p$-Selmer groups over rational primes $p$ and levels $j\ge1$ with an enumeration of $K$-points on $E$.
+\subsection{Rank bounds under primary finiteness}
+
+For an elliptic curve $E/K$ set
+\begin{equation*}
+ \Sha(E/K):=\ker\!\left(H^1(K,E)\longrightarrow\prod_v H^1(K_v,E)\right)\,,
+\end{equation*}
+where $v$ ranges over all places of $K$. The hypothesis $\Shyp$ says that for every such $E/K$ there is a rational prime $p$, possibly depending on $E/K$, for which $\Sha(E/K)[p^\infty]$ is finite. Neither the prime nor an exponent is supplied.
+
+\begin{prop}[Dovetailed rank computation under $\Shyp$]\label{prop:slope}
+Assume $\Shyp$ and a uniform procedure computing $\#\Sel_{p^j}(E/K)$ for every prime $p$ and integer $j\geq1$. Then one can compute $\rank E(K)$. Every fair ordering of the Selmer computations and exhaustive point search gives the same rank.
 \end{prop}
 
 \begin{proof}
-For each pair $(p,j)$, effective descent computes the finite group $\Sel_{p^j}(E/K)$ and its size. Let
-\[
- s_{p,j}=\log_p\#\Sel_{p^j}(E/K).
-\]
-The exact sequence for the Selmer group gives
-\[
- s_{p,j}=jr+\log_p\#E(K)[p^j]+\log_p\#\Sha(E/K)[p^j],
-\]
-where $r=\rank E(K)$. Consequently the finite differences
-\[
- u_{p,j}=s_{p,j+1}-s_{p,j}
-\]
-are at least $r$ and equal $r$ for all sufficiently large $j$ whenever $\Sha(E/K)[p^\infty]$ is finite, after the torsion contribution has stabilised.
+Write $r:=\rank E(K)$. For $m=p^j$ with $j\geq1$, imposing the local Selmer conditions on the Kummer sequence gives the exact sequence~\cite[\S8, (3)]{PoonenSelmer2002}
+\begin{equation*}
+ 0\longrightarrow E(K)/mE(K)\longrightarrow \Sel_m(E/K)
+ \longrightarrow \Sha(E/K)[m]\longrightarrow 0\,.
+\end{equation*}
+For computability of the Selmer groups see~\cite[\S9, Theorem~2]{PoonenSelmer2002}. Here we need only their orders, which are powers of $p$ since the groups are finite and killed by $p^j$. Set $s_{p,0}:=0$ and $s_{p,j}:=\log_p\#\Sel_{p^j}(E/K)$ for $j\geq1$. By the Mordell--Weil decomposition used in \cref{lem:generators}, for all $j\geq0$ we have
+\begin{equation*}
+ s_{p,j}=jr+\log_p\#E(K)[p^j]+\log_p\#\Sha(E/K)[p^j]\,.
+\end{equation*}
+The two torsion subgroups increase by inclusion with $j$, so every difference $u_{p,j}:=s_{p,j+1}-s_{p,j}$ is at least $r$. The first subgroup stabilises because the torsion in $E(K)$ is finite. At any prime as in $\Shyp$ the second subgroup also stabilises. Thus $u_{p,j}=r$ for all sufficiently large $j$ at that prime.
 
-In parallel, enumerate independent points and obtain lower bounds for $r$. For a candidate $(p,j)$, enumerate the soluble $2$-Selmer classes and let $M$ be their number. The exact count satisfies
-\[
- M\le 2^r\#E(K)[2].
-\]
-If the current lower bound and the finite-difference upper bound agree, and the enumeration reaches
-\[
- M\ge 2^{u_{p,j}}\#E(K)[2],
-\]
-then $M=2^r\#E(K)[2]$ and all $2$-Selmer classes have been accounted for. The point search and the Selmer searches are interleaved, so the branch terminates for the prime guaranteed by $\Shyp$. If no such prime exists, no termination claim is made.
+For a lower bound compute $a:=\#E(K)[2]$ from the fibre of $[2]$ over $O$. Start with $O$ and enumerate projective coordinate tuples over $K$, testing the equation of $E$. Retain a point $P$ precisely when for every retained $R$ the finite fibre $[2]^{-1}(P-R)$ has no $K$-point. This tests equality of classes modulo $2E(K)$ without knowing the rank. If $M_t$ points have been retained by stage $t$, put
+\begin{equation*}
+ L_t:=\min\{k\in\Z_{\geq0}: M_t\leq 2^k a\}\,.
+\end{equation*}
+Since $M_t\leq\#(E(K)/2E(K))=2^r a$, we have $L_t\leq r$. There are only finitely many classes, each represented by a tuple examined at a finite stage. Thus eventually $M_t=2^r a$ and $L_t=r$.
+
+Interleave the point search with the computations for all pairs $(p,j)$, giving each search and each unfinished computation arbitrarily many steps. For example, at stage $t$ advance the point search and each of the first $t$ jobs in an enumeration of the pairs by one step. Let $U_t$ be the minimum of the differences for which both orders are known, initially $+\infty$. Stop when $L_t=U_t$. At every stage $L_t\leq r\leq U_t$, and fairness guarantees that both bounds eventually attain $r$, including when $r=0$. Changing the enumeration can change the stopping time but not the answer. The algorithm need not recognise a prime of finite primary part.
 \end{proof}
 
-\subsection{Classification under the inputs}
+\subsection{Projective torsors from ranks}
 
-\begin{thm}
-Assume $\Hhyp$ and $\Shyp$. Every finite system of polynomial equations in two variables over a presented number field has a uniform classification algorithm.
+The hypothesis $\Thyp$ is a uniform decision procedure for $C(K)\ne\varnothing$ on smooth projective geometrically integral curves $C/K$ of genus one, with no point given. After a positive decision, enumerating projective tuples produces a witness. The following reduction works before choosing a rational origin.
+
+\begin{prop}[Torsor solubility from rank]\label{prop:torsor-rank}
+Let $C/K$ be a smooth projective geometrically integral curve of genus one, supplied with an effective projective model, a finite projective chart cover and exact zero-dimensional rational-point tests. The input contract also supplies a $K$-rational divisor $D$ of degree $n\ge2$ (for example twice a $K$-hyperplane section in a chosen embedding), an effective construction of
+\[
+ E=\Jac(C)=\Pic^0(C),
+ \qquad
+ f_D\colon C\longrightarrow E,
+ \qquad
+ P\longmapsto [\,n(P)-D\,],
+\]
+and the torsor action and translation maps \(C\times E\to C\). Given $r=\rank E(K)$, assume further that the procedure of \cref{lem:generators} computes representatives of $E(K)/nE(K)$, that the finite projective fibres of $f_D$ are effectively presented on the supplied charts, and that the exact rational-point test can be applied to every such fibre. Then one can decide whether $C(K)$ is empty and return a point if it is not. In particular, under these geometric contracts and effective prime-power Selmer order computation, $\Shyp$ implies $\Thyp$.
+\end{prop}
+
+\begin{proof}
+Test the coordinate hyperplanes until one does not contain $C$. Its section is an effective divisor defined over $K$, whether or not any point in its support is rational. Doubling it gives $D$ of degree $n=2\deg C\geq2$, computable from the Hilbert polynomial of the embedded curve.
+
+Choose $P_*\in C(\overline K)$ for the proof only. The map $\iota(P):=[(P)-(P_*)]$ identifies $C_{\overline K}$ with $E_{\overline K}$: by Riemann--Roch each divisor class of degree one has a unique effective representative, and a bijective morphism of smooth projective curves in characteristic zero is an isomorphism. Subtracting the two divisor classes gives
+\begin{equation*}
+ f_D(P)=f_D(P_*)+[n]\iota(P)\,.
+\end{equation*}
+Thus $f_D$ is finite étale of degree $n^2$, since multiplication by $n$ on an elliptic curve has these properties in characteristic zero~\cite[Ch.~III]{Silverman2009}.
+
+For $Q\in E(\overline K)$ define $P+Q$ by $[(P+Q)-(P)]=Q$ and put $P-Q:=P+(-Q)$. Under $\iota$ these operations are translation by $Q$ and by $-Q$. The defining divisor relation is Galois equivariant, so uniqueness gives $\sigma(P\pm Q)=\sigma(P)\pm\sigma(Q)$ for every $\sigma\in\operatorname{Gal}(\overline K/K)$. In particular both translations preserve rational points when $Q\in E(K)$. Taking differences in the definition of $f_D$ yields
+\begin{equation*}
+ f_D(P+Q)=f_D(P)+[n]Q,\qquad f_D(P-Q)=f_D(P)-[n]Q\,.
+\end{equation*}
+
+Compute representatives $R_1,\ldots,R_N$ of $E(K)/nE(K)$ as in \cref{lem:generators}. Explicitly, count $E(K)[n]$ in the fibre over $O$ and enumerate points of $E(K)$ until $N=n^r\#E(K)[n]$ distinct classes have appeared. Two points represent the same class exactly when the fibre of $[n]$ over their difference contains a $K$-point.
+
+If $P\in C(K)$, write $f_D(P)=R_i+[n]Q$ with $Q\in E(K)$. Then $P-Q$ is a rational point above $R_i$. Conversely, for any $P_0\in f_D^{-1}(R_i)(K)$ and $Q\in E(K)$, the point $P_0+Q$ is rational and lies above $R_i+[n]Q$. For fixed $i,Q$ the two translations are inverse bijections between these rational fibres. Hence
+\begin{equation*}
+ C(K)\ne\varnothing\quad\Longleftrightarrow\quad
+ f_D^{-1}(R_i)(K)\ne\varnothing\ \text{for some }1\leq i\leq N\,.
+\end{equation*}
+Test the finite fibres on all projective charts by the zero-dimensional procedure of \cref{lem:effective-curve-decomposition}. Return any point found, or report emptiness if all tests fail. The translations establish completeness; the algorithm never has to compute them on an unpointed curve. It needs neither a local solubility test for $C$ nor a Selmer label for $f_D$. Finally, \cref{prop:slope} supplies the required rank under $\Shyp$ and the stated order computation.
+\end{proof}
+
+\subsection{Classification over number fields}
+
+\begin{thm}[Number-field classification]\label{thm:field}
+Assume $\Hhyp$, the effective geometry of \cref{lem:effective-curve-decomposition}, and effective conic solubility and parametrisation. Assume in addition either
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\Thyp$ and effective labelled $2$-descent as in \cref{prop:rank-from-existence}, or
+\item $\Shyp$, effective prime-power Selmer order computation and the effective Jacobian and divisor-class maps of \cref{prop:torsor-rank}.
+\end{enumerate}
+Uniformly over presented number fields $K$, one can classify the common $K$-solutions of any finite system of polynomial equations in two variables. The same holds in any number of variables if the common affine zero locus over $\overline K$ has dimension at most one. The output is a complete finite list, possibly empty, or a finite description of the entire infinite solution set together with a witness.
 \end{thm}
 
 \begin{proof}
-Replace the finite system by its common locally closed zero locus, retaining inequations as open conditions. Apply the effective curve decomposition lemma. The exceptional $K$-points are checked directly.
+First obtain both genus-one procedures. In case~(i), for any elliptic curve $E/K$ apply $\Thyp$ to the projective torsor of each $2$-Selmer label. By the Kummer count in \cref{prop:rank-from-existence}, the number of soluble labels is $2^{\rank E(K)}\#E(K)[2]$, even when several labels have isomorphic underlying curves. The fibre of $[2]$ over $O$ gives the last factor, so the count gives the rank without $\Shyp$. In case~(ii), \cref{prop:slope} first computes ranks without any torsor queries, and \cref{prop:torsor-rank} then gives $\Thyp$.
 
-On a genus at least two component, use $\Hhyp$ to obtain a finite height box and enumerate all points in it. On a genus-one component, use $\Shyp$ and the preceding proposition to compute a Mordell--Weil generating set, then apply the genus-one classification proposition. On a genus-zero component, first test conic solubility. If there is no $K$-point, return the empty component; if there is one, use it to identify the conic with $\PP^1$ and apply the parameter analysis in the next section. The output is complete because the decomposition is a disjoint union and every branch has a complete point or parameter certificate.
+For the plane system, an empty family or a family of zero polynomials gives $K^2$ with the identity parametrisation and witness $(0,0)$. A nonzero constant gives the empty list. Otherwise a nonconstant equation bounds the dimension of the common locus by one. From here the argument applies in any ambient dimension under the stated dimension bound.
 
-For a common zero locus in $n$ variables of geometric dimension at most one, use the same decomposition in $\A^n$. The curve maps and their finite exceptional sets are computed by elimination, and the field algorithms depend only on the resulting curve data. The proof never uses that the ambient affine space has dimension two except in the input encoding of the plane oracle.
+Compute the reduced common zero locus $V$. If it is empty, return the empty list; if it is zero-dimensional, list its rational points. In dimension one apply \cref{lem:effective-curve-decomposition}. Test the finite exceptional locus on $V$ itself, so that a rational singular point is retained even if no branch above it is rational. For each remaining piece write $\phi\colon C\setminus B\to V$ for its isomorphism onto its image.
+
+\emph{Genus zero.} An insoluble conic contributes nothing. Otherwise parametrise $C$ by a $K$-isomorphism $\psi\colon\PP^1\to C$. Return $\phi\circ\psi$ on $\PP^1(K)\setminus\psi^{-1}(B)(K)$. Only finitely many parameters are excluded, so infinitely many remain and enumeration finds a witness.
+
+\emph{Genus one.} Test the whole projective curve before deleting $B$. If it has no rational point the piece is empty. Otherwise find $P_0\in C(K)$, possibly in $B$. The pointed curve has a Weierstrass model over $K$~\cite[Ch.~III]{Silverman2009}. Enumerate nonsingular Weierstrass equations and pairs of inverse chart maps as in \cref{lem:effective-curve-decomposition} until an isomorphism $\psi\colon E\to C$ with $\psi(O)=P_0$ is found. Compute the rank and generators $G_1,\ldots,G_s$ of $E(K)$ by the chosen route and \cref{lem:generators}.
+
+In rank zero, close $\{O\}$ under addition of the generators and their negatives. This terminates with the whole finite group. Apply $\psi$, remove $B(K)$ and map the survivors by $\phi$. The deletions may exhaust the list. In positive rank the piece is exactly
+\begin{equation*}
+ \left\{\phi(\psi(Q)): Q=\sum_{i=1}^s [m_i]G_i,\quad
+ (m_1,\ldots,m_s)\in\Z^s,\quad \psi(Q)\notin B\right\}\,.
+\end{equation*}
+The group is infinite, the exclusions are finite and both maps are injective on their domains. Enumerating integer tuples therefore gives a witness. This is the unrestricted case of \cref{prop:one-class}.
+
+\emph{Genus at least two.} Apply $\Hhyp$ to the absolutely irreducible plane model and use the finite enumeration above. Restrict to the specified plane open, transport the points back and apply $\phi$. Test any finite complement in $C\setminus B$ separately.
+
+Finally merge the finite lists, removing duplicates by exact coordinate comparison. If no piece is infinite, this is the complete answer. Otherwise return the finite list together with every infinite description tagged by its piece, and a witness from any infinite piece. The disjoint decomposition proves exhaustiveness, and there are only finitely many pieces to process.
 \end{proof}

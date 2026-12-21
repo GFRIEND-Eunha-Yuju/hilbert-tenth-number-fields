@@ -1,48 +1,62 @@
 \section{Introduction}
 
-The equation $x^2+y^2=1$ already separates existence from classification. Over $\Q$, it has infinitely many points. If the denominators of $x$ and $y$ are supported at the prime $3$, the only points are $(\pm1,0)$ and $(0,\pm1)$. If denominators supported at $5$ are allowed, the points corresponding to
+The equation $x^2+y^2=1$ shows why existence and classification must be separated. Over $\Q$ it has infinitely many points. If the denominators of $x$ and $y$ are supported at the prime $3$, the only points are $(\pm1,0)$ and $(0,\pm1)$. If denominators supported at $5$ are allowed, then
 \[
- x+iy=i^a\eta^b,
- \qquad 0\leq a<4,\quad b\in\Z,
- \qquad \eta=\frac{3+4i}{5},
+  x+iy=i^a\eta^b,
+  \qquad 0\leq a<4,\quad b\in\Z,
+  \qquad \eta:=\frac{3+4i}{5},
 \]
-form an infinite family. The difference is controlled by the factorisation of the allowed primes in $\Z[i]$. The purpose of this paper is to make the same distinction algorithmic for arbitrary equations and for arbitrary number fields.
+produces infinitely many points. The change is caused by the factorisation of the allowed primes in $\Z[i]$. It is a small example of the general problem addressed here: an equation can have a finite, empty or infinite solution set depending on the field and the subring in which its coordinates are required to lie.
 
-Let $K$ be a number field presented by an irreducible polynomial over $\Q$ and a power basis. A finitely generated unital subring will be presented by finitely many algebraic generators in a common number field. All uniformity statements below refer to these presentations. We write $K[X,Y]$ for the polynomial ring in two variables and use $K$-points of a locally closed $K$-scheme through an explicit affine or projective chart.
+Hilbert's Tenth Problem asks for an algorithm deciding whether a polynomial equation has an integral solution; the classical problem over $\Z$ is undecidable. Over a number field, the geometry of the zero locus separates the main arithmetic cases. A genus-zero component is a conic and needs a rational-point test before it can be parametrised. A genus-one component is a torsor under its Jacobian, so knowing the Jacobian's rank does not alone tell whether the curve has a rational point. For genus at least two, rational points are finite by Faltings' theorem~\cite{Faltings1983}, but a classification algorithm also needs an effective bound with which to find all of them. Over finitely generated subrings, the allowed denominators introduce further arithmetic constraints even when the underlying curve is fixed.
 
-\begin{defn}
-For $F\in K[X,Y]$, the problem $\Dtwo(K)$ asks whether $F(x,y)=0$ for some $(x,y)\in K^2$. The restricted problem $\Dplus(K)$ takes as input a smooth geometrically integral affine plane curve whose smooth projective model has positive genus and asks the same existence question. A classification procedure returns either a complete finite list, including the empty list, or a certificate of infinitude together with a point and a finite description of all points.
-\end{defn}
+This paper studies equations over a presented number field $K$, a finite extension of $\Q$ specified by an irreducible polynomial and a power basis, and over finitely generated unital subrings $A\subset K$ specified by algebraic generators. The opening example illustrates the role of the ring: $x^2+y^2=1$ has infinitely many rational points, only four points when denominators are supported at $3$, and infinitely many when denominators supported at $5$ are allowed. In general, a solution set may be empty, finite or infinite, so a classification procedure must return a complete list in the finite cases or a description of the entire infinite set with a witness. Uniformity below refers to the stated presentations, and every procedure is required to terminate under its explicit contract.
 
-A finite description may use a rational parameter with finitely many excluded values, finitely many local congruence conditions, or a finitely generated group with integer exponents. Parameters need not be unique. The word ``algorithm'' means a terminating procedure on inputs satisfying the stated contract; it does not assert a practical complexity bound.
+For $F\in K[X,Y]$, let $\Dtwo(K)$ be the decision problem of determining whether $F(x,y)=0$ for some $(x,y)\in K^2$. Its positive-genus restriction $\Dplus(K)$ takes as input a smooth geometrically integral affine plane curve whose smooth projective model has positive genus. Let $\TorsorTask_1(K)$ denote the existence problem for smooth genus-one curves, including torsors not supplied with a $K$-point. A classification procedure returns a complete finite list, possibly empty, or a finite description of the whole infinite solution set together with a witness. The paper also treats finite systems whose common affine zero locus over $\overline K$ has dimension at most one.
+
+The distinction between a genus-one curve and its Jacobian is essential. A rank oracle computes information about $E(K)$, whereas solubility of a given genus-one curve asks whether its torsor class in $H^1(K,E)$ is trivial. A nontrivial Tate--Shafarevich class can obstruct a rational point. Under the effective Jacobian, divisor-class and finite-fibre contracts in the relative theorem, rank information does decide torsor solubility by reducing to finitely many fibres over representatives of $E(K)/nE(K)$. In the other direction, labelled $2$-Selmer coverings let a torsor-solubility oracle count the soluble classes and recover the rank. Neither reduction follows from the rank value alone.
+
+\begin{figure}[t]
+\centering
+\[
+\begin{aligned}
+\Dtwo(K)
+  &\longrightarrow \text{finite curve decomposition}
+   \longrightarrow
+   \begin{array}{c}
+   \text{conics and genus-one torsors}\\[-2pt]
+   \text{positive genus and height enumeration}
+   \end{array}\\[6pt]
+\Dplus(K)
+  &\Longleftrightarrow (\HeightTask(K),\TorsorTask_1(K))
+   \Longleftrightarrow (\HeightTask(K),\RankTask(K)).
+\end{aligned}
+\]
+\caption{The proof architecture. Curve decomposition supplies the finite exceptional sets and open charts; the two genus-one routes are connected by labelled descent and finite Jacobian fibres. Every arrow in the diagram is conditional on the effective procedures stated in the main results.}
+\label{fig:proof-architecture}
+\end{figure}
 
 \subsection{Main results}
 
-Write $\operatorname{Rank}(K)$ for the task of computing $\rank E(K)$ for an elliptic curve $E/K$. Write $\operatorname{Height}(K)$ for the task that, given an absolutely irreducible affine plane curve of geometric genus at least two, returns an integer bounding the absolute logarithmic heights of both coordinates of every $K$-point. The returned integer is only required to be correct; the reduction must work with any correct answer.
+Write $\HeightTask(K)$ for the task that, given an absolutely irreducible affine plane curve of geometric genus at least two, returns an integer bounding the absolute logarithmic heights of both coordinates of every $K$-point. Write $\RankTask(K)$ for the task of computing $\rank E(K)$ for an elliptic curve $E/K$. The returned height bound is only required to be correct; the reductions work with any correct answer.
 
-\begin{thm}[Relative equivalence]
-Uniformly in a presented number field,
+The first result, \cref{thm:relative}, gives the relative existence equivalence
 \[
- \Dtwo(K)\Turing \Dplus(K)\Turing
- \bigl(\operatorname{Rank}(K),\operatorname{Height}(K)\bigr).
+ \begin{aligned}
+ \Dtwo(K)&\Turing\Dplus(K)\Turing\bigl(\HeightTask(K),\TorsorTask_1(K)\bigr)\\
+         &\Turing\bigl(\HeightTask(K),\RankTask(K)\bigr).
+ \end{aligned}
 \]
-The same equivalence holds when the curve problem includes any finite family of clopen local tests at finite places. The statement is a relative computability result and contains no conjectural arithmetic input.
-\end{thm}
+The theorem assumes effective curve decomposition, conic arithmetic, explicit labelled $2$-Selmer descent, and computable Jacobians, torsor actions, divisor-class maps and finite projective fibres for genus-one curves.
 
-The proof is split into three reductions. Smooth positive-genus queries are a special case of arbitrary plane queries. A $\Dplus$ oracle decides the existence of points on genus-one torsors arising in descent and therefore computes ranks. The same oracle produces a height bound by deleting finitely many bad fibres and repeatedly querying the remaining curve. Conversely, a rank algorithm handles genus one, a height algorithm handles genus at least two, and effective conic arithmetic handles genus zero.
+The relative proof has three stages. Effective elimination and normalisation decompose the one-dimensional zero locus and retain singular or deleted points in a finite exceptional set. To obtain a height bound from the positive-genus existence oracle, each positive query yields a rational point; the argument records its entire vertical fibre and deletes it before querying again. Faltings finiteness ensures that this process eventually reaches a negative answer, and elementary height estimates on the resulting finite list give the bound. For the rank reduction, labelled $2$-Selmer coverings turn torsor-solubility answers into a count of $E(K)/2E(K)$; dividing by the computable rational $2$-torsion count yields the rank. The converse rank route to torsor solubility uses finite fibres over representatives modulo $nE(K)$.
 
-\begin{defn}[Arithmetic inputs]
-The height hypothesis $\Hhyp$ is the assertion that $\operatorname{Height}(K)$ has a uniform algorithm over presented number fields. The stability hypothesis $\Shyp$ is the assertion that for every elliptic curve $E/K$ there is a rational prime $p$ for which $\Sha(E/K)[p^\infty]$ is finite. No prime or bound is supplied to the algorithm; it searches primes and Selmer levels in dovetailed fashion.
-\end{defn}
+For number-field classification we assume $\Hhyp$ and the effective curve-decomposition and conic contracts, together with one of two genus-one input packages. The first is $\Thyp$, a terminating procedure for deciding whether a presented smooth genus-one curve has a $K$-point, with effective labelled $2$-Selmer descent. The second is $\Shyp$, primary Tate--Shafarevich stability for each elliptic curve over $K$, effective prime-power Selmer-order computation, and the effective Jacobian and divisor-class maps used by the rank-to-torsor reduction. These alternatives have different arithmetic dependencies, and neither asserts that the result holds without its listed inputs.
 
-\begin{thm}[Number-field classification]
-Assume $\Hhyp$ and $\Shyp$. There is a uniform algorithm that classifies the common $K$-solutions of every finite system of polynomial equations in two variables. The same conclusion holds for a finite system in any number of variables whose common affine zero locus over $\overline K$ has dimension at most one.
-\end{thm}
+The number-field classification theorem is \cref{thm:field}. Under $\Hhyp$, the effective geometric and conic contracts, and either the torsor package $(T)$ with labelled $2$-descent or the primary-stability package $(S)$ with effective Selmer orders and divisor-class maps, it classifies the common $K$-solutions of every finite system in two variables. The same conclusion holds in any number of variables when the common affine zero locus over $\overline K$ has dimension at most one.
 
-\begin{thm}[Finitely generated subrings]
-Assume $\Hhyp$. Let $A\subset K$ be a finitely generated unital subring of a number field. There is a uniform algorithm that classifies the common solutions of every finite system in two variables over $A$. This includes $\Z$, rings of integers and rings of $S$-integers. The genus-one branch uses effective $S$-unit equations and does not call a rank algorithm.
-\end{thm}
+The finitely generated subring theorem is \cref{thm:subrings}. It assumes $\Hhyp$ together with the effective $S$-unit and residue-class procedures of Sections 6--7 and classifies finite systems over every finitely generated unital subring $A\subset K$. On genus-one components it uses the integral-point or unit-equation contract and does not infer integral solubility from the Jacobian rank.
 
 \subsection{Formalisation scope}
 
-The manuscript separates semantic contracts from their implementations. The Lean development in the accompanying repository defines number-field presentations, plane equations, local curve contracts, height and rank oracle contracts, finite classifications and the composition theorem for the three reductions. Its assembly lemmas compile without `sorry`, `admit` or project-specific axioms. The implementation of the geometric decomposition, the Selmer computation, the effective height theorem and the $S$-unit theorem remains an external input in the present development. This distinction is part of the mathematical statement: a compiled interface theorem is not a formal proof of an external arithmetic theorem.
+The Lean development mirrors this dependency structure without hiding it. It defines the semantic objects for presented number fields, plane equations, solution sets, height and rank contracts, genus-one torsor solubility, finite classifications and infinite descriptions. Its assembly lemmas show what follows once the bridge data are supplied. They do not formalise elimination, normalisation, local lifting, Selmer descent, Mordell--Weil generation, Faltings' finiteness theorem, primary Tate--Shafarevich stability or effective $S$-unit solving. The formalisation is therefore a conditional, auditable interface proof, not a complete machine-checked proof of every deep arithmetic result used by the manuscript.

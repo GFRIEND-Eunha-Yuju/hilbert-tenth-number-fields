@@ -1,59 +1,59 @@
-\section{Formalisation status and reproducibility}
+\section{Formalisation boundary and reproducibility}
 
-The formalisation follows the Nero scientific-writing contract: definitions expose the objects consumed by each proof, assumptions are named at the point where they enter, and the manuscript distinguishes proved statements, external inputs and assembly lemmas. The repository contains the source PDF checksum, the revised manuscript, the Lean source, build logs, the proof-dependency inventory and the independent review record.
+This section reports the declarations present in the Lean source and separates their proved consequences from supplied semantic contracts. A declaration compiling would establish only its Lean type and proof; it would not, by itself, implement an algorithm or prove an arithmetic theorem used to construct its inputs.
 
-\subsection{Lean interfaces}
+\subsection{Current Lean declarations}
 
-The file \texttt{lean/HilbertTenth/Foundations.lean} defines:
+The current entry point, \texttt{lean/Main.lean}, imports \texttt{HilbertTenth.Foundations}. That module defines the following objects and generic results:
 \begin{itemize}[leftmargin=2em]
-\item \texttt{NumberFieldPresentation}, with a field presentation name and module-finite number-field condition;
-\item \texttt{PlaneEquation} and its evaluation and solution-set definitions;
-\item \texttt{CurveInput}, \texttt{HeightOracle}, \texttt{EllipticCurveInput} and \texttt{RankOracle};
-\item \texttt{ParameterDescription} and \texttt{ClassificationOutput}, including finite indexed lists without a hidden decidable-equality assumption;
-\item \texttt{Theorem43Data}, \texttt{Theorem53Data} and \texttt{Theorem72Data}, whose fields are explicit bridge contracts;
-\item the composition theorem \texttt{theorem43\_relative} and the two conditional assembly theorems \texttt{theorem53\_conditional} and \texttt{theorem72\_conditional}.
+\item \texttt{PlaneEquation}, evaluation and solution sets, and \texttt{FiniteGeneratedSubring};
+\item \texttt{NumberFieldPresentation}, which records a name for a type already assumed to be a finite-dimensional field over $\mathbb{Q}$. It does not encode an effective field presentation. The current task and assembly structures are parameterised by a commutative ring and do not require this number-field structure;
+\item \texttt{FiniteListComplete}, \texttt{ClassificationOutput}, and \texttt{ParameterDescription}. A parameter description carries soundness, completeness and an explicit infinitude premise. The proved lemmas \texttt{ParameterDescription.solutionSet\_eq\_range} and \texttt{ParameterDescription.infinite\_solutions} derive consequences from those fields; they do not construct a description or classify a particular equation;
+\item \texttt{CurveInput}, \texttt{HeightOracle}, \texttt{EllipticCurveInput}, \texttt{RankOracle} and \texttt{ShaPrimaryStability}. These are semantic data/contracts, not implementations of height, rank or Selmer algorithms;
+\item \texttt{GenusOneCurveInput} and \texttt{GenusOneSolubilityOracle}. The latter has a Boolean decision field and a correctness contract for the represented curve's $K$-point predicate. It is an interface: no decision procedure or Kummer-image computation is implemented here;
+\item \texttt{D2Task}, \texttt{D2PlusTask} and \texttt{HeightTorsorTask}, followed by \texttt{Theorem43Data}, \texttt{Theorem53Data} and \texttt{Theorem72Data}.
 \end{itemize}
 
-The theorem fields for the geometric decomposition, Selmer computation, height theorem, primary stability and unit equations are data in the corresponding structures. They are therefore visible assumptions. In particular, \texttt{ShaPrimaryStability} exposes a prime, a Selmer-slope function and an eventual equality with the rank; it does not assert the Tate--Shafarevich theorem internally. The Lean code does not introduce a project-specific axiom and does not use \texttt{sorry} or \texttt{admit}.
+The boundary of the three assembly declarations is narrower than the corresponding manuscript proofs. \texttt{RelativeEquivalence} contains forward and backward maps but no field asserting that either map preserves the task correctness predicates. Thus \texttt{theorem43\_relative} only composes the two maps supplied in \texttt{Theorem43Data}; it does not establish correctness-preserving Turing reductions. The target type \texttt{HeightTorsorTask} does include a separate torsor-solubility oracle, so torsor solubility is not silently identified with Jacobian rank.
+
+\texttt{Theorem53Data} stores height/torsor and Sha-stability data together with a \texttt{classify} function whose result is already a \texttt{ClassificationOutput}. \texttt{theorem53\_conditional} applies this supplied function. Likewise, \texttt{Theorem72Data.subringBridge} supplies the desired subring classification output, and \texttt{theorem72\_conditional} applies it. Neither theorem derives its bridge from the preceding arithmetic inputs. The finite and infinite output constructors are semantic specifications; no general algorithm that produces those outputs is defined in this module.
 
 \begin{table}[ht]
 \centering
 \small
-\begin{tabular}{p{0.28\textwidth}p{0.28\textwidth}p{0.34\textwidth}}
+\begin{tabular}{p{0.25\textwidth}p{0.34\textwidth}p{0.35\textwidth}}
 \toprule
-Manuscript result & Lean status & Boundary \ \\
+Manuscript item & Present Lean content & Not established by that content \\
 \midrule
-Definition of $\Dtwo$, $\Dplus$ and classifications & Structures and definitions compile & Machine encodings are abstracted to semantic contracts. \\
-Lemma 2.1 and Lemma 2.3 & Documented proof and external algorithm contracts & Elimination, normalisation and local lifting libraries are not formalised here. \\
-Propositions 3.3 and 3.4 & Proof in manuscript; interfaces named in data structures & Faltings, effective Selmer and descent are external inputs. \\
-Theorem 4.3 & Conditional assembly theorem compiles & The geometric reductions are not represented as executable Lean programs. \\
-Proposition 5.1 and Theorem 5.3 & Conditional statement and assembly interface compile & $\Hhyp$, $\Shyp$ and the bridge to classical $\Sha$ are external. \\
-Sections 6 and 7 & Proofs and residue contracts in manuscript & Effective $S$-unit, conic and number-field algorithms are cited inputs. \\
+Equations and solution sets & Typed polynomial, evaluation and semantic predicates & Effective encodings and decision procedures \\
+Classification output & Finite-list and parameter-description contracts; generic consequences are proved & A classifier for a given system or an algorithm constructing its output \\
+Genus-one branch & Separate torsor-solubility oracle interface & A torsor solver, Kummer-image test or proof that such a solver is effective \\
+Theorem 4.3 & Composition of supplied forward/backward maps & Correctness preservation and the manuscript's arithmetic/geometric reductions \\
+Theorem 5.3 & Application of the supplied \texttt{classify} bridge & Derivation of that bridge from height, rank, Selmer or torsor inputs \\
+Theorem 7.2 & Application of the supplied \texttt{subringBridge} & Derivation of the bridge, residue tests or unit-equation algorithms \\
 \bottomrule
 \end{tabular}
-\caption{Correspondence between the manuscript and the current Lean development.}
+\caption{The current Lean declarations specify semantic interfaces and conditional assembly boundaries; they do not formalise the full manuscript proofs.}
 \label{tab:formalization}
 \end{table}
 
-\subsection{Build evidence}
+\subsection{External inputs and remaining formalisation}
 
-The reproducible build was run on the host \texttt{ZhangLabCQMU-3} using Lean 4.30.0 and the cached mathlib revision \texttt{c5ea00351c28e24afc9f0f84379aa41082b1188f}. The direct command was
-\begin{verbatim}
-LEAN_PATH=<cached mathlib and dependency paths> \\
-  lean -R . -o HilbertTenth/Foundations.olean \\
-  HilbertTenth/Foundations.lean
-LEAN_PATH=<cached mathlib and dependency paths> \\
-  lean -R . -o Main.olean Main.lean
-\end{verbatim}
-The first command succeeds with one unused-field warning for the subring parameter in the abstract assembly interface. The second command prints
-\begin{verbatim}
-HilbertTenth.theorem43_relative:
-  [propext, Classical.choice, Quot.sound]
-HilbertTenth.theorem53_conditional:
-  [propext, Classical.choice, Quot.sound]
-HilbertTenth.theorem72_conditional:
-  [propext, Classical.choice, Quot.sound]
-\end{verbatim}
-These are the standard logical axioms used by Lean and Mathlib. They are not evidence that the external arithmetic inputs have been proved in this repository.
+The following mathematical and algorithmic steps are not proved or implemented in the current module: effective decomposition of plane curves; normalization and descent; geometric-genus computation and effective transfer between models; singularity, boundary and local-lifting procedures; genus-zero conic solubility and parameterisation; the effective height input $(H)$; effective Selmer/descent calculations and Mordell--Weil generators; the primary Tate--Shafarevich stability input $(S)$; the genus-one torsor input $(T)$ and any Kummer-image membership procedure; effective Faltings-type finiteness bounds; effective $S$-unit and number-field unit algorithms; and the algorithmic transport of charts, exceptional sets and joint-residue conditions. Some of these obligations are mentioned in comments or hidden inside the opaque \texttt{d2\_to\_d2plus}, \texttt{d2plus\_to\_heightTorsor}, \texttt{classify} and \texttt{subringBridge} fields; they are not all separately formalised as named, proved components.
 
-The historical plane-curve modules copied from the earlier project are retained as an archive and are not imported by the current number-field entry point. Their prior clean rebuild is recorded separately because it used a different Lean toolchain and a different mathematical scope.
+Accordingly, the manuscript-level conditional equivalence
+\[
+D_2(K)\equiv_T D_2^+(K)\equiv_T
+\bigl(\operatorname{Height}(K),\operatorname{Torsor}_1(K)\bigr)
+\]
+and the one-way rank reduction
+\[
+\operatorname{Rank}(K)\le_T D_2^+(K)
+\]
+are not established by the current Lean declarations as correctness-preserving reductions. In particular, a rank value concerns the Jacobian and does not, by itself, decide whether its genus-one torsor has a $K$-point.
+
+\subsection{Recorded build evidence}
+
+The repository pins Lean \texttt{leanprover/lean4:v4.30.0} and Mathlib revision \texttt{c5ea00351c28e24afc9f0f84379aa41082b1188f}. An earlier build report records successful direct Lean commands on \texttt{ZhangLabCQMU-3}. That record is not a verified build certificate for the source files currently present: the archived source hashes differ from the current files, \texttt{reports/foundations-v430-final.log} is empty, and \texttt{reports/main-v430-final.log} contains only the three recorded \texttt{\#print axioms} outputs. The current SHA-256 values and this evidence limitation are listed in \texttt{reports/formalization-audit.md}. Therefore this section does not claim that the current Lean snapshot has been freshly compiled.
+
+The recorded axiom output lists \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} for each of the three assembly declarations. Such output does not discharge their explicit data parameters or prove the external arithmetic inputs. The historical \texttt{lean/Plane/} modules are not imported by \texttt{HilbertTenth.Foundations} and belong to a different project scope.

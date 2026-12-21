@@ -15,3 +15,7 @@ lean/**/*.olean
 lean/**/*.ilean
 lean/**/*.log
 .DS_Store
+
+# Local agent audit scratch not included in the release snapshot
+work/
+reports/*-audit-*.md

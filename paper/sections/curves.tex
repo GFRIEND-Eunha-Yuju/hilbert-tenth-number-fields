@@ -1,49 +1,80 @@
 \section{Curves, finite sets and local tests}
 
-We first describe the finite data that make the geometric reductions effective. The discussion is deliberately explicit because the later algorithms rely on the distinction between a curve, its normalisation and the original affine piece.
+A rational singular point need not have a rational branch. We therefore separate the exceptional points on the original affine set before passing to smooth projective models. On each model we keep the points to be deleted separate from the congruence conditions.
 
 \subsection{Effective presentations and decomposition}
 
-An affine input is a finite list of polynomial equations together with a finite list of inequations. Gröbner-basis computations over a presented number field decide radical membership, dimension and the equations of the reduced closure. A rational map is represented by finitely many charts, coordinate fractions and denominator guards. A proposed inverse is checked by substitution after clearing denominators. Thus a map and its inverse are finite certificates rather than informal references to a birational equivalence.
+We use exact arithmetic and polynomial factorisation in the presented number field~$K$ and its finite extensions, ideal arithmetic, and Gr\"obner bases for elimination, radicals, dimension and Hilbert polynomials. An affine input consists of equations and finitely many principal open conditions, allowing a finite union of such charts. We work with reduced loci. On a chart, adjoining $z$ with $zf=1$ imposes $f\ne0$; eliminating $z$ and taking the radical gives the closure. All tests of coverage and equality of loci below are over an algebraic closure, by testing the differences for emptiness.
+
+\paragraph{Finite sets and maps.} For a zero-dimensional chart, compute a monomial basis of its coordinate algebra. The zero algebra gives the empty list. Otherwise the characteristic polynomial of multiplication by each coordinate vanishes at the corresponding coordinate of every point, by Cayley--Hamilton. Factor these polynomials over $K$ and test the tuples of their $K$-roots in the original equations and open conditions. Splitting the polynomials first gives the geometric points when needed. For a projective set, use the affine coordinate charts and remove duplicates.
+
+A map is given on a finite cover by principal opens, with a target chart and coordinate fractions on each open. Elimination checks coverage, nonvanishing of denominators, the target equations and agreement on overlaps. For an isomorphism we also check both composites on the common refinements. Every morphism used below has such a description: regular functions are locally fractions and the source is quasi-compact. When existence is known, enumeration of complete finite descriptions in increasing encoding length therefore finds one.
 
 \begin{lem}[Effective curve decomposition]\label{lem:effective-curve-decomposition}
-Let $V\subset\A^n_K$ be a locally closed set whose geometric dimension is at most one. One can compute a finite set $E\subset V(K)$ and finitely many smooth projective geometrically integral curves $C_i/K$, finite subsets $B_i\subset C_i(\overline K)$, and explicit isomorphisms
-\[
- \phi_i:C_i\setminus B_i\longrightarrow U_i\subset V
-\]
-onto disjoint locally closed pieces such that
-\[
- V(K)=E\;\sqcup\;\bigsqcup_i \phi_i\bigl((C_i\setminus B_i)(K)\bigr).
-\]
-The genus of every $C_i$ is computable.
+Let $V\subset\A^n_K$ be locally closed of geometric dimension at most one. One can compute a finite set $E\subset V(K)$, smooth projective geometrically integral curves $C_i/K$ with their genera, finite reduced closed subsets $B_i\subset C_i$ over $K$, and $K$-isomorphisms $\phi_i:C_i\setminus B_i\to U_i$ onto disjoint locally closed subsets of $V$ such that
+\begin{equation*}
+ V(K)=E\;\sqcup\;\bigsqcup_i \phi_i\bigl((C_i\setminus B_i)(K)\bigr)\,.
+\end{equation*}
+Each open curve comes with an isomorphism to a smooth open of an absolutely irreducible affine plane curve and equations for the finite complement there. In genus zero one can also compute a smooth plane conic isomorphic to $C_i$ over $K$.
 \end{lem}
 
 \begin{proof}
-Compute the reduced geometric components after passing to a finite normal extension $L/K$ that splits the finite coefficient data. The extension and its Galois action are found by enumerating defining polynomials and checking the resulting factorisation and descent identities. A component moved by the Galois group cannot contain a $K$-point away from its intersections with its conjugates: a $K$-point lies on every conjugate component, hence belongs to the finite intersection set. Record those intersections, all isolated points, the singular locus and the boundary of the original locally closed set in $E$.
+If $V$ is empty or zero-dimensional, take $E:=V(K)$ by the finite procedure above. Otherwise put $X:=\overline V_{\mathrm{red}}$ and consider its geometric components. The isolated points, pairwise intersections of distinct curves, singular loci of the curves and boundary $X\setminus V$ form a finite Galois-stable set. Indeed, $V$ is dense and open in $X$, and each reduced geometric curve is smooth on a dense open. Remove this set from $X$ for the moment.
 
-A component fixed by the full Galois group descends to $K$. In a fixed monomial order, the reduced Gröbner basis is unique, so equality with every conjugate is a finite coefficient test. For each retained curve component, choose a nonconstant function in its function field. The primitive element theorem gives a finite plane model after shrinking by finitely many points. Enumerate the model and the chart maps simultaneously; coverage, disjointness and inverse identities are verified by elimination, so a correct tuple is eventually found.
+\emph{Descent.} The finitely many component ideals are defined over some finite Galois extension $L/K$. A component fixed by $\operatorname{Gal}(L/K)$ descends to $K$: in a fixed monomial order each conjugate of its reduced Gr\"obner basis is the same basis, so its coefficients lie in $K$. On such a component choose a nonconstant function $x$ over $K$. The function field is finite separable over $K(x)$, hence generated by one further element $y$. The irreducible relation of $x,y$ gives a plane model of positive $Y$-degree, absolutely irreducible by geometric integrality. The birational maps are inverse on nonempty smooth opens. Their complements on the two curves are finite.
 
-Normalise the plane model by the standard finite birational normalisation procedure. If the reduced model is singular, blow up the reduced singular locus. On a chart with centre ideal $(f_1,\ldots,f_m)$ and $f_i\neq0$, the new coordinate ring is obtained by adjoining the fractions $f_j/f_i$ and saturating the chart equation. Each nontrivial blow-up strictly enlarges the subring inside the finite normalisation. The quotient of the normalisation by the original one-dimensional structure sheaf has finite length, so this process stops. In characteristic zero, a regular curve is smooth. The projective Hilbert polynomial then gives the genus. The inverse images of the deleted affine points and points at infinity form $B_i$.
+Make the same construction over $L$ on the other components, enlarging $L$ normally if needed. Intersect the retained opens with all translates coming from their orbit on the same component, and restrict the plane charts accordingly. This removes only finitely many further points. The resulting pieces are disjoint and permuted by Galois. Their finite complement $D$ in $X$ descends to $K$ by the same basis argument.
 
-The singular and boundary points were recorded before normalisation, so a $K$-point that does not lift to a $K$-point of the normalisation is still tested through the finite set $E$. This is the step that prevents singular rational points from being lost.
+\emph{Finding the pieces.} Enumerate finite Galois extensions and all the following data together: equations over $K$ for $D$, locally closed pieces over $L$, plane opens and inverse maps. Require a disjoint cover of $X_L$ by $D_L$ and the pieces, with $D$ finite, the pieces contained in $V_L$ and permuted by Galois, and all data for fixed pieces defined over $K$. Check that the plane opens are nonempty and smooth with finite complement. Test absolute irreducibility by ruling out factorisations over $\overline K$: for each pair of positive degrees summing to the degree of the equation, equate coefficients and require a nonzero leading term in each factor. These are finite elimination tests. The preceding construction ensures termination.
+
+A $K$-point on a moved piece would lie on a disjoint conjugate. Thus only fixed pieces remain, together with $E:=(D\cap V)(K)$, computed on the original affine input. In particular we neither insert boundary points into $E$ nor require a rational lift of a singular point.
+
+\emph{Projective models.} Take the projective closure of each retained plane curve and repeatedly blow up the reduced singular locus, computed by the Jacobian criterion. For a centre ideal $(f_1,\ldots,f_s)$ the chart indexed by a nonzero $f_i$ is given by $f_i z_j=f_j$ saturated by $f_i$. Projective equations result by taking the graph closure of the ratios of homogeneous generators of a common degree. Each step is proper and birational between geometrically integral projective curves. A nonempty centre gives a nonisomorphism: its ideal becomes invertible on the blow-up, whereas at a singular point the maximal ideal is not principal. Both curves have global functions $K$, so $\dim_K H^1(\cO)$ strictly decreases by~\cite[Tag~0CE4]{StacksProject}. The process stops at a regular curve $C_i$, smooth in characteristic zero. Its Hilbert polynomial has constant term $1-g(C_i)$.
+
+The composite morphism is finite and is an isomorphism over the chosen smooth plane open. Take $B_i$ to be the reduced inverse image of its complement, including the points at infinity. Composing on the open with the inverse plane chart gives $\phi_i$ and the asserted partition.
+
+For $g(C_i)=0$, the anticanonical system embeds $C_i$ as a plane conic by~\cite[Tag~0C6N]{StacksProject}: the curve is smooth, proper and geometrically integral. Enumerate nonsingular ternary quadratics over $K$ together with inverse chart maps to find this model. This search requires no rational point.
 \end{proof}
+
+\paragraph{Conic arithmetic.} The separate conic input decides whether a nonsingular ternary quadratic has a nonzero zero over $K$. On a positive answer, enumeration finds a point. The pencil of lines through it parametrises the conic by the residual intersection point, with the tangent direction giving the chosen point itself. This gives an isomorphism with $\PP^1_K$; carry the deletions through its inverse. A negative answer leaves no points on this component.
+
+\paragraph{Heights in a fixed embedding.} Put $d:=[K:\Q]$. For $P=[x_0:\cdots:x_N]$ use the absolute logarithmic height
+\begin{equation*}
+ h(P):=\frac1d\sum_v [K_v:\Q_{v|\Q}]\log\max_j |x_j|_v,
+ \qquad h(\alpha):=h([1:\alpha])\,,
+\end{equation*}
+where the absolute values extend the usual ones on $\Q$. The product formula permits scaling by any nonzero $x_i$. Taking local maxima in that chart gives
+\begin{equation*}
+ \max_j h(x_j/x_i)\le h(P)\le\sum_{j\ne i} h(x_j/x_i)\,.
+\end{equation*}
+For an integer $B\ge1$, the primitive minimal polynomial of $\alpha\in K$ of degree $s$ with $h(\alpha)\le B$ has Mahler measure $\exp(s h(\alpha))$. Expanding the product of its linear factors bounds every coefficient by $2^d 3^{dB}$. Factor all nonconstant integer polynomials of degree at most $d$ in this box over $K$. Their roots in $K$ give a finite superset for each ratio. Test the resulting tuples on every chart. For a known point one obtains an integer upper bound in the other direction by bounding each conjugate of each ratio by the Cauchy root bound and using the leading coefficient in the Mahler measure.
+
+For a given smooth projective geometrically integral curve, the same plane chart search gives inverse maps on cofinite opens and both finite complements. In genus at least two, apply $\HeightTask(K)$ to the plane equation, enumerate both coordinates within the resulting finite search and transport only points in the common open. Add the separately computed projective complement before taking a maximum of projective height bounds, using $1$ for an empty list. Conversely, a projective bound gives the plane list by the inverse procedure, including the finite plane complement. Neither direction identifies heights on different models.
 
 \subsection{Local tests}
 
-At a finite place $v$ of $K$, let $\mathcal O_v$ be the valuation ring and $\mathfrak p_v$ its maximal ideal. A local test consists of a morphism $C\to\PP^m$ and a Boolean condition on primitive coordinate tuples modulo $\mathfrak p_v^r$, up to multiplication by a common unit. We allow finitely many places and finite Boolean combinations.
+Fix a finite place $v$, with valuation ring $\cO_v$, maximal ideal $\mathfrak p_v$ and valuation $\ord_v$ normalised to have value group $\Z$. For $r\ge1$ write $\rho_{v,r}$ for projective reduction modulo $\mathfrak p_v^r$: scale to integral coordinates with at least one unit and reduce up to a common unit. A depth-$r$ box in a fixed projective embedding is a fibre of this reduction in the ambient projective space.
+
+\begin{defn}
+A local test on a projective variety $X/K$ at $v$ consists of a morphism $F:X\to\PP^a_K$ given by finite charts, a depth $r\ge1$ and an explicit subset $A\subseteq\PP^a(\cO_v/\mathfrak p_v^r)$. It accepts $P\in X(K_v)$ if $\rho_{v,r}(F(P))\in A$. We allow finite Boolean combinations of these predicates on the product of the local point sets at finitely many finite places.
+\end{defn}
+
+On a smooth projective curve a generically defined map to projective space extends across every missing point: divide the coordinates by a local uniformiser to the minimum of their orders in the local discrete valuation ring. The extensions agree on overlaps and can be found by the chart search, checking agreement on a dense open. In particular $[f:1]$ takes the value $[1:0]$ at a pole of $f\in K(C)$. Compute the pole set as this fibre and exclude it whenever an affine value is required. For $a\in\cO_v$, the condition $f(P)\in a+\mathfrak p_v^r$ on the remaining points is the projective test $y$ a unit and $x-ay\equiv0\pmod{\mathfrak p_v^r}$ on primitive coordinates $[x:y]$. Deletions are imposed separately, even under negation.
 
 \begin{lem}[Local stability]\label{lem:local-stability}
-For a smooth projective $K$-variety, a finite Boolean combination of the local tests above is clopen in the local topology. On a projective curve, one can compute a depth $b$ such that every residue box of depth at least $b$ has a constant test value. Emptiness of the intersection of the test with the local points is semidecidable; a nonempty box is accepted only after a local-point certificate, such as a smooth Hensel lift, has been found.
+For a projective $X\subseteq\PP^N_K$ and a finite list of local tests, one can compute depths $b_v$ and truth tables on the source boxes that agree with all tests on actual local points. The resulting Boolean conditions are clopen, and emptiness on the product of local point sets is semidecidable. If an elliptic curve $E/K$ acts on $X$ by a given morphism, one can compute $m_v\ge1$ such that $m_v E(K_v)$ preserves every test at $v$ before any point deletions.
 \end{lem}
 
 \begin{proof}
-The reduction map from a projective integral model over $\mathcal O_v$ to its finite residue scheme is continuous. A condition on primitive coordinates modulo $\mathfrak p_v^r$ is a union of residue balls, hence is open and closed. Finite Boolean combinations preserve this property. A rational map on a smooth projective curve extends across a pole after cancelling the minimum valuation of its coordinates, so finitely many charts suffice.
+Normalise the first unit coordinate to $1$, with earlier coordinates in $\mathfrak p_v$ and later ones in $\cO_v$. These disjoint compact charts admit finite subdivision by residue digits. On each chart clear constant denominators in the defining equations of $X$. At depth $b$ discard a box if an equation is nonzero modulo $\mathfrak p_v^b$.
 
-To compute a stability depth, cover the curve by the chosen charts and enumerate residue levels. On each residue class, either the defining equations have no solution modulo a level, or a Jacobian minor becomes a unit and Hensel's lemma supplies a stable lift. If neither certificate is available, refine the box. Compactness of the projective local curve implies that finitely many stable boxes cover it. The search therefore terminates at a common depth $b$.
+For each test try all its charts. Require the principal open conditions and denominators to be certified nonzero by reduction, after integral scaling. On such a chart clear the denominators of the target tuple and multiply by a common constant to obtain integral polynomials $F_0,\ldots,F_a$. Their values are known modulo $\mathfrak p_v^b$ throughout the box. If one is nonzero to this precision, the minimum $s$ of their valuations is determined. As soon as $b\ge s+r$, division by a uniformiser to the power $s$ determines the primitive reduction at depth $r$ on every actual point of the box.
 
-The equation check is kept separate from the test check. A shallow residue class may satisfy the congruence defining the equation without containing a genuine local point; for example, a singular residue class can persist to several levels without a Hensel lift. Thus a marked box is accepted only with an actual local solution certificate, and a box with a proved empty reduction is discarded.
+Refine boxes not yet discarded or labelled for every test. An infinite branch would converge to a tuple in the compact chart. Off $X$ some equation eventually fails. At a point of $X(K_v)$ each test has a valid chart with nonzero denominators and a nonzero target tuple, so the required precision is eventually reached. Both alternatives contradict an unresolved branch. Finite branching now gives termination. Refine to the largest depth $b_v$ reached, giving arbitrary labels to discarded boxes. This proves uniformity and clopenness, also for Boolean combinations on products.
+
+A true label does not certify a point. To semidecide emptiness, continue subdividing the accepted product boxes, discarding any box where an equation fails in some factor. If none contains a solution, the same compactness argument eventually discards them all. On $\PP^1$ every ambient box already contains a local point.
+
+For the action, apply the construction to the tests pulled back along $X\times E\to X$, using the two sets of projective charts separately. Let $b$ be a common depth in the $E$ coordinate and $M$ the number of ambient depth-$b$ boxes for $E$. If $U,U^{\prime}\in E(K_v)$ have the same reduction, then $U\cdot P$ and $U^{\prime}\cdot P$ have the same test values for every $P\in X(K_v)$. Thus $U-U^{\prime}$ belongs to the common stabiliser. This subgroup has index at most $M$, so $m_v:=M!$ annihilates the quotient.
 \end{proof}
 
-\begin{remark}
-The finite exceptional set in the decomposition lemma is not absorbed into the local-box argument. Every exceptional point is substituted into the original equations and local conditions directly.
-\end{remark}
+Uniformity for affine values also holds on a specified finite union of boxes disjoint on the curve from the poles. Indeed, write $f=A/B$ on regular charts with integral coefficients. Subdivide as above until a chart applies and $s:=\ord_v B$ is fixed. Two inputs agreeing to depth $b$ give values differing by an element of $\mathfrak p_v^{b-2s}$ by cross multiplication. Refining to $b\ge r+2s$ thus suffices for precision $r$. This argument needs a pole-free compact domain. For example, even valuation is clopen on $K_v^\times$ but is not constant at any uniform projective depth near zero. An arbitrary clopen predicate is usable here only with effective data, such as a finite labelled residue partition on the full projective locus. Points of $E$ in \cref{lem:effective-curve-decomposition} are always tested in their original affine coordinates.

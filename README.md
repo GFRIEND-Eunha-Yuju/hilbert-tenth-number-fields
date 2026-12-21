@@ -1,102 +1,90 @@
 # Hilbert's Tenth Problem in Two Variables: Number Fields and Finitely Generated Subrings
 
-This repository contains the revised manuscript and the accompanying Lean development for
+This repository contains the manuscript and accompanying Lean development for
 **Hilbert's Tenth Problem in Two Variables: Number Fields and Finitely Generated Subrings**.
 
 - **Author:** Taoyu Zhu
-- **Affiliation:** none was present in the source records, so no affiliation is supplied
-- **Acknowledgement:** “The author thanks GFRIEND for the encouragement their music provided throughout this work.”
+- **Affiliations:** Biomedical Pioneering Innovation Center (BIOPIC), Peking University; Ourproof
+- **Acknowledgements:** The author thanks the contributors to the Goldbach Open Conjecture Platform and the Zhihu AI4S Community. On a personal note, the author is grateful to Sowon, Yerin, Eunha, Yuju, SinB and Umji of GFRIEND for eleven years of companionship through their music.
 - **Neroli scientific-writing snapshot:** `30754386c9c58ad5e8f6fe9639bd3e38df348c15`
-- **Release:** `v0.1.0`
+- **Release package:** `v0.2.0`
 
-## What the paper proves
+## Mathematical scope and conditions
 
-The manuscript gives complete reduction proofs for the stated algorithm contracts and keeps the
-external arithmetic inputs visible.
+The manuscript gives a conditional relative reduction and classification for polynomial
+ equations in two variables over presented number fields and finitely generated subrings.
+It is not an unconditional solution of Hilbert's Tenth Problem over arbitrary number fields.
+The proof decomposes a plane zero locus into finite exceptional sets and smooth projective
+curves, treats genus zero by conic arithmetic, keeps genus-one torsor solubility separate from
+Jacobian rank, and enumerates higher-genus points under an effective height contract.
 
-1. The relative result identifies the two-variable existence task with the positive-genus
-   existence task and with the pair consisting of rank computation and effective height bounds:
-   `D₂(K) ≡T D₂⁺(K) ≡T (Rank(K), Height(K))`.
-2. Under `(H)` (effective height bounds) and `(S)` (the primary Selmer-stability input), every
-   finite system of polynomial equations in two variables over a presented number field has a
-   uniform classification algorithm.
-3. Under `(H)` together with the effective `S`-unit theorem used in the manuscript, the same
-   classification holds over finitely generated unital subrings of number fields.
-4. The reduced finite-dimensional ring corollary is handled by decomposition into a product of
-   number fields together with the joint finite-residue condition.
+For a genus-one curve, rational-point solubility is a torsor question. The rank of its Jacobian
+alone does not decide whether the torsor has a rational point. The proposed recovery of Jacobian
+rank from `D₂⁺` uses labelled 2-Selmer classes and requires an effective conversion from the
+covering models to admissible `D₂⁺` queries, including the finite projective complement.
 
-The paper also treats common zero loci in any number of ambient variables when the geometric
- dimension is at most one.
+The classification statements are conditional on the effective inputs stated in the manuscript,
+including effective height bounds `(H)`, primary Selmer stability `(S)`, genus-one torsor
+solubility `(T)`, curve decomposition and normalization, Mordell--Weil and finite-fibre
+procedures, conic arithmetic, effective `S`-unit procedures, and finite residue computations.
+The paper gives complete proofs relative to these explicitly named contracts.
 
 ## Formalization status
 
-The Lean development formally checks the semantic interfaces and the conditional assembly lemmas
-used by the manuscript:
+The Lean source records semantic interfaces and selected assembly lemmas. It does not constitute
+a formal proof of the full manuscript or of the deep arithmetic inputs.
 
-- `lean/HilbertTenth/Foundations.lean` defines number-field presentations, plane equations,
-  solution sets, curve and height contracts, rank contracts, finite classifications,
-  `ShaPrimaryStability`, and the three assembly theorems.
-- `lean/Main.lean` runs `#print axioms` for the three assembly theorems.
-- The project contains no project-specific `axiom`, `sorry`, or `admit`.
-- The reported axioms are the standard Lean/Mathlib logical axioms
-  `propext`, `Classical.choice`, and `Quot.sound`.
+- `lean/HilbertTenth/Foundations.lean` defines `GenusOneCurveInput`,
+  `GenusOneSolubilityOracle`, `HeightTorsorTask`, and `ShaPrimaryStability`. Torsor solubility
+  is an explicit interface separate from the Jacobian rank interface.
+- `theorem43_relative` composes the two `RelativeEquivalence` values supplied in
+  `Theorem43Data`; it does not construct those reductions from arithmetic algorithms.
+- `theorem53_conditional` and `theorem72_conditional` assemble outputs supplied through the
+  `classify` and `subringBridge` fields. Those fields are bridge contracts, not implementations
+  proved by these theorems.
+- The current formalization does not prove effective descent, the labelled-covering-to-`D₂⁺`
+  bridge, Mordell--Weil generation, height bounds, genus-one torsor solubility,
+  Tate--Shafarevich finiteness, or effective `S`-unit procedures.
 
-The external mathematics remains explicit input to the formalization. The repository does **not**
-claim that it re-proves Faltings' theorem, effective curve decomposition, Selmer/descent, height
-theorems, Tate--Shafarevich finiteness, or the effective `S`-unit solver inside Lean. The current
-formalization is therefore a conditional, auditable formalization of the paper's contracts and
-assembly proofs, rather than a claim that every deep arithmetic theorem has been rebuilt in
-Mathlib.
+The semantic interface and assembly layer was checked on `ZhangLabCQMU-3` (`172.16.47.3`) on
+21 December 2026. The check used Lean 4.30.0 and Mathlib revision
+`c5ea00351c28e24afc9f0f84379aa41082b1188f`; see [reports/build-report.md](reports/build-report.md).
+The printed axiom lists for the three assembly theorems contain `propext`, `Classical.choice`,
+and `Quot.sound`. They describe the compiled interface layer and do not certify the external
+arithmetic contracts.
 
-The `lean/Plane/` directory is a separately audited historical rational plane-curve archive. It
-is not imported by the current number-field entry point and is not evidence for arbitrary number
-fields.
+The `lean/Plane/` directory is a separately maintained historical rational plane-curve archive.
+It is not imported by the current number-field entry point and is not evidence for the arbitrary
+number-field claims.
 
 ## Reproduce the build
 
-The recorded release build was performed on `ZhangLabCQMU-3` with Lean 4.30.0 and the pinned
-Mathlib revision in `lean/lakefile.toml`.
-
-### Paper
-
-From `paper/`, with TeX Live installed:
+With Lean 4.30.0, the pinned Mathlib checkout and TeX Live installed:
 
 ```bash
-latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build main.tex
+export PATH=/home/zhuty/.elan/toolchains/leanprover--lean4---v4.30.0/bin:$PATH
+bash scripts/check-build.sh
 ```
 
-The release PDF is [paper/main.pdf](paper/main.pdf).
+The script checks the pinned toolchain and Mathlib revision, builds the paper, runs
+`lake build HilbertTenth`, checks `lean/Main.lean`, and copies the resulting PDF to
+`paper/main.pdf`. It does not install dependencies.
 
-### Lean
-
-From `lean/`, after obtaining the pinned Mathlib dependency:
-
-```bash
-lake build
-```
-
-The release checks were also run directly with the cached Mathlib library on the build host:
-
-```bash
-lean -R . -o HilbertTenth/Foundations.olean HilbertTenth/Foundations.lean
-lean -R . -o Main.olean Main.lean
-```
-
-The exact commands, host details, hashes, and axiom output are recorded in
-[reports/build-report.md](reports/build-report.md).
+The manuscript source is [paper/main.tex](paper/main.tex). The exact source and evidence map is
+in [reports/claim-evidence-ledger.md](reports/claim-evidence-ledger.md).
 
 ## Repository map
 
-- `paper/` — LaTeX source, bibliography, and compiled manuscript
-- `lean/HilbertTenth/` — current number-field formalization
-- `lean/Plane/` — historical rational plane-curve archive, clearly separated from the current entry point
-- `reports/` — theorem inventory, dependency graph, source audit, build report, formalization audit,
-  independent review, and credits
-- `metadata/` — Zenodo metadata prepared for archival upload
+- `paper/` — LaTeX source and manuscript
+- `lean/HilbertTenth/` — current number-field formalization source
+- `lean/Plane/` — separate historical rational plane-curve archive
+- `reports/` — theorem inventory, audits, build record, and provenance
+- `metadata/` — Zenodo metadata
 - `CITATION.cff` — citation metadata
-- `SHA256SUMS` — release integrity manifest
+- `SHA256SUMS` — integrity manifest for the tracked release snapshot
 
 ## Citation
 
-Please cite the repository using [CITATION.cff](CITATION.cff). The manuscript and the formalization
-should be cited together when referring to the conditional results and their Lean contracts.
+Please cite the repository using [CITATION.cff](CITATION.cff). Describe the mathematical results as
+conditional and distinguish the manuscript's proof obligations from the Lean interfaces and
+assembly lemmas.

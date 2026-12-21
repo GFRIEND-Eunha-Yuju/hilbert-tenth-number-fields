@@ -1,23 +1,29 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite the manuscript and the accompanying Lean formalization."
+message: "If you use this work, please cite the manuscript and the accompanying Lean development. Acknowledgements: the Goldbach Open Conjecture Platform, the Zhihu AI4S Community, and GFRIEND music for eleven years of companionship."
 title: "Hilbert's Tenth Problem in Two Variables: Number Fields and Finitely Generated Subrings"
 authors:
   - family-names: Zhu
     given-names: Taoyu
+    affiliation: "Biomedical Pioneering Innovation Center (BIOPIC), Peking University; Ourproof"
 type: software
-version: "0.1.0"
-date-released: 2026-12-20
+version: "0.2.0"
 license: MIT
 repository-code: "https://github.com/GFRIEND-Eunha-Yuju/hilbert-tenth-number-fields"
 abstract: >-
-  Conditional relative computability and classification algorithms for polynomial equations in
-  two variables over number fields and finitely generated subrings, with an auditable Lean
-  formalization of the semantic contracts and assembly lemmas.
+  A manuscript on conditional reductions and classification procedures for polynomial equations
+  in two variables over number fields and finitely generated subrings. The genus-one branch
+  distinguishes rational-point solubility of a torsor from the rank of its Jacobian. The proposed
+  rank recovery from positive-genus existence uses labelled 2-Selmer descent and remains
+  conditional on an effective covering-to-query bridge, including the finite projective
+  complement. The Lean source records semantic interfaces and selected assembly lemmas; its
+  reduction and classification bridges are supplied contracts, and the deep arithmetic inputs
+  and full manuscript arguments are not formally proved there.
 keywords:
   - Hilbert's tenth problem
   - Diophantine equations
   - number fields
   - elliptic curves
+  - genus-one torsors
   - Tate-Shafarevich groups
   - Lean
   - formalization

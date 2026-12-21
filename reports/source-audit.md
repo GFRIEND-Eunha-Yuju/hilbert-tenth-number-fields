@@ -1,19 +1,19 @@
 # Preserved source audit
 
-The following document is the read-only audit made from the original input PDF before the current formalization and release build. Its historical `SOURCE_ONLY / PROPOSED MAP` status describes that earlier audit, not the current compiled release. The current status is recorded in `formalization-audit.md` and `build-report.md`.
+The following is a read-only design audit made from the original input PDF. Its `SOURCE_ONLY / PROPOSED MAP` label is historical and describes that audit's inspected snapshot only; the retained material here does not establish the audit's exact date. It is not a status statement about the present repository. Later source/build evidence and its limits are recorded in `build-report.md`; the mathematical scope audit is in `formalization-audit.md`.
 
 ---
 
 # 《Hilbert’s tenth problem in two variables: Number fields and finitely generated subrings》Lean 形式化地图
 
-> **审计性质：只读；状态：`SOURCE_ONLY / PROPOSED MAP`。** 本文件给出论文主要对象、命题和依赖关系的 Lean 形式化设计，不是 Lean 源码，也不声称任何论文证明已编译或验证。此轮没有改动 PDF、Nero 仓库、服务器或 Lean 工程；没有运行 `lake build`，没有执行 `#print axioms`，也没有向 GitHub 或 Zenodo 上传内容。
+> **历史审计：`SOURCE_ONLY / PROPOSED MAP`。** 本文件给出依据原始 PDF 整理的 Lean 形式化设计；它本身不是 Lean 源码或编译凭证。留存材料没有确定该审计的准确日期。下文关于“此轮”的操作记录只适用于这次历史审计，不描述后来在仓库中出现的 Lean 文件及构建记录。
 
 ## 1. 审计对象与证据边界
 
 - 论文 PDF：[`Hilbert-Tenth-Number-Fields.pdf`](/Users/joshua/Downloads/Hilbert-Tenth-Number-Fields.pdf)，18 页；SHA-256：`eeae25f8e3c33c3b3ccfe61a5ee8cbd4291a74c9e37516b50a597fabbdcdae73`。
 - Nero 框架：`nero-17/neroli-scientific-writing`，审阅快照 commit `30754386c9c58ad5e8f6fe9639bd3e38df348c15`。本图采用其 `references/lean-formalisation.md` 的声明纪律：只报告已核查覆盖、版本、构建、外部数学输入和代码对应关系；声明必须与代码证据相符。
 - 论文第 1.2 节特别说明：论文自身的算法归约没有被所引 Lean 记录验证；[15]、[16] 涉及第 5 节所引外部算术结果。该说明不能转写成“本文已 Lean 形式化”。
-- 审查工作区未发现论文专用 `lakefile.lean`、`lean-toolchain` 或 `.lean` 文件。先前只读环境记录显示 `.1`、`.3` 可连接，但两台服务器的 `lean` / `lake` 均不在 PATH；本次不在服务器上创建或修改文件。
+- 在这次只读审计所检查的工作区快照中，未发现论文专用 Lean 工程文件；审计记录称当时 `.1`、`.3` 环境中的 `lean` / `lake` 不在 PATH，且该轮没有在服务器创建或修改文件。该观察只适用于那份快照，不应用来描述当前仓库：当前仓库已含 `lean/lean-toolchain`、`lean/lakefile.toml` 与 Lean 源文件，相关留存构建材料的边界见 `build-report.md`。
 - 交接审查记录称已启动 20 个并发只读审查线程，覆盖局部测试、曲线拆分、Selmer、秩、高度、属零/一、子环、零因子和外部依赖。这里把它们作为交叉审查输入，不把线程数当作证明正确性的证据。
 
 **证据标签**：`P` = 论文正文直接陈述；`M` = 对数学结构的形式化建模建议；`E` = 依赖外部定理或尚未核实的库覆盖；`B` = 算法/计算性义务，不能仅靠非构造存在命题替代。
@@ -253,6 +253,6 @@ flowchart TD
 6. **建模算法假设和主结论。** 将 `(H)`、`(S)`、Faltings 输入、有效 `S`-unit 输入作为精确假设或已审定外部声明；先定理 4.3，再推导 5.1、5.3、6.2、6.4、7.2 及推论。
 7. **按 Nero 出正式覆盖说明。** 只有在实现后，才填写 Lean 版本、mathlib revision、逐节覆盖、真实 build 状态、axiom 结果、外部输入声明方式和对应 Git commit/release。逐目标用依赖审计核验，不从源码 grep 或单次构建推断“无未完成证明”。
 
-## 8. 当前状态（Nero 风格的准确措辞）
+## 8. 历史审计状态
 
-**Formalisation status: `SOURCE_ONLY / PROPOSED MAP`.** 本审计依据 2026-12-20 的 PDF 快照及 Nero commit `30754386c9c58ad5e8f6fe9639bd3e38df348c15` 整理了论文对象、主要结果、建议声明边界、预期依赖和外部输入。当前没有论文专用 Lean 工程；Lean 版本与 mathlib revision 未确定；构建和 axiom 审计未运行；没有可对应论文版本的 Lean repository commit 或 release。因而不能声明“已形式化”“已通过构建”“不依赖 `sorryAx`”或“Lean 已验证本文算法”。
+**该轮的状态标签：`SOURCE_ONLY / PROPOSED MAP`.** 这段结论只适用于本文件所记审计检查的 PDF 与工作区快照：该轮整理了论文对象、主要结果、建议声明边界、预期依赖和外部输入，但没有在那一轮检查中建立或构建 Lean 工程，也没有运行 axiom 审计。留存材料未能确定该审计的准确日期；该结论也不能覆盖后来出现的 Lean 工程或日志。当前可核对到的工具链、哈希、日志内容及尚不能由这些材料证明的事项，见 `build-report.md`；本文级形式化边界见 `formalization-audit.md`。

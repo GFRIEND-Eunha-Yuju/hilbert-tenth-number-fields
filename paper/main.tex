@@ -41,6 +41,10 @@
 \newcommand{\Hhyp}{\mathrm{(H)}}
 \newcommand{\Shyp}{\mathrm{(S)}}
 \newcommand{\Turing}{\equiv_{\mathrm T}}
+\newcommand{\RankTask}{\operatorname{Rank}}
+\newcommand{\HeightTask}{\operatorname{Height}}
+\newcommand{\TorsorTask}{\operatorname{Torsor}}
+\newcommand{\Thyp}{\mathrm{(T)}}
 \DeclareMathOperator{\ord}{ord}
 \DeclareMathOperator{\Norm}{N}
 \DeclareMathOperator{\Frac}{Frac}
@@ -56,16 +60,20 @@
 \allowdisplaybreaks[2]
 \raggedbottom
 \title{\bfseries Hilbert's Tenth Problem in Two Variables\\[2pt]\large Number Fields and Finitely Generated Subrings}
-\author{Taoyu Zhu}
-\date{20 December 2026}
+\author{
+Taoyu Zhu$^{1,2}$\\[4pt]
+\small $^{1}$ Biomedical Pioneering Innovation Center (BIOPIC), Peking University\\
+\small $^{2}$ Ourproof
+}
+\date{21 December 2026}
 \hypersetup{pdftitle={Hilbert's Tenth Problem in Two Variables: Number Fields and Finitely Generated Subrings},pdfauthor={Taoyu Zhu},pdfsubject={Conditional relative computability for Diophantine equations}}
 \begin{document}
 \maketitle
 \begin{abstract}
-We study uniform procedures for deciding and classifying solutions of polynomial equations in two variables over number fields and finitely generated subrings. The central reduction is conditional only where the arithmetic inputs are conditional: existence on arbitrary plane curves is uniformly equivalent to the pair consisting of elliptic-curve rank computation and effective height bounds, while classification over number fields uses a height algorithm together with a primary finiteness input for Tate--Shafarevich groups. For finitely generated subrings, effective unit equations replace the rank input on genus-one pieces. We give complete reduction proofs at the level of explicit algorithm contracts, isolate every external theorem, and record a Lean formalisation of the contracts and assembly lemmas.
+We give conditional reductions and classification procedures for polynomial equations in two variables over presented number fields and finitely generated subrings. The proof decomposes a plane zero locus into finitely many exceptional points and smooth projective curves, treats genus zero by conic arithmetic, separates genus-one torsor solubility from Jacobian rank, and enumerates higher-genus points from an assumed effective height bound. A fibre-deletion argument converts a positive-genus existence oracle into an effective height bound, while labelled $2$-Selmer descent recovers Jacobian rank from torsor queries and the reverse reduction uses finite fibres over Mordell--Weil coset representatives. Under the explicit geometry, descent, height, Selmer, unit-equation and residue contracts stated below, these constructions yield the relative equivalences and finite or infinite classifications proved in the paper. The Lean development formalises semantic interfaces and assembly lemmas for these contracts, not the deep arithmetic algorithms themselves, so the result is a conditional relative classification rather than an unconditional solution of Hilbert's Tenth Problem in two variables.
 \end{abstract}
 \section*{AI Disclosure}
-The author developed the problem statement and the mathematical scope. OpenAI's ChatGPT and collaborating Codex agents assisted with source auditing, proof exposition, the Lean interfaces and reproducibility files. The formalisation repository is available at \url{https://github.com/GFRIEND-Eunha-Yuju/hilbert-tenth-number-fields}.
+The author wrote the supplied manuscript and determined its mathematical scope. OpenAI's ChatGPT and collaborating Codex agents assisted with source auditing, proof exposition, Lean interface design and reproducibility files. The formalisation repository is available at \url{https://github.com/GFRIEND-Eunha-Yuju/hilbert-tenth-number-fields}.
 \tableofcontents
 \input{sections/introduction}
 \input{sections/curves}

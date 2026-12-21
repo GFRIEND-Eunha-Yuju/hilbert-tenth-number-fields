@@ -1,27 +1,33 @@
 {
   "upload_type": "software",
   "title": "Hilbert's Tenth Problem in Two Variables: Number Fields and Finitely Generated Subrings",
-  "description": "Revised manuscript and Lean formalization of conditional relative computability and classification algorithms for polynomial equations in two variables over number fields and finitely generated subrings. The Lean project formally checks semantic contracts and conditional assembly lemmas; deep arithmetic inputs remain explicit external assumptions.",
+  "description": "Version 0.2.0 of a manuscript and accompanying Lean development on conditional reductions and classification procedures for polynomial equations in two variables over number fields and finitely generated subrings. The genus-one branch distinguishes torsor solubility from the rank of the Jacobian. Rank recovery from positive-genus existence uses labelled 2-Selmer descent and remains conditional on an effective covering-to-admissible-query bridge, including the finite projective complement. The Lean source records semantic interfaces and selected assembly lemmas: its relative reductions and classification bridges are supplied contracts, not arithmetic constructions proved in Lean. Effective height bounds, primary Selmer stability, torsor solubility, descent, Mordell-Weil procedures, and other deep inputs remain external. The author thanks the contributors to the Goldbach Open Conjecture Platform and the Zhihu AI4S Community. On a personal note, the author is grateful to Sowon, Yerin, Eunha, Yuju, SinB and Umji of GFRIEND for eleven years of companionship through their music.",
   "creators": [
     {
-      "name": "Zhu, Taoyu"
+      "name": "Zhu, Taoyu",
+      "affiliation": "Biomedical Pioneering Innovation Center (BIOPIC), Peking University; Ourproof"
     }
   ],
-  "publication_date": "2026-12-20",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
   "keywords": [
     "Hilbert's tenth problem",
     "Diophantine equations",
     "number fields",
     "elliptic curves",
+    "genus-one torsors",
     "Lean",
     "formalization"
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/GFRIEND-Eunha-Yuju/hilbert-tenth-number-fields/releases/tag/v0.1.0",
-      "relation": "isSupplementTo",
+      "identifier": "https://doi.org/10.5281/zenodo.25458332",
+      "relation": "isVersionOf",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/GFRIEND-Eunha-Yuju/hilbert-tenth-number-fields/releases/tag/v0.2.0",
+      "relation": "isSupplementedBy",
       "resource_type": "software"
     }
   ]

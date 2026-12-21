@@ -1,67 +1,137 @@
 \section{What a bivariate existence test computes}
 
-This section proves the two reductions from a smooth positive-genus existence oracle to the arithmetic tasks used later. The constructions keep the input in two variables.
+A positive answer from $\Dplus(K)$ lets us find a point by enumeration. To ask whether any points remain, we need another equation in two variables. We obtain one by recording every rational point on the vertical fibre through the point just found and then deleting that fibre.
 
 \subsection{Deleting fibres without adding a variable}
 
-Let $G(X,Y)\in K[X,Y]$ be an absolutely irreducible equation and let $a_1,\ldots,a_s$ be the abscissas of the finitely many fibres that meet the singular or exceptional locus. Choose a polynomial $h_0(X)$ vanishing at exactly those abscissas, with distinct minimal polynomials as factors. Choose $c\in K$ so that $h_0$ and $G(X,c)$ are coprime. Such a $c$ exists because only finitely many horizontal choices make a common factor possible.
+Let $D\subset\A^2_K$ have absolutely irreducible equation $G(X,Y)=0$ with $\deg_Y G>0$. For every $a\in\overline K$ the polynomial $G(a,Y)$ is nonzero. Otherwise $X-a$ would divide $G$ over $\overline K$, forcing $D$ to be a vertical line. Thus every vertical fibre is finite, possibly empty.
 
-\begin{lem}[Fibre deletion]
-With $h_0$ and $c$ as above, define
+For a finite Galois-stable set of abscissas to be removed, let $h_0\in K[X]$ be the product of their distinct monic minimal polynomials, with empty product $1$. Each root $a$ of $h_0$ rules out only finitely many values of $c$ through the condition $G(a,c)=0$. Since $K$ is infinite, enumeration with a polynomial gcd test finds $c\in K$ such that
 \[
- G^*(X,Z)=G\bigl(X,c+h_0(X)Z\bigr).
+ \gcd\bigl(h_0(X),G(X,c)\bigr)=1.
 \]
-Then $G^*=0$ has no point over a root of $h_0$, and away from those fibres the maps
+Write $D_{h_0}$ for the open subset of $D$ where $h_0(X)\ne0$, and put
 \[
- (x,y)\longmapsto \left(x,\frac{y-c}{h_0(x)}\right),
- \qquad
- (x,z)\longmapsto (x,c+h_0(x)z)
+ G^*(X,Z):=G\bigl(X,c+h_0(X)Z\bigr).
 \]
-are inverse isomorphisms between the original curve with the selected fibres removed and the new affine curve.
+
+\begin{lem}\label{lem:fibre-deletion}
+The affine plane curve $G^*=0$ is isomorphic over $K$ to $D_{h_0}$ via $(x,z)\mapsto(x,c+h_0(x)z)$. If the deleted fibres contain all geometric singular points of $D$, the new curve is smooth and geometrically integral, with the same smooth projective model as $D$.
 \end{lem}
 
 \begin{proof}
-The first assertion follows from $h_0(x)=0$ and $G(x,c)\neq0$. Since $h_0$ and $G(X,c)$ are coprime, there are $A,B\in K[X]$ with
+Put $R:=K[X,Y]/(G)$ and $S:=K[X,Z]/(G^*)$. Polynomial subtraction and the B\'ezout identity give $Q\in K[X,Z]$ and $A,B\in K[X]$ with
 \[
- A(X)h_0(X)+B(X)G(X,c)=1.
+ G^*=G(X,c)+h_0Q,\qquad Ah_0+BG(X,c)=1.
 \]
-Modulo $G^*$, the second term is zero after setting $Z=0$, so $A(X)h_0(X)=1$ on the relevant coordinate ring. Hence $h_0$ is invertible there, and the two displayed maps are regular and inverse. The construction preserves geometric integrality and the smooth projective model because it is an isomorphism on the open curve.
+Hence $h_0(A-BQ)=1$ in $S$. In particular, the whole curve $G^*=0$ lies over $h_0\ne0$. The following $K[X]$-algebra maps are therefore defined:
+\[
+ \begin{aligned}
+ R[1/h_0]&\longrightarrow S, & Y&\longmapsto c+h_0Z, & h_0^{-1}&\longmapsto A-BQ,\\
+ S&\longrightarrow R[1/h_0], & Z&\longmapsto (Y-c)/h_0.
+ \end{aligned}
+\]
+The first substitution sends $G$ to $G^*$ and the second sends $G^*$ to $G$. The composite on $R[1/h_0]$ fixes $Y$ and $h_0^{-1}$, and the composite on $S$ fixes $Z$. This proves the isomorphism. The open $D_{h_0}$ is dense since $X$ is nonconstant on $D$. It inherits geometric integrality and the function field of $D$, and is smooth once all singular points have been removed.
 \end{proof}
 
-\subsection{Height from the existence oracle}
+\begin{ex}[A single fibre-deletion step]
+Take
+\[
+ G(X,Y)=Y^2-X^3+X,\qquad h_0(X)=X,
+ \qquad c=1.
+\]
+Then
+\[
+ G(X,1)=1-X^3+X,
+ \qquad \gcd\bigl(X,G(X,1)\bigr)=\gcd(X,1)=1,
+\]
+and the transformed equation is
+\[
+ G^*(X,Z)=(1+XZ)^2-X^3+X.
+\]
+Consequently the maps in the lemma become
+\[
+ (x,z)\longmapsto (x,1+xz),
+ \qquad
+ (x,y)\longmapsto \left(x,\frac{y-1}{x}\right),
+\]
+and identify \(G^*=0\) with
+\[
+ D_X:=\{G=0\}\cap\{X\ne0\}.
+\]
+Here the fibre \(X=0\) is deleted because \(G(0,1)=1\), so the chosen value \(c=1\) is not a point of that fibre. This example illustrates only the deletion step; it does not introduce a third Diophantine variable.
+\end{ex}
 
-\begin{prop}
-The task $\operatorname{Height}(K)$ reduces to $\Dplus(K)$. The same oracle decides whether a smooth projective geometrically integral curve of positive genus has a $K$-point.
+\subsection{Height bounds and projective points}
+
+We use the effective plane models and zero-dimensional computations of \cref{lem:effective-curve-decomposition}. More precisely, for a smooth projective geometrically integral curve $C/K$ and a specified finite Galois-stable set $B$ of geometric points, we require a birational plane model $D$ as above and an explicit $K$-isomorphism
+\[
+ \phi:U\xrightarrow{\sim}V,\qquad U\subset C\setminus B,\quad V\subset D
+\]
+between nonempty opens with computable finite complements. Choose a nonconstant $X\in K(C)$ and a primitive element $Y$ for the finite separable extension $K(C)/K(X)$. Clearing denominators in the minimal polynomial of $Y$ and removing the content gives $G$. The plane image is geometrically integral since $C$ is, and $K(C)=K(X,Y)$ gives a rational inverse by expressing the original affine coordinates in $X,Y$.
+
+Let $U_0\subset C\setminus B$ and $V_0\subset D_{\mathrm{sm}}$ be dense opens on which the forward map $f$ and the inverse map $g$, respectively, are regular. Take
+\[
+ U:=U_0\cap f^{-1}(V_0),\qquad V:=V_0\cap g^{-1}(U_0).
+\]
+The rational identities $g\circ f=\mathrm{id}$ and $f\circ g=\mathrm{id}$ hold throughout $U$ and $V$, respectively, so the restrictions are inverse isomorphisms. Check the denominator conditions and both identities by clearing denominators and testing ideal membership on the charts. The complements are proper closed subsets of curves, hence finite, and their equations follow from the chart conditions. This construction requires no rational base point on $C$.
+
+\begin{prop}\label{prop:height-from-existence}
+Under these effective assumptions, $\HeightTask(K)$ reduces to $\Dplus(K)$. For $C$ of positive genus, the same oracle decides whether $(C\setminus B)(K)$ is nonempty, in particular whether a smooth projective genus-one torsor has a $K$-point.
 \end{prop}
 
 \begin{proof}
-Start with an absolutely irreducible affine plane curve of genus at least two. Use \cref{lem:effective-curve-decomposition} in the plane and record all fibres through singular, boundary or deleted points. Their $K$-points are finite and are computed directly. Apply the fibre-deletion lemma to the remaining open curve; every query is smooth, geometrically integral, affine and of positive genus.
+First take an affine input $D$ for $\HeightTask(K)$. Its geometric genus is at least two, so it cannot be a vertical line. Compute the abscissas of all geometric singular points from $G=G_X=G_Y=0$ and form $h_0$ as above. Initialise a list $L$ with all points of $D(K)$ on $h_0=0$: for each root $a\in K$ of $h_0$, factor $G(a,Y)$ over $K$ and take every distinct root in $K$. This counts singular points on the original curve even when they have no rational lift to its normalisation.
 
-If a query has a positive answer, enumerate $K^2$ in the fixed power-basis encoding until a point appears. Delete the complete vertical fibre through its abscissa by multiplying $h_0$ by $X-a$. The remaining open curve is again an admissible query. The process terminates because the original smooth projective curve has only finitely many $K$-points by Faltings' theorem \cite{Faltings1983}; every positive answer removes at least one new point. When the oracle returns negative, all remaining points are in the recorded finite fibres or have already been found. Their heights have a maximum, which is computed by increasing rational upper approximations to the exact height values. The empty list receives bound $1$.
+At each stage choose $c$ for the current $h_0$ and form $G^*$ from the original $G$. By \cref{lem:fibre-deletion} this is an admissible query to $\Dplus(K)$, and its rational points correspond exactly to $D(K)\setminus L$. On a positive answer enumerate $K^2$ in the fixed power basis until $G^*(a,z)=0$. Then $h_0(a)\ne0$ and $(a,c+h_0(a)z)\in D(K)$. Factor the original polynomial $G(a,Y)$ and append the entire fibre
+\[
+ \{(a,b): b\in K,\ G(a,b)=0\}
+\]
+to $L$. Replace $h_0$ by $h_0(X)(X-a)$ and choose $c$ afresh: the old value may satisfy $G(a,c)=0$. The new query omits precisely the additional fibre just recorded.
 
-For a projective curve, first compute a birational plane model and inverse maps on cofinite opens. The finite complement is tested separately. The same fibre-deletion construction handles the open part, and the exceptional points are added to the final height bound. Genus one is included in the existence assertion because a projective genus-one curve has a point exactly when one of its affine models has a point after the finite exceptional set has been tested.
+Each positive answer removes at least one new rational point from the smooth open. This open embeds in the smooth projective model, whose rational points are finite by the theorem of Faltings~\cite{Faltings1983}. Thus the loop reaches a negative answer, when $L=D(K)$. For each original coordinate $\alpha$ in the list, let $H$ be the largest absolute coefficient of its primitive integral minimal polynomial and $d$ its degree. If $u$ is the leading coefficient, every conjugate has modulus at most $1+H/|u|$ by the Cauchy root bound. The minimal-polynomial formula for the absolute logarithmic height gives
+\[
+ h(\alpha)\le \frac{\log|u|}{d}+\log\bigl(1+H/|u|\bigr)
+ \le \log(2H)\le 2H.
+\]
+The maximum of these integers $2H$, or $1$ for the empty list, solves $\HeightTask(K)$.
+
+Now let $C$ have positive genus and take the chart $\phi:U\to V$ above. Form $h_0$ from all abscissas of $D\setminus V$, including those of the singular points. Then $D_{h_0}\subset V$. Removing whole fibres may discard further points of $V$, so the exceptional set on the original curve is
+\[
+ F:=\bigl((C\setminus B)\setminus U\bigr)
+    \;\sqcup\;\phi^{-1}\bigl(V\cap\{h_0=0\}\bigr).
+\]
+Compute the rational points of the first set directly on projective charts of $C$, testing the original equations and the exclusions in $B$. This accounts for points at infinity and branches above singularities. For the second set, factor $G(a,Y)$ for each rational root $a$ of $h_0$ and apply $\phi^{-1}$ to every resulting rational point in $V$. A rational singular point of $D$ need not lift to a rational point of $C$.
+
+The chart identifies $(C\setminus B)\setminus F$ with $D_{h_0}$. If $F(K)$ is nonempty, return any of its points. Otherwise choose $c$ as in \cref{lem:fibre-deletion} and query $G^*=0$ once. This curve is smooth and geometrically integral with smooth projective model $C$, so the query is admissible. A negative answer proves emptiness, while a positive answer yields a witness by enumeration followed by $(x,z)\mapsto\phi^{-1}(x,c+h_0(x)z)$. For a smooth open curve use its effective smooth projective completion with boundary $B$; for a projective curve take $B=\varnothing$. This decides $\TorsorTask_1(K)$ even when $C(K)$ may be infinite.
 \end{proof}
 
 \subsection{Rank from the existence oracle}
 
-Fix an elliptic curve $E/K$ and an integer $m\ge2$. Effective descent computes the finite Selmer group $\Sel_m(E/K)$, labels its elements by torsors $C_\xi$, and constructs a smooth projective genus-one model for each torsor \cite{PoonenSelmer2002}. The standard exact sequence is
+For an elliptic curve $E/K$, the Kummer sequence gives the exact sequence~\cite{PoonenSelmer2002}
 \[
- 0\longrightarrow E(K)/mE(K)\longrightarrow \Sel_m(E/K)
- \longrightarrow \Sha(E/K)[m]\longrightarrow0.
+ 0\longrightarrow E(K)/2E(K)\longrightarrow \Sel_2(E/K)
+ \xrightarrow{\rho}\Sha(E/K)[2]\longrightarrow0.
 \]
+We assume effective labelled $2$-descent: the procedure lists every element $\xi\in\Sel_2(E/K)$ exactly once and supplies a smooth projective genus-one curve $C_\xi$ representing the $E$-torsor of class $\rho(\xi)\in H^1(K,E)$. The labels distinguish Selmer elements even when the underlying curves are isomorphic.
 
-\begin{prop}
-The task $\operatorname{Rank}(K)$ reduces to $\Dplus(K)$.
+\begin{prop}\label{prop:rank-from-existence}
+Under effective labelled $2$-descent and the geometric assumptions of \cref{prop:height-from-existence}, $\RankTask(K)$ reduces to $\Dplus(K)$.
 \end{prop}
 
 \begin{proof}
-For every $\xi\in\Sel_m(E/K)$, use the explicit descent model and its affine charts. A torsor has a $K$-point exactly when its labelled class is zero in $H^1(K,E)$; equivalently, its $K$-points can be found by the $\Dplus$ query followed by enumeration on a positive answer. The existence oracle therefore counts the soluble labelled Selmer classes.
-
-For $m=2$, the soluble classes are exactly the image of $E(K)/2E(K)$. If $r=\rank E(K)$, then
+For each label $\xi$, apply \cref{prop:height-from-existence} to the whole projective curve $C_\xi$. A rational point trivialises the torsor by translation, and the trivial torsor has a rational point. Thus the soluble labels are exactly $\ker\rho$. Counting labels rather than isomorphism classes gives
 \[
- \#(E(K)/2E(K))=2^r\#E(K)[2].
+ M:=\#\{\xi\in\Sel_2(E/K):C_\xi(K)\ne\varnothing\}
+   =\#\bigl(E(K)/2E(K)\bigr).
 \]
-The torsion subgroup and its $2$-torsion are computed by standard number-field elliptic-curve arithmetic. Thus the number of soluble Selmer labels determines $r$ by taking the base-two logarithm after division by $\#E(K)[2]$. The computation is finite and does not use the finiteness of $\Sha(E/K)$.
-
-The torsor may initially be projective. Choose a finite affine cover and query an admissible smooth positive-genus affine chart; if the point lies in the finite complement, test that complement directly. Hence the oracle is used only on inputs satisfying the contract of $\Dplus$.
+By the Mordell--Weil theorem, $E(K)\simeq\Z^r\oplus T$ with $T$ finite. Multiplication by $2$ on $T$ has kernel and cokernel of the same order, so
+\[
+ M=2^r\#T[2]=2^r\#E(K)[2].
+\]
+On a short Weierstrass model $y^2=f(x)$, the rational $2$-torsion consists of the identity and the points $(a,0)$ for the roots $a\in K$ of $f$. Factoring $f$ therefore gives the divisor $\#E(K)[2]$, and $\log_2(M/\#E(K)[2])$ gives the rank. Only the finite $2$-Selmer group enters the count; finiteness of $\Sha(E/K)$ is unnecessary.
 \end{proof}
+
+\begin{remark}
+This finite covering argument reduces torsor solubility to the rank task under the effective Jacobian, divisor-class and fibre-computation contracts stated above. Rank alone still does not identify the class of a specified torsor in $H^1(K,E)$; the algorithm uses the finite covering map to turn that question into finitely many explicit fibre tests.
+\end{remark}
