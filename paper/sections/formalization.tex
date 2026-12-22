@@ -4,17 +4,32 @@ This section reports the declarations present in the Lean source and separates t
 
 \subsection{Current Lean declarations}
 
-The current entry point, \texttt{lean/Main.lean}, imports \texttt{HilbertTenth.Foundations}. That module defines the following objects and generic results:
+The current entry point, \texttt{lean/Main.lean}, imports the aggregate module
+\texttt{HilbertTenth}. The aggregate imports the number-field modules, the certified contract
+layers, and the historical \texttt{Plane} archive. The following objects and generic results
+are relevant to the number-field formalisation:
 \begin{itemize}[leftmargin=2em]
 \item \texttt{PlaneEquation}, evaluation and solution sets, and \texttt{FiniteGeneratedSubring};
 \item \texttt{NumberFieldPresentation}, which records a name for a type already assumed to be a finite-dimensional field over $\mathbb{Q}$. It does not encode an effective field presentation. The current task and assembly structures are parameterised by a commutative ring and do not require this number-field structure;
 \item \texttt{FiniteListComplete}, \texttt{ClassificationOutput}, and \texttt{ParameterDescription}. A parameter description carries soundness, completeness and an explicit infinitude premise. The proved lemmas \texttt{ParameterDescription.solutionSet\_eq\_range} and \texttt{ParameterDescription.infinite\_solutions} derive consequences from those fields; they do not construct a description or classify a particular equation;
 \item \texttt{CurveInput}, \texttt{HeightOracle}, \texttt{EllipticCurveInput}, \texttt{RankOracle} and \texttt{ShaPrimaryStability}. These are semantic data/contracts, not implementations of height, rank or Selmer algorithms;
 \item \texttt{GenusOneCurveInput} and \texttt{GenusOneSolubilityOracle}. The latter has a Boolean decision field and a correctness contract for the represented curve's $K$-point predicate. It is an interface: no decision procedure or Kummer-image computation is implemented here;
-\item \texttt{D2Task}, \texttt{D2PlusTask} and \texttt{HeightTorsorTask}, followed by \texttt{Theorem43Data}, \texttt{Theorem53Data} and \texttt{Theorem72Data}.
+\item \texttt{D2Task}, \texttt{D2PlusTask} and the legacy bundled \texttt{HeightTorsorTask}, followed by \texttt{Theorem43Data}, \texttt{Theorem53Data} and \texttt{Theorem72Data};
+\item \texttt{HeightTorsorProduct}, \texttt{HeightRankProduct}, and certified relative-equivalence
+structures in \texttt{OracleProducts.lean} and \texttt{CertifiedContracts.lean}.
 \end{itemize}
 
-The boundary of the three assembly declarations is narrower than the corresponding manuscript proofs. \texttt{RelativeEquivalence} contains forward and backward maps but no field asserting that either map preserves the task correctness predicates. Thus \texttt{theorem43\_relative} only composes the two maps supplied in \texttt{Theorem43Data}; it does not establish correctness-preserving Turing reductions. Moreover, the manuscript has two distinct product targets, $(\operatorname{Height},\operatorname{Torsor}_1)$ and $(\operatorname{Height},\operatorname{Rank})$. The current \texttt{HeightTorsorTask} bundles rank, height and torsor oracles together, so it is not a direct type-level representation of either product. Torsor solubility is represented separately from Jacobian rank, but the task signatures still need to be split to match the theorem.
+The boundary of the assembly declarations is narrower than the corresponding manuscript proofs.
+The plain \texttt{RelativeEquivalence} contains forward and backward maps but no field asserting
+that either map preserves task correctness. Thus \texttt{theorem43\_relative} only composes the
+maps supplied in \texttt{Theorem43Data}; it does not establish correctness-preserving Turing
+reductions. The current source also defines the two manuscript product targets separately,
+$(\operatorname{Height},\operatorname{Torsor}_1)$ and $(\operatorname{Height},\operatorname{Rank})$.
+Their certified variants add two-sided inverse laws for the supplied maps, which is a stronger
+semantic contract, but still does not define an executable oracle protocol, termination proof, or
+the arithmetic/geometric construction of those maps. The older \texttt{HeightTorsorTask} remains
+as a bundled compatibility interface in \texttt{Foundations.lean}; it is not the type-level
+representation used by the separate product declarations.
 
 \texttt{Theorem53Data} stores height/torsor and Sha-stability data together with a \texttt{classify} function whose result is already a \texttt{ClassificationOutput}. \texttt{theorem53\_conditional} applies this supplied function. Likewise, \texttt{Theorem72Data.subringBridge} supplies the desired subring classification output, and \texttt{theorem72\_conditional} applies it. Neither theorem derives its bridge from the preceding arithmetic inputs. The finite and infinite output constructors are semantic specifications; no general algorithm that produces those outputs is defined in this module.
 
@@ -28,7 +43,7 @@ Manuscript item & Present Lean content & Not established by that content \\
 Equations and solution sets & Typed polynomial, evaluation and semantic predicates & Effective encodings and decision procedures \\
 Classification output & Finite-list and parameter-description contracts; generic consequences are proved & A classifier for a given system or an algorithm constructing its output \\
 Genus-one branch & Separate torsor-solubility oracle interface & A torsor solver, Kummer-image test or proof that such a solver is effective \\
-Theorem 4.3 & Composition of supplied forward/backward maps & Correctness preservation and the manuscript's arithmetic/geometric reductions \\
+Theorem 4.3 & Separate height--torsor and height--rank products; plain map composition and certified supplied inverse laws & Correctness-preserving oracle semantics, termination, and construction of the arithmetic/geometric reductions \\
 Theorem 5.3 & Application of the supplied \texttt{classify} bridge & Derivation of that bridge from height, rank, Selmer or torsor inputs \\
 Theorem 7.2 & Application of the supplied \texttt{subringBridge} & Derivation of the bridge, residue tests or unit-equation algorithms \\
 \bottomrule
@@ -39,7 +54,8 @@ Theorem 7.2 & Application of the supplied \texttt{subringBridge} & Derivation of
 
 \subsection{External inputs and remaining formalisation}
 
-The following mathematical and algorithmic steps are not proved or implemented in the current module: effective decomposition of plane curves; normalization and descent; geometric-genus computation and effective transfer between models; singularity and boundary analysis, finite local chart/residue computations, and local-emptiness semidecision; genus-zero conic solubility and parameterisation; the effective height input $(H)$; effective Selmer/descent calculations and Mordell--Weil generators; the primary Tate--Shafarevich stability input $(S)$; the genus-one torsor input $(T)$ and any Kummer-image membership procedure; effective Faltings-type finiteness bounds; effective $S$-unit and number-field unit algorithms; and the algorithmic transport of charts, exceptional sets and joint-residue conditions. Some of these obligations are mentioned in comments or hidden inside the opaque \texttt{d2\_to\_d2plus}, \texttt{d2plus\_to\_heightTorsor}, \texttt{classify} and \texttt{subringBridge} fields; they are not all separately formalised as named, proved components.
+The following mathematical and algorithmic steps are not proved or implemented in the current
+module; they remain external inputs to the assembly contracts: effective decomposition of plane curves; normalization and descent; geometric-genus computation and effective transfer between models; singularity and boundary analysis, finite local chart/residue computations, and local-emptiness semidecision; genus-zero conic solubility and parameterisation; the effective height input $(H)$; effective Selmer/descent calculations and Mordell--Weil generators; the primary Tate--Shafarevich stability input $(S)$; the genus-one torsor input $(T)$ and any Kummer-image membership procedure; effective Faltings-type finiteness bounds; effective $S$-unit and number-field unit algorithms; and the algorithmic transport of charts, exceptional sets and joint-residue conditions. Some of these obligations are mentioned in comments or hidden inside the opaque \texttt{d2\_to\_d2plus}, \texttt{d2plus\_to\_heightTorsor}, \texttt{classify} and \texttt{subringBridge} fields; they are not all separately formalised as named, proved components.
 
 Accordingly, neither manuscript-level conditional equivalence
 \[
@@ -53,10 +69,15 @@ nor the intermediate one-way rank reduction
 \[
 \operatorname{Rank}(K)\le_T D_2^+(K)
 \]
-is established by the current Lean declarations as a correctness-preserving reduction. In particular, a rank value concerns the Jacobian and does not, by itself, decide whether its genus-one torsor has a $K$-point.
+is established by the current Lean declarations as a full executable reduction. The certified product
+structures prove only the inverse laws explicitly supplied in their data; they do not construct or
+prove the deep arithmetic and geometric bridge. In particular, a rank value concerns the Jacobian
+and does not, by itself, decide whether its genus-one torsor has a $K$-point.
 
 \subsection{Recorded build evidence}
 
-The repository pins Lean \texttt{leanprover/lean4:v4.30.0} and Mathlib revision \texttt{c5ea00351c28e24afc9f0f84379aa41082b1188f}. The frozen source was freshly built on two independent workers on 22 December 2026. On both workers, \texttt{lake build HilbertTenth} and \texttt{lake env lean Main.lean} returned exit code zero. The resolved Lake manifest has SHA-256 \texttt{9bb2bbe7188f46bcc2252db8e269553446a1b29f67078bca3ffc4d891a85abf3}; the public build summary is in \texttt{reports/build-report.md}.
+The repository pins Lean \texttt{leanprover/lean4:v4.30.0} and Mathlib revision \texttt{c5ea00351c28e24afc9f0f84379aa41082b1188f}. The Lean source was freshly built on two independent workers on 22 December 2026. A further clean build of the final manuscript and documentation candidate on \texttt{.3} is recorded in \texttt{reports/build-report.md}; paper and Lean checks are reported separately so the earlier Lean-only evidence is not confused with the final paper build. The resolved Lake manifest has SHA-256 \texttt{9bb2bbe7188f46bcc2252db8e269553446a1b29f67078bca3ffc4d891a85abf3}.
 
-The printed axiom output lists \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} for each of the assembly declarations. Such output does not discharge their explicit data parameters or prove the external arithmetic inputs. The historical \texttt{lean/Plane/} modules are not imported by \texttt{HilbertTenth.Foundations} and belong to a different project scope.
+The printed axiom output lists \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} for each of the assembly declarations. Such output does not discharge their explicit data parameters or prove the external arithmetic inputs. The aggregate \texttt{lean/HilbertTenth.lean} imports the historical \texttt{lean/Plane/}
+modules for compilation. They belong to a separate rational plane-curve scope and do not supply
+the current number-field bridge.

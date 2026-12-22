@@ -7,7 +7,7 @@ This repository contains the manuscript and Lean companion development for
 - **Affiliations:** Biomedical Pioneering Innovation Center (BIOPIC), Peking University; Ourproof
 - **Acknowledgements:** The author thanks the contributors to the Goldbach Open Conjecture Platform and the Zhihu AI4S Community. On a personal note, the author is grateful to Sowon, Yerin, Eunha, Yuju, SinB and Umji of GFRIEND for eleven years of companionship through their music.
 - **Writing framework:** Neroli scientific-writing snapshot `30754386c9c58ad5e8f6fe9639bd3e38df348c15`
-- **Release:** `v0.2.0`
+- **Version target:** `v0.2.0` (the already-public GitHub tag and Zenodo deposit require synchronized final read-back before this candidate can be called the complete release).
 
 ## Mathematical scope
 
@@ -36,10 +36,15 @@ lemmas. It does not constitute a machine-checked proof of the full manuscript or
 arithmetic inputs.
 
 - `lean/HilbertTenth/Foundations.lean` defines `GenusOneCurveInput`,
-  `GenusOneSolubilityOracle`, `HeightTorsorTask`, and `ShaPrimaryStability`. Torsor solubility
-  is an explicit interface separate from the Jacobian rank interface.
-- `theorem43_relative` composes the `RelativeEquivalence` values supplied in
-  `Theorem43Data`; it does not construct those reductions from arithmetic algorithms.
+  `GenusOneSolubilityOracle`, the legacy bundled `HeightTorsorTask`, and `ShaPrimaryStability`.
+  Torsor solubility is an explicit interface separate from the Jacobian rank interface.
+- `lean/HilbertTenth/OracleProducts.lean` defines the two separate Theorem 4.3 products,
+  `HeightTorsorProduct` and `HeightRankProduct`, together with their assembly lemmas. The
+  certified variants in `CertifiedContracts.lean` add inverse laws to the supplied maps.
+- `theorem43_relative` composes plain `RelativeEquivalence` values supplied in
+  `Theorem43Data`; the certified product lemmas compose supplied maps with inverse-law
+  certificates. None of these declarations constructs the arithmetic reductions or their
+  oracle-call and termination semantics.
 - `theorem53_conditional` and `theorem72_conditional` assemble outputs supplied through the
   `classify` and `subringBridge` fields. Those fields are bridge contracts, not implementations
   proved by these theorems.
@@ -47,25 +52,20 @@ arithmetic inputs.
   bridge, Mordell--Weil generation, general height bounds, genus-one torsor solubility,
   Tate--Shafarevich finiteness, or effective `S`-unit procedures.
 
-The `lean/Plane/` directory is a separately maintained historical rational plane-curve archive.
-It is not imported by the current number-field entry point and is not evidence for arbitrary
-number-field claims.
+The top-level `lean/HilbertTenth.lean` aggregate imports both the current number-field modules
+and the `lean/Plane/` archive. The `Plane` declarations remain historical rational
+plane-curve material; they are not part of the number-field bridge and are not evidence for
+arbitrary number-field claims.
 
 ## Fresh-build evidence
 
-The source snapshot was frozen before the release checks. Two isolated remote workers then ran
-fresh builds on **22 December 2026** with Lean `4.30.0` and Mathlib revision
-`c5ea00351c28e24afc9f0f84379aa41082b1188f`. On both workers:
-
-```text
-lake build HilbertTenth     -> exit 0
-lake env lean Main.lean     -> exit 0
-```
-
-The dependency manifest hash is
+The Lean source snapshot previously passed independent checks on `.1` and `.3` with Lean
+`4.30.0` and Mathlib revision `c5ea00351c28e24afc9f0f84379aa41082b1188f`. The final manuscript,
+documentation, and generated release files are rebuilt separately from a clean remote project copy;
+see [reports/build-report.md](reports/build-report.md) for the final candidate evidence and
+[reports/formalization-audit.md](reports/formalization-audit.md) for the proof-status audit. The
+resolved dependency manifest SHA-256 is
 `9bb2bbe7188f46bcc2252db8e269553446a1b29f67078bca3ffc4d891a85abf3`.
-See [reports/build-report.md](reports/build-report.md) for the exact evidence summary and
-[reports/formalization-audit.md](reports/formalization-audit.md) for the proof-status audit.
 
 The printed axiom lists for the assembly theorems contain `propext`, `Classical.choice`, and
 `Quot.sound`. They describe the compiled interface layer and do not certify the external
@@ -94,7 +94,8 @@ bash scripts/check-release.sh
 ```
 
 The second command is the final clean-tree gate used before publication. It checks metadata,
-tracked-file coverage, and every listed SHA-256 value.
+tracked-file coverage, and every listed SHA-256 value. A tarball is excluded from the tracked-file
+manifest and is verified separately against its archive checksum.
 
 ## Repository map
 

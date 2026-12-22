@@ -1,5 +1,7 @@
 # Hilbert's Tenth Problem in Two Variables — v0.2.0
 
+**Publication status:** final candidate; the pre-existing public tag/deposit must be updated or superseded and read back before this version is designated a complete release.
+
 This release revises the manuscript and Lean companion package with the corrected author block,
 affiliations, acknowledgements, proof-process abstract, expanded background introduction,
 conditional scope, relative proofs, and a source-to-claim evidence ledger.
@@ -28,18 +30,20 @@ than hiding them behind unproved project axioms.
 
 ## Build evidence
 
-The release source was frozen and built independently on two isolated remote workers on
-**22 December 2026** with Lean `4.30.0`, Mathlib revision
+The Lean source was built independently on two isolated remote workers, and the final manuscript
+and documentation candidate was rebuilt from a clean remote project on **22 December 2026** with
+Lean `4.30.0`, Mathlib revision
 `c5ea00351c28e24afc9f0f84379aa41082b1188f`, and manifest hash
 `9bb2bbe7188f46bcc2252db8e269553446a1b29f67078bca3ffc4d891a85abf3`.
-Both `lake build HilbertTenth` and `lake env lean Main.lean` returned exit code `0`.
-The final paper is 28 pages, 474,886 bytes, and has SHA-256 `d47446148c4bfc179a231d8be6932cf20a558616587b9f074f7c2adc9055dfcf`; the archive and
-source hashes are recorded in `SHA256SUMS` and `reports/build-report.md`.
+Both `lake build HilbertTenth` and `lake env lean Main.lean` returned exit code `0` on all
+three checks. The final candidate paper is 28 pages, 475,699 bytes, and has SHA-256
+`a0923a27d38b9909f34db1f782027de08e71d3836181c98f4d37adcd5a5d5825`; tracked source hashes
+are recorded in `SHA256SUMS` and `reports/build-report.md`; the generated source archive is verified
+separately and uploaded as a release asset.
 
 The result is a conditional relative classification, not an unconditional solution of binary
 Hilbert's Tenth Problem.
 
 ## Archival links
 
-The GitHub tag for this package is `v0.2.0`. The Zenodo record, DOI, deposited filenames, and
-file hashes are recorded in `zenodo-status.md` after external archival read-back.
+A public `v0.2.0` tag and Zenodo deposit already exist for an earlier snapshot. The new candidate is not a complete archival release until the GitHub commit, tag, Release assets and Zenodo metadata/files have been synchronized and read back. Do not infer publication completion from this prepared release note.

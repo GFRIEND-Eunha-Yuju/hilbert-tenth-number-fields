@@ -56,17 +56,24 @@ The following data cannot be independently re-chosen in separate lemmas:
 
 A later Lean theorem may use a shared witness only through a named structure whose compatibility fields have already been proved. Separate opaque functions of the desired result do not satisfy this requirement.
 
-## 4. Current source mismatch that must be resolved
+## 4. Current source boundary after the v0.2.0 correction pass
 
-`Foundations.lean` currently has the following boundary:
+The frozen source corrects the earlier task-shape mismatch but does not close the algorithmic
+contracts above:
 
-- `RelativeEquivalence` stores forward and backward functions but no correctness-preservation or termination fields;
-- `HeightTorsorTask` contains rank, height and torsor oracles together, while the manuscript has two separate products `(Height, Torsor₁)` and `(Height, Rank)`;
-- `Theorem43Data` supplies both maps and `theorem43_relative` only composes them;
-- `Theorem53Data.classify` supplies the final classification output;
-- `Theorem72Data.subringBridge` supplies the final subring output.
+- `Foundations.lean` retains `HeightTorsorTask` as a legacy bundle; `OracleProducts.lean` now
+  gives separate `(Height, Torsor₁)` and `(Height, Rank)` target structures;
+- plain `RelativeEquivalence` still contains maps without correctness-preservation or termination
+  fields; certified variants add two-sided inverse laws to supplied maps, not oracle semantics;
+- `Theorem43Data` and the separate product data structures supply bridge maps; their assembly
+  theorems compose supplied data rather than construct arithmetic reductions;
+- `Theorem53Data.classify` and `Theorem72Data.subringBridge` still supply classification outputs;
+- number-field finite encodings, verifiers, shared witnesses and proof of bridge completeness remain
+  open obligations.
 
-The frozen replacement must state, for each reduction, the input encoding, output encoding, oracle-call semantics, correctness preservation, and termination. The replacement must also use the same shared witnesses listed above.
+Any later implementation must state the input/output encoding, oracle-call semantics, correctness
+preservation and termination for each reduction. The separate product types repair the earlier
+type-shape mismatch only; they do not satisfy these Phase 1 closure requirements.
 
 ## 5. Dependency order for the next gate
 

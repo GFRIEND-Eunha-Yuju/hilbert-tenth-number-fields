@@ -12,10 +12,10 @@ Jacobian, while genus-one solubility also depends on the torsor class.
 | Fibre deletion lemma | Removes finitely many bad vertical fibres while staying in two variables | Effective coprime choice and explicit chart identities | Used in the manuscript proof; represented by the curve bridge rather than an executable Lean map |
 | Height from existence proposition | Reduces effective height bounds to the positive-genus existence oracle | Faltings finiteness and effective curve presentation; hypothesis `(H)` | Assembly dependency recorded by `HeightOracle`; deep theorem external |
 | Rank from existence proposition | Extracts a rank computation from positive-genus existence through soluble elliptic/Selmer branches | Effective descent, torsor models, elliptic-curve arithmetic; rank is only a one-way reduction | Rank is represented by `RankOracle`; the descent implementation is external |
-| Genus-one torsor-solubility proposition | Decides whether a genus-one curve `C/K` has a `K`-point by deciding whether `[C]` is trivial in `H^1(K, Jac(C))` | Effective torsor solver `(T)`, such as descent plus a terminating Kummer-image or local-global contract | Not an explicit Lean structure in the current snapshot; must not be inferred from `RankOracle` |
+| Genus-one torsor-solubility proposition | Decides whether a genus-one curve `C/K` has a `K`-point by deciding whether `[C]` is trivial in `H^1(K, Jac(C))` | Effective torsor solver `(T)`, such as descent plus a terminating Kummer-image or local-global contract | `GenusOneSolubilityOracle` is an explicit semantic interface; no solver or Kummer-image implementation is supplied, and it must not be inferred from `RankOracle` |
 | Effective generators from rank lemma | Produces Mordell--Weil generators from a rank value | Effective descent and height descent | Manuscript proof only; interface is visible in the rank/classification contracts |
 | Genus-one classification proposition | Classifies rational points under finite local tests as finite cosets plus exclusions after the `K`-point branch has been certified | `(T)` for torsor solubility, rank/generator algorithm, and local stability | Assembly dependency is visible only through the supplied bridge; no general executable torsor or coset solver is claimed |
-| Relative equivalence theorem | `D₂(K) ≡T D₂⁺(K) ≡T (Height(K), Torsor₁(K))` and `D₂(K) ≡T D₂⁺(K) ≡T (Height(K), Rank(K))` | Curve reductions, effective height input `(H)`, effective genus-one torsor input `(T)`, and genus-zero branches | `theorem43_relative` composes supplied maps, but its `HeightTorsorTask` target bundles height, rank, and torsor oracles together. It therefore matches neither of the manuscript's two separate oracle products; `RelativeEquivalence` also has no correctness or termination fields. |
+| Relative equivalence theorem | `D₂(K) ≡T D₂⁺(K) ≡T (Height(K), Torsor₁(K))` and `D₂(K) ≡T D₂⁺(K) ≡T (Height(K), Rank(K))` | Curve reductions, effective height input `(H)`, effective genus-one torsor input `(T)`, and genus-zero branches | `OracleProducts.lean` defines both separate product targets and their assembly lemmas. Plain `RelativeEquivalence` has no correctness or termination fields; certified variants add inverse laws but still require the bridge maps as external data. |
 | Rank reduction proposition | Gives the one-way reduction `Rank(K) ≤T D₂⁺(K)` | Positive-genus existence oracle plus the rank extraction construction | Not a separate compiled theorem in the current snapshot; the reduction is a manuscript-level contract |
 | Dovetailed rank computation proposition | Uses primary Selmer stability to obtain a rank algorithm | `(S)`, effective Selmer computations, and point enumeration | `ShaPrimaryStability` and `RankOracle` expose the contract; the arithmetic proof is external |
 | Number-field classification theorem | Classifies finite systems in two variables over a number field | `(H)`, `(S)`, `(T)`, curve decomposition, conic branch, genus-one branch, and effective residue/unit procedures | `theorem53_conditional` compiles only from supplied `Theorem53Data`; its opaque `classify` field is a bridge and does not name or prove `(T)` |
@@ -32,10 +32,9 @@ The compiled Lean theorems prove that a supplied, correct `Theorem43Data`, `Theo
 `Theorem72Data` produces the corresponding semantic output. They do not manufacture the data
 fields from first principles. In particular:
 
-- the current `theorem43_relative` composes supplied maps from `D2Task` to a bundled
-  `HeightTorsorTask`; that structure includes height, rank, and torsor oracles at once, unlike
-  either separate pair of tasks in the manuscript;
-- the corrected paper theorem requires a separate torsor-solubility contract;
+- `theorem43_relative` composes supplied maps to the legacy bundled `HeightTorsorTask`;
+- `OracleProducts.lean` separately represents the manuscript's `(Height,Torsor₁)` and
+  `(Height,Rank)` targets, and certified variants replay supplied inverse laws;
 - `theorem53_conditional` and `theorem72_conditional` accept supplied classification outputs and
   do not derive them from height, rank, or Selmer data;
 - `RankOracle` does not decide the triviality of a genus-one torsor.
@@ -47,10 +46,10 @@ hiding them behind a project-specific axiom would make the formalization less au
 
 - Repository baseline before the correction pass: `v0.1.0` at
   `9b8adaaa13242a343a7f41b1ddd393fe2ac0a20c`.
-- Corrected package version: `v0.2.0`.
-- Final release PDF SHA-256:
-  `cbf27a8cd90bf259c050b17e67d6630cefb07b7ab69a27b55a3cea5acdf392db`.
-- The final `.3` build used Lean 4.30.0 and Mathlib
-  `c5ea00351c28e24afc9f0f84379aa41082b1188f` and passed the paper and Lean checks.
+- Candidate version: `v0.2.0`; the pre-existing public tag and archive refer to an earlier snapshot.
+- Final candidate PDF SHA-256 will be recorded in `reports/build-report.md` and `SHA256SUMS`
+  after the complete clean remote build.
+- Earlier `.1` and `.3` Lean checks used Lean 4.30.0 and Mathlib
+  `c5ea00351c28e24afc9f0f84379aa41082b1188f`; they do not certify later manuscript/document edits.
 - Historical PDF hashes in earlier reports refer to intermediate snapshots and are not used for
   this release.
