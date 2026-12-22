@@ -16,6 +16,7 @@ lean/**/*.ilean
 lean/**/*.log
 .DS_Store
 
-# Local agent audit scratch not included in the release snapshot
+# Local agent audit scratch and generated release archives
 work/
 reports/*-audit-*.md
+hilbert-tenth-number-fields-v0.2.0.tar.gz

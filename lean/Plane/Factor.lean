@@ -17,12 +17,12 @@ variable {ι : Type*}
 theorem points_map_int (F : MvPolynomial (Fin 2) ℤ) :
     points (MvPolynomial.map (Int.castRingHom ℚ) F) = intPoints F := by
   ext p
-  simp only [points, intPoints, Set.mem_ofPred_eq, eval_map]
+  simp only [points, intPoints, Set.mem_setOf_eq, eval_map]
 
 theorem points_C_mul (a : ℚ) (ha : a ≠ 0) (f : MvPolynomial (Fin 2) ℚ) :
     points (C a * f) = points f := by
   ext p
-  simp only [points, Set.mem_ofPred_eq, map_mul, eval_C, mul_eq_zero, or_iff_right ha]
+  simp only [points, Set.mem_setOf_eq, map_mul, eval_C, mul_eq_zero, or_iff_right ha]
 
 theorem intPoints_C_mul (a : ℤ) (ha : a ≠ 0) (F : MvPolynomial (Fin 2) ℤ) :
     intPoints (C a * F) = intPoints F := by
@@ -32,7 +32,7 @@ theorem intPoints_C_mul (a : ℤ) (ha : a ≠ 0) (F : MvPolynomial (Fin 2) ℤ) 
 theorem points_pow (f : MvPolynomial (Fin 2) ℚ) (n : ℕ) (hn : 0 < n) :
     points (f ^ n) = points f := by
   ext p
-  simp only [points, Set.mem_ofPred_eq, map_pow, pow_eq_zero_iff hn.ne']
+  simp only [points, Set.mem_setOf_eq, map_pow, pow_eq_zero_iff hn.ne']
 
 /-- Scalar and positive multiplicities disappear from the set of rational points. -/
 theorem points_factorization (t : Finset ι) (f : ι → MvPolynomial (Fin 2) ℚ)
@@ -102,7 +102,7 @@ theorem intPoints_C (a : ℤ) (ha : a ≠ 0) : intPoints (C a) = ∅ := by
   have hn : Int.castRingHom ℚ a ≠ 0 := Int.cast_ne_zero.mpr ha
   rw [← points_map_int, map_C]
   ext p
-  simp only [points, Set.mem_ofPred_eq, eval_C, Set.notMem_empty, hn]
+  simp only [points, Set.mem_setOf_eq, eval_C, Set.notMem_empty, hn]
 
 theorem points_zero : points 0 = Set.univ := by
   ext p

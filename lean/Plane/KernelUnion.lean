@@ -24,7 +24,7 @@ theorem order_bounds (h16 : (AddCommGroup.torsion G : Set G).encard ≤ 16)
   obtain ⟨hfin, hcard⟩ := (Set.encard_le_coe_iff_finite_ncard_le
     (s := (AddCommGroup.torsion G : Set G)) (k := 16)).mp (by simpa using h16)
   rw [← Nat.card_coe_set_eq] at hcard
-  exact ⟨addOrderOf_pos_iff.mpr ((AddCommGroup.mem_torsion u).mp hu),
+  exact ⟨addOrderOf_pos_iff.mpr ((AddCommGroup.mem_torsion G u).mp hu),
     ((AddCommGroup.torsion G).addOrderOf_le_card hfin hu).trans hcard⟩
 
 private theorem torsion_of_killed {j : ℕ} (hj : 0 < j) {u : G} (hu : j • u = 0) :
@@ -98,7 +98,7 @@ theorem collect_eq_univ_of_rank_zero (h16 : (AddCommGroup.torsion G : Set G).enc
   let _ : Finite G := (RankFinite.rank_zero_iff_finite G).mp hz
   rw [collect_eq_torsion h16 hc]
   exact Set.eq_univ_of_forall fun u ↦
-    (AddCommGroup.mem_torsion u).mpr (isOfFinAddOrder_of_finite u)
+    (AddCommGroup.mem_torsion G u).mpr (isOfFinAddOrder_of_finite u)
 
 /-- At rank zero this also covers `m = 0`, when the kernel is all of `G`. -/
 theorem kernelCard_eq_of_rank_zero (h16 : (AddCommGroup.torsion G : Set G).encard ≤ 16)

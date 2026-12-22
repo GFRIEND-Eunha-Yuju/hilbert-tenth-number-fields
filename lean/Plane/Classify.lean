@@ -67,7 +67,7 @@ theorem collect_correct (P : ι → Set Point) (solve : ι → Answer)
       change (s : Set Point) = P i at hi
       have hset : locus P extra (i :: is) = locus P (s ∪ extra) is := by
         ext p
-        simp only [locus, Set.mem_ofPred_eq, List.mem_cons, Finset.mem_union]
+        simp only [locus, Set.mem_setOf_eq, List.mem_cons, Finset.mem_union]
         constructor
         · rintro (h | ⟨j, hj | hj, hp⟩)
           · exact Or.inl (Or.inr h)
@@ -88,7 +88,7 @@ def classify (Z : Set Point) (P : ι → Set Point) (solve : ι → Answer)
   refine ⟨collect solve extra.toFinset ids, ?_⟩
   have h : Z = locus P extra.toFinset ids := by
     ext p
-    simpa only [locus, Set.mem_ofPred_eq, List.mem_toFinset] using cover p
+    simpa only [locus, Set.mem_setOf_eq, List.mem_toFinset] using cover p
   rw [h]
   exact collect_correct P solve _ ids local_ok
 

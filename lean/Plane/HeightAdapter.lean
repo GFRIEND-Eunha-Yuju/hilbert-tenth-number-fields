@@ -23,7 +23,7 @@ open MvPolynomial
 
 /-- Executable coefficient extension. In particular, no exponent is lost. -/
 def overQ (f : MvPolynomial (Fin 2) ℤ) : MvPolynomial (Fin 2) ℚ :=
-  AddMonoidAlgebra.ofCoeff ⟨f.support, fun m ↦ (f.coeff m : ℚ), by
+  AddMonoidAlgebra.ofCoeff ⟨f.support, fun m ↦ ((f.coeff m : ℤ) : ℚ), by
     intro m
     rw [mem_support_iff, Int.cast_ne_zero]⟩
 
@@ -106,7 +106,7 @@ theorem coeffHeight_le_iff (f : MvPolynomial (Fin 2) ℤ) (M : ℕ) (hM : 0 < M)
   rw [coeffNorm_le_iff]
   apply forall_congr'
   intro m
-  change absoluteLogHeight (f.coeff m : ℚ) ≤ _ ↔ _
+  change absoluteLogHeight ((f.coeff m : ℤ) : ℚ) ≤ _ ↔ _
   rw [absoluteLogHeight_eq, Height.logHeight, Rat.num_intCast, Rat.den_intCast,
     Real.log_le_log_iff (by positivity) (by positivity), Nat.cast_le, max_le_iff,
     and_iff_left (show 1 ≤ M from hM)]

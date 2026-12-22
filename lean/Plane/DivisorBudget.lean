@@ -27,8 +27,8 @@ theorem count_pad [DecidableEq Y] (P : X) (Q : Y) :
       (if ι P = Q then 3 - B.card else 0) := by
   rw [pad, Multiset.count_add, Multiset.count_replicate]
   by_cases h : Q ∈ B.map ι
-  · rw [ite_eq_left h, Multiset.count_eq_one_of_mem (B.map ι).nodup h]
-  · rw [ite_eq_right h, Multiset.count_eq_zero_of_notMem h]
+  · rw [if_pos h, Multiset.count_eq_one_of_mem (B.map ι).nodup h]
+  · rw [if_neg h, Multiset.count_eq_zero_of_notMem h]
 
 /-- Extra multiplicity at a listed point introduces no new geometric support. -/
 theorem mem_pad {P : X} (hP : P ∈ B) (Q : Y) : Q ∈ pad ι B P ↔ Q ∈ B.map ι := by
@@ -52,13 +52,13 @@ theorem prescribe_empty : prescribe ι D ∅ = D := by
 
 theorem prescribe_nonempty (h : B.Nonempty) : prescribe ι D B = pad ι B h.choose := by
   classical
-  exact dite_eq_left h
+  exact dif_pos h
 
 theorem card_prescribe [DecidableEq X] :
     (prescribe ι D B).card = if B = ∅ then D.card else max 3 B.card := by
   by_cases h : B = ∅
-  · rw [ite_eq_left h, h, prescribe_empty]
-  · rw [ite_eq_right h, prescribe_nonempty ι D B (Finset.nonempty_iff_ne_empty.mpr h), card_pad]
+  · rw [if_pos h, h, prescribe_empty]
+  · rw [if_neg h, prescribe_nonempty ι D B (Finset.nonempty_iff_ne_empty.mpr h), card_pad]
 
 /-- The fallback may remove rational points of the old line section even if `B` is empty. -/
 theorem mem_prescribe (Q : Y) :
@@ -88,7 +88,7 @@ theorem degree_from_fibers :
 theorem residual_infinite [Infinite X] : {P : X | ι P ∉ prescribe ι D L.merge}.Infinite := by
   classical
   have hf := (prescribe ι D L.merge).toFinset.finite_toSet.preimage ι.injective.injOn
-  apply (Set.infinite_univ.sdiff hf).mono
+  apply (Set.infinite_univ.diff hf).mono
   intro P hP
   exact fun h ↦ hP.2 (Multiset.mem_toFinset.mpr h)
 
@@ -123,7 +123,7 @@ theorem budget {d : ℕ} (hD : D.card = d) (hd : 3 ≤ d)
   · rw [hn]
     split <;> omega
   · intro h
-    rw [hn, ite_eq_right (Finset.nonempty_iff_ne_empty.mp h)]
+    rw [hn, if_neg (Finset.nonempty_iff_ne_empty.mp h)]
     omega
 
 end Plane.DivisorBudget

@@ -190,7 +190,7 @@ variable (f : MvPolynomial (Fin 2) ℚ)
 
 /-- Each distinct candidate is tested at most once; stop on the first zero. -/
 def allFail (T : ℕ) : Bool :=
-  (candidates T).all fun p ↦ decide (eval ![p.1, p.2] f ≠ 0)
+  (candidates T).all fun p ↦ decide (Box.evalSparse f p.1 p.2 ≠ 0)
 
 theorem allFail_iff (T : ℕ) : allFail f T = true ↔ Box.zerosInBox f T = ∅ := by
   rw [allFail, List.all_eq_true, Finset.eq_empty_iff_forall_notMem]
@@ -201,7 +201,7 @@ theorem allFail_iff (T : ℕ) : allFail f T = true ↔ Box.zerosInBox f T = ∅ 
 theorem allFail_iff_indices (T : ℕ) : allFail f T = true ↔
     ∀ i < (Height.box T).card, eval ![(unrank i).1, (unrank i).2] f ≠ 0 := by
   rw [allFail, ← range_map_unrank, List.all_map, List.all_eq_true]
-  simp only [Function.comp_apply, List.mem_range, decide_eq_true_eq]
+  simp only [Function.comp_apply, List.mem_range, decide_eq_true_eq, Box.evalSparse_eq_eval]
 
 theorem allFail_bound (A B M : ℕ) :
     allFail f (Height.bound A B M) = Box.isEmpty f A B M := by

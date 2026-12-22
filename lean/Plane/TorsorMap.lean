@@ -1,6 +1,6 @@
+import Mathlib.Algebra.AddTorsor.Defs
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.GroupWithZero.Action.Basic
-import Mathlib.Algebra.Torsor.Defs
 import Mathlib.Data.Fintype.Card
 
 /-! # The pointwise algebra of the unpointed Picard map

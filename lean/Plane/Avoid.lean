@@ -36,7 +36,7 @@ theorem finite_ordinates (s : ℚ) (h : ∃ y : ℚ, eval ![s, y] f ≠ 0) :
     intro hz
     apply hy
     rw [← eval_vertical, hz, Polynomial.eval_zero]
-  simpa only [Polynomial.IsRoot.def, eval_vertical] using Polynomial.finite_setOfPred_isRoot hn
+  simpa only [Polynomial.IsRoot.def, eval_vertical] using Polynomial.finite_setOf_isRoot hn
 
 /-- Finiteness in the original affine coordinates, with no smoothness assumption. -/
 theorem finite_fiber (s : ℚ) (h : ∃ y : ℚ, eval ![s, y] f ≠ 0) :

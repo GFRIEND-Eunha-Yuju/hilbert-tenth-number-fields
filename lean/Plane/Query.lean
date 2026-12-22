@@ -30,7 +30,7 @@ theorem integer_query (F : MvPolynomial (Fin 2) ℤ) (K : Set (ℚ × ℚ)) (t :
     (transform t f S c).totalDegree ≤ F.totalDegree * (16 + Nat.choose (F.totalDegree - 1) 2) := by
   have hmap : points (MvPolynomial.map (Int.castRingHom ℚ) F) = intPoints F := by
     ext p
-    simp only [points, intPoints, Set.mem_ofPred_eq, eval_map]
+    simp only [points, intPoints, Set.mem_setOf_eq, eval_map]
   have hf := fun i (hi : i ∈ t) ↦ Plane.Avoid.finite_removed (f i) (S i)
     (fun s hs ↦ ⟨c i, havoid i hi s hs⟩)
   have h := Plane.Reduction.one_query _ K t f S c hK (hmap.trans hZ) hf hcover havoid

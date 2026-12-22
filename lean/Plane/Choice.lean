@@ -1,4 +1,5 @@
 import Plane.Avoid
+import Plane.Box
 import Plane.Reduction
 
 /-! # Bounded executable choice of a common cut ordinate
@@ -43,7 +44,7 @@ theorem vertical_ne_zero_iff (f : MvPolynomial (Fin 2) ℚ) (s : ℚ) :
     Avoid.vertical f s ≠ 0 ↔ ∃ y : ℚ, eval ![s, y] f ≠ 0 := by
   constructor
   · intro hn
-    obtain ⟨y, hy⟩ := (Polynomial.finite_setOfPred_isRoot hn).exists_notMem
+    obtain ⟨y, hy⟩ := (Polynomial.finite_setOf_isRoot hn).exists_notMem
     exact ⟨y, by rw [← Avoid.eval_vertical]; exact hy⟩
   · rintro ⟨y, hy⟩ he
     apply hy
@@ -90,7 +91,7 @@ theorem bound_common (A : Finset ℚ) :
 
 /-- One candidate must pass every factor and every selected abscissa for that factor. -/
 def search : Option ℕ :=
-  scan (fun n ↦ decide (∀ i ∈ t, ∀ s ∈ S i, eval ![s, (n : ℚ)] (f i) ≠ 0)) 0
+  scan (fun n ↦ decide (∀ i ∈ t, ∀ s ∈ S i, Box.evalSparse (f i) s (n : ℚ) ≠ 0)) 0
     (bound t S d + 1)
 
 /-- A reported value is valid even if the supplied degree bounds are too small. -/

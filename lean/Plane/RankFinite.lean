@@ -20,7 +20,7 @@ theorem rank_zero_iff_finite (G : Type*) [AddCommGroup G] [AddGroup.FG G] :
   let _ : Module.Finite ℤ G := Module.Finite.iff_addGroup_fg.mpr inferInstance
   rw [Module.finrank_eq_zero_iff_isTorsion]
   exact ⟨Module.finite_of_fg_torsion G,
-    fun _ => isAddTorsion_iff_isTorsion_int.mp isAddTorsion_of_finite⟩
+    fun _ => AddMonoid.isTorsion_iff_isTorsion_int.mp is_add_torsion_of_finite⟩
 
 theorem rank_pos_iff_infinite (G : Type*) [AddCommGroup G] [AddGroup.FG G] :
     0 < Module.finrank ℤ G ↔ Infinite G := by

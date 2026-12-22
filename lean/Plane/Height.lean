@@ -36,6 +36,8 @@ theorem max_le_bound {A B M : ℕ} {x : ℚ} (hM : 0 < M)
 
 /-- Fractions with numerator in `[-T,T]` and denominator in `[1,T]`, deduplicated. -/
 def fractions (T : ℕ) : Finset ℚ :=
+  -- Keep `Finset.Icc` computable: avoid the noncomputable conditionally complete order.
+  letI : Preorder ℤ := Int.instLinearOrder.toPreorder
   ((Finset.Icc (-(T : ℤ)) (T : ℤ)).product (Finset.Icc 1 T)).image
     (fun p => (p.1 : ℚ) / (p.2 : ℚ))
 

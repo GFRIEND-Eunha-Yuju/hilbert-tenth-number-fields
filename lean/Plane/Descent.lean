@@ -67,6 +67,7 @@ theorem exists_quotient_stop_of_bounded {N T factors : ℕ → ℕ} {B : ℕ} (h
     ∃ k : ℕ, 0 < k ∧ N k / T k < p ^ (k * (r + 1)) := by
   apply exists_stop_of_bounded (counts := fun k => N k / T k) hp _ hbound
   intro k hk
+  change N k / T k = p ^ (k * r) * factors k
   rw [hcount k hk, Nat.mul_div_cancel_left _ (hT k hk)]
 
 end Counts

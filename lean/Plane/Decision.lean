@@ -21,8 +21,8 @@ abbrev Solved (f : Poly) := {a : Answer // Correct (points f) a}
 
 /-- A finite *superset* (for instance from elimination) can contain extraneous pairs. -/
 def isolated (f : Poly) (s : Finset Point) (h : points f ⊆ (s : Set Point)) : Solved f :=
-  ⟨some (s.filter fun p ↦ MvPolynomial.eval ![p.1,p.2] f = 0), by
-    change (↑(s.filter fun p ↦ MvPolynomial.eval ![p.1,p.2] f = 0) : Set Point) = points f
+  ⟨some (s.filter fun p ↦ Box.evalSparse f p.1 p.2 = 0), by
+    change (↑(s.filter fun p ↦ Box.evalSparse f p.1 p.2 = 0) : Set Point) = points f
     ext p
     rw [Finset.mem_coe, Finset.mem_filter]
     exact ⟨And.right, fun hp ↦ ⟨h hp, hp⟩⟩⟩

@@ -59,7 +59,7 @@ theorem mem_union (p : Point) :
     p ∈ union extra bs ↔ p ∈ extra ∨ ∃ b ∈ bs,
       p ∈ b.chart.S ∨ ∃ q ∈ b.C, q ∉ b.chart.E ∧ b.chart.push q = p := by
   unfold union
-  simp only [Set.mem_ofPred_eq]
+  simp only [Set.mem_setOf_eq]
   refine or_congr Iff.rfl (exists_congr fun b ↦ and_congr_right fun _ ↦ ?_)
   conv_lhs => rw [b.chart.decompose]
   simp [and_assoc]

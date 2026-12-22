@@ -54,7 +54,7 @@ theorem mem_intCandidates {p : ℤ[X]} (hp : p ≠ 0) {x : ℚ} (hr : aeval x p 
   · exact .inl hx
   right
   refine Finset.mem_image.mpr ⟨(IsFractionRing.num ℤ x, (IsFractionRing.den ℤ x : ℤ)),
-    Finset.mem_product.mpr ⟨mem_signedDivisors (trailingCoeff_ne_zero.mpr hp)
+    Finset.mem_product.mpr ⟨mem_signedDivisors (trailingCoeff_nonzero_iff_nonzero.mpr hp)
       (num_dvd_trailingCoeff hx hr), mem_signedDivisors (leadingCoeff_ne_zero.mpr hp)
       (den_dvd_of_is_root hr)⟩, ?_⟩
   exact IsFractionRing.mk'_num_den' ℤ x
@@ -68,7 +68,7 @@ private def scaledCoeff (p : ℚ[X]) (i : ℕ) : ℤ :=
 
 /-- A computable integral model with exactly the same support. -/
 def clearDenoms (p : ℚ[X]) : ℤ[X] :=
-  AddMonoidAlgebra.ofCoeff ⟨p.support, scaledCoeff p, by
+  Polynomial.ofFinsupp <| AddMonoidAlgebra.ofCoeff ⟨p.support, scaledCoeff p, by
     intro i
     have hd : (∏ j ∈ p.support.erase i, (p.coeff j).den) ≠ 0 :=
       Finset.prod_ne_zero_iff.mpr fun _ _ ↦ Rat.den_ne_zero _
@@ -77,8 +77,7 @@ def clearDenoms (p : ℚ[X]) : ℤ[X] :=
 
 private theorem map_clearDenoms (p : ℚ[X]) :
     (clearDenoms p).map (algebraMap ℤ ℚ) = C (scale p : ℚ) * p := by
-  apply AddMonoidAlgebra.ext
-  apply Finsupp.ext
+  apply Polynomial.ext
   intro i
   rw [coeff_map, coeff_C_mul]
   change (scaledCoeff p i : ℚ) = _
@@ -141,7 +140,7 @@ theorem subset_grid (c : Certificate f) (rx ry : RootProcedure) :
 
 /-- Evaluate the original polynomial, not just the two eliminants. -/
 def searchWith (f : Decision.Poly) (px py : ℚ[X]) (rx ry : RootProcedure) : Finset Point :=
-  (grid px py rx ry).filter fun z ↦ MvPolynomial.eval ![z.1, z.2] f = 0
+  (grid px py rx ry).filter fun z ↦ Box.evalSparse f z.1 z.2 = 0
 
 theorem searchWith_eq_points (c : Certificate f) (rx ry : RootProcedure) :
     (searchWith f c.xPoly c.yPoly rx ry : Set Point) = points f :=
@@ -163,7 +162,7 @@ def solve (c : Certificate f) : Decision.Solved f :=
 
 /-- Make a univariate eliminant directly from a finite coefficient table. -/
 def ofCoeffs (s : Finset ℕ) (a : ℕ → ℚ) : ℚ[X] :=
-  AddMonoidAlgebra.ofCoeff {
+  Polynomial.ofFinsupp <| AddMonoidAlgebra.ofCoeff {
     support := s.filter fun n ↦ a n ≠ 0
     toFun := fun n ↦ if n ∈ s then a n else 0
     mem_support_toFun := by

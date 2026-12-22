@@ -44,7 +44,7 @@ theorem card_eq_iff (hcard : {x | P x}.encard = n) (k : ℕ) :
     · exact fun x hx ↦ ((mem_scan stream P k x).mp hx).1
     · rw [Set.encard_coe_eq_coe_finsetCard, h, hcard]
   · intro h
-    apply ENat.natCast_inj.mp
+    apply ENat.coe_inj.mp
     rw [← Set.encard_coe_eq_coe_finsetCard, h, hcard]
 
 omit [DecidableEq α] in
@@ -108,9 +108,10 @@ required separately here since `Nat.card` alone would not justify stopping at ze
 def fiber {β : Type*} [DecidableEq β] (stream : ℕ → α) (f : α → β) (y : β) (n : ℕ)
     (hs : Function.Surjective stream) [Finite {x // f x = y}]
     (hcard : Nat.card {x // f x = y} = n) : Result stream (fun x ↦ f x = y) n := by
-  have hf : {x | f x = y}.Finite := Set.finite_coe_iff.mp inferInstance
+  have hf : {x | f x = y}.Finite :=
+    Set.finite_coe_iff.mp (inferInstance : Finite {x // f x = y})
   refine enumerate stream _ n hs ?_
-  rw [← hf.cast_ncard_eq, ← Nat.card_coe_set_eq, ENat.natCast_inj]
+  rw [← hf.cast_ncard_eq, ← Nat.card_coe_set_eq, ENat.coe_inj]
   exact hcard
 
 end Plane.FiniteWitness

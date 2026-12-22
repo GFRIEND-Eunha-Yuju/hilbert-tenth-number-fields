@@ -65,7 +65,7 @@ theorem missing_iff {p : β} (hp : p ∈ A) :
 
 theorem empty_iff : A = ∅ ↔ d.S = ∅ ∧ C ⊆ (d.E : Set α) := by
   conv_lhs => rw [d.decompose]
-  simp [Set.sdiff_eq_empty]
+  simp [Set.diff_eq_empty]
 
 theorem nonempty_iff : A.Nonempty ↔ d.S.Nonempty ∨ ∃ q ∈ C, q ∉ d.E := by
   conv_lhs => rw [d.decompose]
@@ -78,11 +78,11 @@ theorem infinite_iff : A.Infinite ↔ C.Infinite := by
   · intro hA hC
     apply hA
     rw [d.decompose]
-    exact d.S.finite_toSet.union ((hC.subset Set.sdiff_subset).image _)
+    exact d.S.finite_toSet.union ((hC.subset Set.diff_subset).image _)
   · intro hC
-    have h := (hC.sdiff d.E.finite_toSet).image d.bij.injOn
+    have h := (hC.diff d.E.finite_toSet).image d.bij.injOn
     rw [d.bij.image_eq] at h
-    exact h.mono Set.sdiff_subset
+    exact h.mono Set.diff_subset
 
 include d in
 theorem finite_iff : A.Finite ↔ C.Finite := by
@@ -228,7 +228,7 @@ def chart : Chart cubic affine where
     norm_num [affine]
   bij := by
     have h : affine \ (↑({(-1, 0)} : Finset Point) : Set Point) = ∅ := by
-      apply Set.sdiff_eq_empty.mpr
+      apply Set.diff_eq_empty.mpr
       rintro ⟨x, v⟩ he
       change x * v ^ 2 = (x + 1) ^ 2 * (x ^ 2 + 1) at he
       by_cases hx : x + 1 = 0
@@ -237,7 +237,7 @@ def chart : Chart cubic affine where
         norm_num at he
         simp [he]
       · exact (Example.U_no_point _ _ ((Example.A_chart hx).mp he)).elim
-    rw [h, ← cubic_points, Set.sdiff_self]
+    rw [h, ← cubic_points, Set.diff_self]
     exact ⟨fun _ hp ↦ hp.elim, fun _ hp ↦ hp.elim, fun _ hp ↦ hp.elim⟩
 
 /-- Even though the rational fibre is empty, the affine answer is the singleton node.

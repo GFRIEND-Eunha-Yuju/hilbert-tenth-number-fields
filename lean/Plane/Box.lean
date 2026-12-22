@@ -13,9 +13,18 @@ namespace Plane.Box
 
 open MvPolynomial Plane.Height Plane.Delete
 
+/-- Evaluate directly from the sparse coefficients, without constructing the ring
+homomorphism `MvPolynomial.eval` or its noncomputable polynomial ring instance. -/
+def evalSparse (f : MvPolynomial (Fin 2) ℚ) (x y : ℚ) : ℚ :=
+  ∑ d ∈ f.support, f.coeff d * ∏ i ∈ d.support, ![x, y] i ^ d i
+
+theorem evalSparse_eq_eval (f : MvPolynomial (Fin 2) ℚ) (x y : ℚ) :
+    evalSparse f x y = eval ![x, y] f :=
+  (MvPolynomial.eval_eq _ _).symm
+
 /-- Test the equation over the rationals, with no extra smoothness or chart restrictions. -/
 def zerosInBox (f : MvPolynomial (Fin 2) ℚ) (T : ℕ) : Finset (ℚ × ℚ) :=
-  (box T).filter fun p ↦ eval ![p.1, p.2] f = 0
+  (box T).filter fun p ↦ evalSparse f p.1 p.2 = 0
 
 theorem mem_zerosInBox {f : MvPolynomial (Fin 2) ℚ} {T : ℕ} {p : ℚ × ℚ} :
     p ∈ zerosInBox f T ↔ p ∈ box T ∧ p ∈ points f :=
@@ -94,5 +103,10 @@ theorem eval_ofCoeffs (s : Finset (ℕ × ℕ)) (c : ℕ → ℕ → ℚ) (x y :
   change (if c ij.1 ij.2 ≠ 0 then
     (if ij ∈ s then c ij.1 ij.2 else 0) * (x ^ ij.1 * y ^ ij.2) else 0) = _
   by_cases hz : c ij.1 ij.2 = 0 <;> simp [hij, hz]
+
+/-- The sparse evaluator agrees with the input sum, including tables with zero entries. -/
+theorem evalSparse_ofCoeffs (s : Finset (ℕ × ℕ)) (c : ℕ → ℕ → ℚ) (x y : ℚ) :
+    evalSparse (ofCoeffs s c) x y = ∑ ij ∈ s, c ij.1 ij.2 * (x ^ ij.1 * y ^ ij.2) :=
+  (evalSparse_eq_eval _ _ _).trans (eval_ofCoeffs s c x y)
 
 end Plane.Box

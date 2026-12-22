@@ -1,6 +1,7 @@
 import Plane.BSDRank
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Data.Nat.Choose.Cast
 import Mathlib.Data.Nat.Log
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
@@ -157,10 +158,21 @@ theorem paperBound_nonneg (h j K : ℕ) : 0 ≤ paperBound h j K :=
 theorem square_geometric (h : ℕ) :
     HasSum (fun n : ℕ ↦ (n : ℝ) ^ 2 * (q h : ℝ) ^ n)
       ((q h : ℝ) * (1 + (q h : ℝ)) / (1 - (q h : ℝ)) ^ 3) := by
-  apply hasSum_sq_mul_geometric_of_norm_lt_one
   have hn : (0 : ℝ) ≤ (q h : ℝ) := by exact_mod_cast q_nonneg h
-  rw [Real.norm_eq_abs, abs_of_nonneg hn]
-  exact_mod_cast q_lt_one h
+  have hl : (q h : ℝ) < 1 := by exact_mod_cast q_lt_one h
+  have hr : ‖(q h : ℝ)‖ < 1 := by rwa [Real.norm_eq_abs, abs_of_nonneg hn]
+  have h₁ := hasSum_choose_mul_geometric_of_norm_lt_one 1 hr
+  have h₂ := hasSum_choose_mul_geometric_of_norm_lt_one 2 hr
+  -- After dropping the zero term, use (n + 1)² = 2 * choose (n + 2) 2 - (n + 1).
+  rw [← hasSum_nat_add_iff' 1, sum_range_one]
+  convert! ((h₂.mul_left 2).sub h₁).mul_left (q h : ℝ) using 1
+  · funext n
+    rw [pow_succ (q h : ℝ) n, Nat.cast_choose_two, Nat.choose_one_right]
+    push_cast
+    ring
+  · norm_num
+    field_simp [ne_of_gt (sub_pos.mpr hl)]
+    ring
 
 /-- Identify the rational constant with the real series in the paper, leaving
 the moment `j! h^(j+1)` as a factor, without asserting its integral formula. -/

@@ -29,7 +29,7 @@ theorem line_eq_X : line = X (0 : Fin 2) := by
     Finsupp.ext fun _ ↦ Finsupp.single_apply.symm
   apply MvPolynomial.ext
   intro m
-  rw [coeff_X]
+  rw [coeff_X']
   change (if unitAt (0 : Fin 2) = m then (1 : ℤ) else 0) = _
   rw [he]
 

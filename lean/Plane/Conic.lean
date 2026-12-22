@@ -123,7 +123,7 @@ theorem infinite_points (hQ : Q.Nondegenerate) (hv : v ≠ 0) (h0 : Q v = 0) :
 /-- Delete any finite set of projective points, not necessarily on the conic. -/
 theorem infinite_sdiff (hQ : Q.Nondegenerate) (hv : v ≠ 0) (h0 : Q v = 0)
     {E : Set (Projectivization ℚ V)} (hE : E.Finite) : (points Q \ E).Infinite :=
-  (infinite_points Q hQ hv h0).sdiff hE
+  (infinite_points Q hQ hv h0).diff hE
 
 /-- Interface to an external decision of rational isotropy, including the negative case. -/
 theorem infinite_sdiff_iff (hQ : Q.Nondegenerate) {E : Set (Projectivization ℚ V)}

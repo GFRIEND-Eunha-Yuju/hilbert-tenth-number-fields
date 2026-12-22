@@ -1,15 +1,15 @@
 # Hilbert's Tenth Problem in Two Variables: Number Fields and Finitely Generated Subrings
 
-This repository contains the manuscript and accompanying Lean development for
+This repository contains the manuscript and Lean companion development for
 **Hilbert's Tenth Problem in Two Variables: Number Fields and Finitely Generated Subrings**.
 
 - **Author:** Taoyu Zhu
 - **Affiliations:** Biomedical Pioneering Innovation Center (BIOPIC), Peking University; Ourproof
 - **Acknowledgements:** The author thanks the contributors to the Goldbach Open Conjecture Platform and the Zhihu AI4S Community. On a personal note, the author is grateful to Sowon, Yerin, Eunha, Yuju, SinB and Umji of GFRIEND for eleven years of companionship through their music.
-- **Neroli scientific-writing snapshot:** `30754386c9c58ad5e8f6fe9639bd3e38df348c15`
-- **Release package:** `v0.2.0`
+- **Writing framework:** Neroli scientific-writing snapshot `30754386c9c58ad5e8f6fe9639bd3e38df348c15`
+- **Release:** `v0.2.0`
 
-## Mathematical scope and conditions
+## Mathematical scope
 
 The manuscript gives a conditional relative reduction and classification for polynomial
  equations in two variables over presented number fields and finitely generated subrings.
@@ -27,51 +27,74 @@ The classification statements are conditional on the effective inputs stated in 
 including effective height bounds `(H)`, primary Selmer stability `(S)`, genus-one torsor
 solubility `(T)`, curve decomposition and normalization, Mordell--Weil and finite-fibre
 procedures, conic arithmetic, effective `S`-unit procedures, and finite residue computations.
-The paper gives complete proofs relative to these explicitly named contracts.
+The paper proves the stated reductions relative to these named contracts.
 
 ## Formalization status
 
-The Lean source records semantic interfaces and selected assembly lemmas. It does not constitute
-a formal proof of the full manuscript or of the deep arithmetic inputs.
+The Lean source records semantic interfaces, certified finite components, and selected assembly
+lemmas. It does not constitute a machine-checked proof of the full manuscript or of the deep
+arithmetic inputs.
 
 - `lean/HilbertTenth/Foundations.lean` defines `GenusOneCurveInput`,
   `GenusOneSolubilityOracle`, `HeightTorsorTask`, and `ShaPrimaryStability`. Torsor solubility
   is an explicit interface separate from the Jacobian rank interface.
-- `theorem43_relative` composes the two `RelativeEquivalence` values supplied in
+- `theorem43_relative` composes the `RelativeEquivalence` values supplied in
   `Theorem43Data`; it does not construct those reductions from arithmetic algorithms.
 - `theorem53_conditional` and `theorem72_conditional` assemble outputs supplied through the
   `classify` and `subringBridge` fields. Those fields are bridge contracts, not implementations
   proved by these theorems.
 - The current formalization does not prove effective descent, the labelled-covering-to-`D₂⁺`
-  bridge, Mordell--Weil generation, height bounds, genus-one torsor solubility,
+  bridge, Mordell--Weil generation, general height bounds, genus-one torsor solubility,
   Tate--Shafarevich finiteness, or effective `S`-unit procedures.
 
-The semantic interface and assembly layer was checked on `ZhangLabCQMU-3` (`172.16.47.3`) on
-21 December 2026. The check used Lean 4.30.0 and Mathlib revision
-`c5ea00351c28e24afc9f0f84379aa41082b1188f`; see [reports/build-report.md](reports/build-report.md).
-The printed axiom lists for the three assembly theorems contain `propext`, `Classical.choice`,
-and `Quot.sound`. They describe the compiled interface layer and do not certify the external
-arithmetic contracts.
-
 The `lean/Plane/` directory is a separately maintained historical rational plane-curve archive.
-It is not imported by the current number-field entry point and is not evidence for the arbitrary
+It is not imported by the current number-field entry point and is not evidence for arbitrary
 number-field claims.
+
+## Fresh-build evidence
+
+The source snapshot was frozen before the release checks. Two isolated remote workers then ran
+fresh builds on **22 December 2026** with Lean `4.30.0` and Mathlib revision
+`c5ea00351c28e24afc9f0f84379aa41082b1188f`. On both workers:
+
+```text
+lake build HilbertTenth     -> exit 0
+lake env lean Main.lean     -> exit 0
+```
+
+The dependency manifest hash is
+`9bb2bbe7188f46bcc2252db8e269553446a1b29f67078bca3ffc4d891a85abf3`.
+See [reports/build-report.md](reports/build-report.md) for the exact evidence summary and
+[reports/formalization-audit.md](reports/formalization-audit.md) for the proof-status audit.
+
+The printed axiom lists for the assembly theorems contain `propext`, `Classical.choice`, and
+`Quot.sound`. They describe the compiled interface layer and do not certify the external
+arithmetic contracts.
 
 ## Reproduce the build
 
-With Lean 4.30.0, the pinned Mathlib checkout and TeX Live installed:
+Provision Lean `4.30.0`, the pinned Mathlib checkout, and TeX Live. Set `PATH` so that `lean`,
+`lake`, and `latexmk` resolve to that environment, then run:
 
 ```bash
-export PATH=/home/zhuty/.elan/toolchains/leanprover--lean4---v4.30.0/bin:$PATH
+export PATH="$LEAN430_BIN:$PATH"
 bash scripts/check-build.sh
 ```
 
-The script checks the pinned toolchain and Mathlib revision, builds the paper, runs
-`lake build HilbertTenth`, checks `lean/Main.lean`, and copies the resulting PDF to
-`paper/main.pdf`. It does not install dependencies.
+`LEAN430_BIN` is a local variable naming the directory that contains the pinned Lean binaries;
+its value is intentionally environment-specific. The script checks the toolchain and Mathlib
+revision, builds the paper, runs `lake build HilbertTenth`, checks `lean/Main.lean`, and copies
+the resulting PDF to `paper/main.pdf`. It does not install or silently re-resolve dependencies.
 
-The manuscript source is [paper/main.tex](paper/main.tex). The exact source and evidence map is
-in [reports/claim-evidence-ledger.md](reports/claim-evidence-ledger.md).
+For the release snapshot, verify the integrity manifest with:
+
+```bash
+sha256sum -c SHA256SUMS
+bash scripts/check-release.sh
+```
+
+The second command is the final clean-tree gate used before publication. It checks metadata,
+tracked-file coverage, and every listed SHA-256 value.
 
 ## Repository map
 
@@ -82,9 +105,10 @@ in [reports/claim-evidence-ledger.md](reports/claim-evidence-ledger.md).
 - `metadata/` — Zenodo metadata
 - `CITATION.cff` — citation metadata
 - `SHA256SUMS` — integrity manifest for the tracked release snapshot
+- `docs/ERRATA-AND-DEVIATIONS.md` — verified deviations and formalization limits
 
-## Citation
+## Citation and license
 
 Please cite the repository using [CITATION.cff](CITATION.cff). Describe the mathematical results as
 conditional and distinguish the manuscript's proof obligations from the Lean interfaces and
-assembly lemmas.
+assembly lemmas. The repository code is released under the MIT License; see [LICENSE](LICENSE).

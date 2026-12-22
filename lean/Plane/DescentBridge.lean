@@ -44,7 +44,7 @@ theorem scan_stable (hs : Correct m same) {n : ℕ} (hn : s.steps ≤ n) :
   | base => exact s.state.symm
   | succ n _ ih =>
     obtain ⟨a, ha, hu⟩ := s.cover (stream n)
-    rw [scan, ih, step, ite_eq_left (show ∃ b ∈ s.reps, same (stream n) b = true from
+    rw [scan, ih, step, if_pos (show ∃ b ∈ s.reps, same (stream n) b = true from
       ⟨a, ha, (hs _ _).mpr hu⟩)]
 
 /-- A budget counts input entries. `none` means unfinished, never insoluble. -/
@@ -61,8 +61,8 @@ theorem probe_eq (hs : Correct m same) (n : ℕ) (f : X → G) (C : G → Finset
   unfold probe
   by_cases hn : s.steps ≤ n
   · rw [scan_stable s hs hn]
-    simp only [s.size, ite_eq_left hn, ite_true]
-  · simp only [ite_eq_right hn, ite_eq_right (s.first n (Nat.lt_of_not_ge hn))]
+    simp only [s.size, if_pos hn, ite_true]
+  · simp only [if_neg hn, if_neg (s.first n (Nat.lt_of_not_ge hn))]
 
 variable [AddAction G X]
 

@@ -112,7 +112,7 @@ theorem merge_eq_univ_of_rank_zero : (L.merge : Set X) = Set.univ := by
     ((Module.finrank_eq_zero_iff_isTorsion (R := ℤ) (M := G)).mp hr)
   apply Set.eq_univ_of_forall
   intro P
-  exact (L.mem_merge P).mpr ((AddCommGroup.mem_torsion _).mpr (isOfFinAddOrder_of_finite _))
+  exact (L.mem_merge P).mpr ((AddCommGroup.mem_torsion G _).mpr (isOfFinAddOrder_of_finite _))
 
 variable {A : Set Classify.Point} (chart : Smooth.Chart (Set.univ : Set X) A)
 

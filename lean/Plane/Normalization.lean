@@ -44,7 +44,7 @@ def extend (q : α) : Point :=
   if h : q ∈ C ∧ q ∉ d.E then (d.equiv ⟨q, h⟩).val else (0, 0)
 
 theorem extend_open (q : ↥(C \ (d.E : Set α))) : d.extend q.val = (d.equiv q).val := by
-  exact dite_eq_left (show q.val ∈ C ∧ q.val ∉ d.E from q.property)
+  exact dif_pos (show q.val ∈ C ∧ q.val ∉ d.E from q.property)
 
 /-- Build the old ambient chart from the genuine partial maps. -/
 def chart : Smooth.Chart C A where
@@ -76,7 +76,7 @@ theorem infinite_iff : A.Infinite ↔ C.Infinite := by
 
 theorem infinite_open_iff : A.Infinite ↔ (C \ (d.E : Set α)).Infinite := by
   rw [d.infinite_iff]
-  exact ⟨fun h ↦ h.sdiff d.E.finite_toSet, fun h ↦ h.mono Set.sdiff_subset⟩
+  exact ⟨fun h ↦ h.diff d.E.finite_toSet, fun h ↦ h.mono Set.diff_subset⟩
 
 /-- A fibre relation need agree with the equivalence only on surviving points. -/
 theorem no_lift_mem (R : α → Point → Prop)
@@ -166,7 +166,7 @@ def branch {r : Option (Finset α)} (h : d.Search r) : Branches.Branch where
   input := r.map d.complete
   sound := by
     cases r with
-    | none => exact Set.Infinite.mono Set.sdiff_subset (show (C \ ↑d.E).Infinite from h)
+    | none => exact Set.Infinite.mono Set.diff_subset (show (C \ ↑d.E).Infinite from h)
     | some t => exact (d.complete_iff t).mpr h
 
 theorem solve_eq {r : Option (Finset α)} (h : d.Search r) :

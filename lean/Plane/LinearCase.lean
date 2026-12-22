@@ -49,10 +49,10 @@ theorem expansion {R : Type*} [CommRing R] (f : MvPolynomial (Fin 2) R)
     exact Ne.symm (by simp)
   by_cases hm : m = 0 ∨ m = Finsupp.single 0 1 ∨ m = Finsupp.single 1 1
   · rcases hm with rfl | rfl | rfl <;>
-      simp [affine, slope, unitExp_eq, hn, coeff_C_mul, coeff_X, coeff_C, Finsupp.single_eq_single_iff]
+      simp [affine, slope, unitExp_eq, hn, coeff_C_mul, coeff_C]
   · have hz := notMem_support_iff.mp (mt (support_cases h) hm)
     push Not at hm
-    simp [affine, coeff_C_mul, coeff_X, coeff_C, hm.1.symm, hm.2.1.symm, hm.2.2.symm, hz]
+    simp [affine, coeff_C_mul, coeff_X', coeff_C, hm.1.symm, hm.2.1.symm, hm.2.2.symm, hz]
 
 /-- Solve for the first coordinate if possible, otherwise for the second. -/
 def param (a b c t : ℚ) : Point :=
@@ -67,12 +67,12 @@ theorem param_injective (a b c : ℚ) : Function.Injective (param a b c) := by
 theorem range_param {a b c : ℚ} (h : a ≠ 0 ∨ b ≠ 0) :
     Set.range (param a b c) = points (affine a b c) := by
   ext ⟨x, y⟩
-  simp only [Set.mem_range, points, Set.mem_ofPred_eq, affine, map_add, map_mul,
+  simp only [Set.mem_range, points, Set.mem_setOf_eq, affine, map_add, map_mul,
     eval_C, eval_X, Matrix.cons_val_zero, Matrix.cons_val_one]
   by_cases ha : a = 0
   · have hb := h.resolve_left (not_not.mpr ha)
     simp [param, ha, div_eq_iff hb, neg_eq_iff_add_eq_zero, mul_comm y b, add_comm c]
-  · simp only [param, ite_eq_right ha, Prod.mk.injEq, exists_eq_right, div_eq_iff ha]
+  · simp only [param, if_neg ha, Prod.mk.injEq, exists_eq_right, div_eq_iff ha]
     rw [neg_eq_iff_add_eq_zero, mul_comm x a, add_comm (b * y + c), add_assoc]
 
 theorem affine_infinite {a b c : ℚ} (h : a ≠ 0 ∨ b ≠ 0) :

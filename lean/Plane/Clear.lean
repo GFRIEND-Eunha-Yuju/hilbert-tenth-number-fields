@@ -72,7 +72,7 @@ theorem eval₂_clearDenoms_eq_zero_iff (f : MvPolynomial (Fin 2) ℚ) (v : Fin 
 @[simp] theorem points_map_clearDenoms (f : MvPolynomial (Fin 2) ℚ) :
     points (MvPolynomial.map (Int.castRingHom ℚ) (clearDenoms f)) = points f := by
   ext p
-  simp only [points, Set.mem_ofPred_eq, eval_map, eval₂_clearDenoms_eq_zero_iff]
+  simp only [points, Set.mem_setOf_eq, eval_map, eval₂_clearDenoms_eq_zero_iff]
 
 @[simp] theorem support_clearDenoms (f : MvPolynomial (Fin 2) ℚ) :
     (clearDenoms f).support = f.support := rfl

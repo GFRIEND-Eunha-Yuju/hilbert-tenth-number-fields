@@ -1,49 +1,56 @@
 # Build and evidence report
 
-**Final build date:** 21 December 2026 (CST)
-**Build host:** `ZhangLabCQMU-3` (`172.16.47.3`)
-**Remote project:** `/data1/home/zhuty/results/proof_remote/lab3/htnf-repair`
+**Final release date:** 22 December 2026 (CST)  
+**Lean:** `4.30.0`  
+**Mathlib:** `c5ea00351c28e24afc9f0f84379aa41082b1188f`  
+**Lake manifest SHA-256:** `9bb2bbe7188f46bcc2252db8e269553446a1b29f67078bca3ffc4d891a85abf3`
 
-## Command and pinned environment
+## Frozen source
 
-The final check used:
+The Lean source snapshot was frozen before the independent fresh builds. The frozen source
+manifest digest was
+`b3e8d12d4a9851ca9dda943358ee4ebf78af68805fd9c7211462ebc1db67a372`.
+The snapshot contained 78 modules under `lean/HilbertTenth/` and 68 modules under `lean/Plane/`.
+The public repository contains the source files and the pinned dependency manifest, but not the
+remote build caches or private worker paths.
+
+## Independent fresh builds
+
+Each worker used a clean project copy with dependencies provisioned from the pinned Mathlib
+revision. The commands were:
 
 ```bash
-cd /data1/home/zhuty/results/proof_remote/lab3/htnf-repair
-export PATH=/home/zhuty/.elan/toolchains/leanprover--lean4---v4.30.0/bin:$PATH
-bash scripts/check-build.sh
+lake build HilbertTenth
+lake env lean Main.lean
 ```
 
-The script checked Lean `4.30.0` and Mathlib revision
-`c5ea00351c28e24afc9f0f84379aa41082b1188f`. The remote project retained the Mathlib checkout and
-compiled artifacts on the data disk. The complete command log is retained at
-`reports/check-build-v020.log` on the remote project.
+| Worker | Lean library build | Main check | Completion time (CST) |
+|---|---:|---:|---|
+| isolated worker A | exit 0 | exit 0 | 2026-12-22 09:40:21 |
+| isolated worker B | exit 0 | exit 0 | 2026-12-22 09:36:23 |
 
-## Results
+The first worker required a dependency-source synchronization because its system HTTPS helper
+could not load a compatible `libffi` symbol. The retry used the already pinned dependency
+sources and completed with exit code `0`; this was an environment repair, not a source change.
 
-- `latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build main.tex`: **PASS**.
-- The final LaTeX log has no undefined citations or references. It records only layout notices such
-  as overfull and underfull boxes.
-- `lake build HilbertTenth`: **PASS**.
-- `lake env lean Main.lean`: **PASS**.
-- The three `#print axioms` outputs list `propext`, `Classical.choice`, and `Quot.sound` for the
-  interface assembly theorems. This is an axiom report for the compiled Lean layer, not a proof of
+## Paper and Lean results
+
+- The paper was rebuilt from `paper/main.tex` with `latexmk` and the resulting PDF is
+  `paper/main.pdf`.
+- `lake build HilbertTenth` passed on both independent workers.
+- `lake env lean Main.lean` passed on both independent workers.
+- The printed axiom lists for the assembly declarations contain `propext`, `Classical.choice`,
+  and `Quot.sound`. This is an axiom report for the compiled interface layer; it does not prove
   the external arithmetic contracts.
 
-The final PDF is 28 pages, 475,147 bytes, and has SHA-256:
-
-```text
-cbf27a8cd90bf259c050b17e67d6630cefb07b7ab69a27b55a3cea5acdf392db  paper/main.pdf
-```
-
-The hash was recomputed after the final `.3` build and copied back to the release tree. Earlier
-reports contain hashes for different intermediate snapshots; they are historical and do not
-identify this release artifact.
+The final PDF is 28 pages, 474,886 bytes, and has SHA-256 `d47446148c4bfc179a231d8be6932cf20a558616587b9f074f7c2adc9055dfcf`. The archive and
+source hashes are in `SHA256SUMS` after the release tree is frozen. This report deliberately records no private machine names, usernames, IP addresses, or
+absolute paths.
 
 ## Scope of the evidence
 
-This evidence certifies the reproducible paper build and the Lean interface/assembly build for the
-source snapshot. It does not prove the external hypotheses `(H)`, `(S)`, `(T)`, effective curve
+The build certifies compilation of the released Lean source and reproducibility of the manuscript
+build. It does not prove the external hypotheses `(H)`, `(S)`, `(T)`, effective curve
 normalization, the labelled Selmer covering bridge, Mordell--Weil generation, genus-one torsor
-solubility, or effective `S`-unit algorithms. Those are stated as assumptions or supplied bridge
-contracts in the manuscript and the Lean source.
+solubility, or effective `S`-unit algorithms. Those inputs remain explicit in the manuscript and
+in the formalization audit.

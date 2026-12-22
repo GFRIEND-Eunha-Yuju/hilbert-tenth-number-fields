@@ -119,7 +119,7 @@ private theorem fixed_normalized (σ : K ≃ₐ[k] K) (hp : Prime g)
   have hi : Irreducible (MvPolynomial.map τ g) :=
     (MulEquiv.irreducible_iff (mapEquiv ι σ.toRingEquiv)).mpr hp.irreducible
   obtain ⟨a, _, rfl⟩ := isUnit_iff_eq_C_of_isReduced.mp
-    ((hi.isUnit_or_isUnit hu).resolve_left hp.not_isUnit)
+    ((hi.isUnit_or_isUnit hu).resolve_left hp.not_unit)
   rw [hu, mul_assoc] at he
   have hc : C a * MvPolynomial.map τ h = h := mul_left_cancel₀ hp.ne_zero he
   have hv : a * σ (eval y h) = eval y h := by
@@ -166,7 +166,7 @@ theorem singular_of_reducible (K : Type*) [Field K] [Algebra k K] [IsGalois k K]
   have huv : F = u * v := inj (by rw [map_mul, hu, hv, decomp])
   rcases hirr.isUnit_or_isUnit huv with h | h
   · have hP : IsUnit P := hu ▸ h.map (MvPolynomial.map φ)
-    exact (hp.not_isUnit (IsUnit.mul_iff.mp hP).1).elim
+    exact (hp.not_unit (IsUnit.mul_iff.mp hP).1).elim
   · have hQ : IsUnit Q := hv ▸ h.map (MvPolynomial.map φ)
     have huq : IsUnit q := (IsUnit.mul_iff.mp hQ).2
     apply False.elim

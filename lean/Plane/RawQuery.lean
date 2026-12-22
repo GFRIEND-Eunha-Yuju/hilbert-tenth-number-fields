@@ -63,7 +63,7 @@ private def plus (p q : QPoly) : QPoly :=
 private theorem plus_eq (p q : QPoly) : plus p q = p + q := by
   apply MvPolynomial.ext
   intro d
-  rw [AddMonoidAlgebra.coeff_add]
+  rw [MvPolynomial.coeff_add]
   rfl
 
 private instance : Std.Commutative plus := ⟨by intros; simp only [plus_eq, add_comm]⟩
@@ -85,7 +85,7 @@ private def times (p q : QPoly) : QPoly :=
 
 private theorem times_eq (p q : QPoly) : times p q = p * q := by
   have h (d e : Exponent) : (pack fun i ↦ d i + e i) = d + e := by ext; rfl
-  simp only [times, sumQ_eq, term_eq, h, ← monomial_mul_monomial, ← Finset.mul_sum,
+  simp only [times, sumQ_eq, term_eq, h, ← MvPolynomial.monomial_mul, ← Finset.mul_sum,
     ← Finset.sum_mul, ← MvPolynomial.as_sum]
 
 private instance : Std.Commutative times := ⟨by intros; simp only [times_eq, mul_comm]⟩
@@ -195,7 +195,7 @@ theorem queryTable_points (t : Finset ι) (s : ι → Finset (ℕ × ℕ)) (a : 
     {p : ℚ × ℚ | evalTable (queryTable t s a S c) p.1 p.2 = 0} =
       Clear.intPoints (Query.transform t (fun i ↦ Box.ofCoeffs (s i) (a i)) S c) := by
   ext p
-  rw [Set.mem_ofPred_eq, queryTable, eval_rows, transform_eq]
+  rw [Set.mem_setOf_eq, queryTable, eval_rows, transform_eq]
   rfl
 
 /-- Actual deletion (rather than just a substitution identity) requires avoidance.

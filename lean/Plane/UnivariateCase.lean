@@ -20,6 +20,8 @@ theorem value_eq (p : Polynomial ℤ) (x : ℚ) : value p x = aeval x p := rfl
 
 /-- Both signs are needed: the fraction-ring denominator need not be positive. -/
 def divisors (a : ℤ) : Finset ℤ :=
+  -- Use the computable integer order for interval enumeration.
+  letI : Preorder ℤ := Int.instLinearOrder.toPreorder
   (Finset.Icc (-(a.natAbs : ℤ)) (a.natAbs : ℤ)).filter fun n ↦ n ≠ 0 ∧ n ∣ a
 
 theorem mem_divisors {a n : ℤ} (ha : a ≠ 0) (hd : n ∣ a) : n ∈ divisors a := by
@@ -57,7 +59,7 @@ theorem root_mem_candidates {p : Polynomial ℤ} (hp : p ≠ 0) {x : ℚ}
   · exact Finset.mem_insert.mpr (.inl hx)
   refine Finset.mem_insert.mpr (.inr (Finset.mem_image.mpr
     ⟨(IsFractionRing.num ℤ x, (IsFractionRing.den ℤ x : ℤ)), Finset.mem_product.mpr ⟨?_, ?_⟩, ?_⟩))
-  · exact mem_divisors (trailingCoeff_ne_zero.mpr hp) (num_dvd_trailing hx hr)
+  · exact mem_divisors (trailingCoeff_nonzero_iff_nonzero.mpr hp) (num_dvd_trailing hx hr)
   · exact mem_divisors (leadingCoeff_ne_zero.mpr hp) (den_dvd_of_is_root hr)
   · exact IsFractionRing.mk'_num_den' ℤ x
 
@@ -158,7 +160,7 @@ theorem recover {F : Input} {i : Fin 2} (h : Along F i) {m : Fin 2 →₀ ℕ}
 
 /-- Compression preserves the support, with no duplicate exponents. -/
 def compress (F : Input) (i : Fin 2) (h : Along F i) : Polynomial ℤ :=
-  AddMonoidAlgebra.ofCoeff
+  Polynomial.ofFinsupp <| AddMonoidAlgebra.ofCoeff
     ⟨F.support.image (fun m ↦ m i), fun n ↦ F.coeff (axisExp i n), by
       intro n
       rw [← MvPolynomial.mem_support_iff, Finset.mem_image]

@@ -34,7 +34,7 @@ def decode (r : Table) : MvPolynomial (Fin 2) ℤ :=
       intro h
       by_contra hn
       apply h
-      refine Finset.sum_eq_zero fun a ha ↦ ite_eq_right ?_
+      refine Finset.sum_eq_zero fun a ha ↦ if_neg ?_
       exact fun he ↦ hn (Finset.mem_image.mpr ⟨a, ha, he⟩) }
 
 /-- Specification also for tables which are not already in canonical form. -/
@@ -85,7 +85,7 @@ def tablePoints (r : Table) : Set (ℚ × ℚ) := {p | evalTable r p.1 p.2 = 0}
 @[simp] theorem tablePoints_rows (p : MvPolynomial (Fin 2) ℤ) :
     tablePoints (rows p) = intPoints p := by
   ext q
-  simp only [tablePoints, intPoints, Set.mem_ofPred_eq, eval_rows]
+  simp only [tablePoints, intPoints, Set.mem_setOf_eq, eval_rows]
 
 variable {ι : Type*}
 

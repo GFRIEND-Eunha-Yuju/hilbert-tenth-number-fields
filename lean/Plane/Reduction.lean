@@ -30,7 +30,7 @@ theorem factor_iff (f : MvPolynomial (Fin 2) ℚ) (S : Finset ℚ) (c : ℚ)
   have survives : (points f).Infinite → (points (cut f S c)).Infinite := by
     intro hinf
     apply (cut_infinite_iff f S c havoid).mpr
-    apply (hinf.sdiff hfin).mono
+    apply (hinf.diff hfin).mono
     intro p hp
     exact ⟨hp.1, fun hs ↦ hp.2 ⟨hp.1, hs⟩⟩
   have detects : (points (cut f S c)).Nonempty → (points f).Infinite := by

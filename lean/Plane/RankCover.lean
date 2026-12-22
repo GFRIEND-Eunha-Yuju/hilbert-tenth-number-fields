@@ -48,7 +48,7 @@ private theorem killed_card (G : Type*) [AddCommGroup G] (hm : 0 < m) :
     have ht : x.val ∈ torsion ℤ G := by
       refine ⟨⟨(m : ℤ), mem_nonZeroDivisors_of_ne_zero (Int.natCast_ne_zero.mpr hm.ne')⟩, ?_⟩
       change (m : ℤ) • x.val = 0
-      simpa using hx
+      simp [hx]
     let y : torsion ℤ G := ⟨x.val, ht⟩
     have hy : m • y = 0 := hi (by rw [map_nsmul, map_zero]; exact hx)
     exact ⟨⟨y, hy⟩, rfl⟩
@@ -62,6 +62,11 @@ theorem index_eq (G : Type*) [AddCommGroup G] [AddGroup.FG G] (hm : 0 < m) :
   let : Module.Finite ℤ G := Module.Finite.iff_addGroup_fg.mpr inferInstance
   let T := torsion ℤ G
   let : Finite T := Module.finite_of_fg_torsion T torsion_isTorsion
+  letI : Module.Finite ℤ (G ⧸ T) := Module.Finite.quotient ℤ T
+  letI : Module.IsTorsionFree ℤ (G ⧸ T) :=
+    QuotientTorsion.instIsTorsionFree (R := ℤ) (M := G)
+  have hrank : Module.finrank ℤ (G ⧸ T) = Module.finrank ℤ G :=
+    congrArg Cardinal.toNat (rank_quotient_eq_of_le_torsion (show T ≤ torsion ℤ G from le_rfl))
   obtain ⟨s, hs⟩ := Module.projective_lifting_property T.mkQ LinearMap.id T.mkQ_surjective
   let e : (T × (G ⧸ T)) ≃+ G :=
     (lequivProdOfRightSplitExact T.injective_subtype
@@ -69,8 +74,7 @@ theorem index_eq (G : Type*) [AddCommGroup G] [AddGroup.FG G] (hm : 0 < m) :
   have hi := AddSubgroup.index_map_equiv (nsmulAddMonoidHom (α := T × (G ⧸ T)) m).range e
   rw [AddEquiv.map_range_nsmulAddMonoidHom, range_prod, AddSubgroup.index_prod,
     AddSubgroup.index_range (f := nsmulAddMonoidHom (α := T) m),
-    AddSubgroup.index_range_nsmul (G ⧸ T),
-    finrank_quotient_eq_of_le_torsion (show T ≤ torsion ℤ G from le_rfl)] at hi
+    AddSubgroup.index_range_nsmul (G ⧸ T), hrank] at hi
   exact hi.trans ((congrArg (· * m ^ Module.finrank ℤ G) (killed_card G hm)).trans
     (Nat.mul_comm _ _))
 

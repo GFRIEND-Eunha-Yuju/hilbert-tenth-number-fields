@@ -101,7 +101,7 @@ theorem A_iff (x v : ℚ) :
 theorem A_points :
     {p : ℚ × ℚ | p.1 * p.2 ^ 2 = (p.1 + 1) ^ 2 * (p.1 ^ 2 + 1)} = {(-1, 0)} := by
   ext ⟨x, v⟩
-  simp only [Set.mem_ofPred_eq, Set.mem_singleton_iff, Prod.mk.injEq, A_iff]
+  simp only [Set.mem_setOf_eq, Set.mem_singleton_iff, Prod.mk.injEq, A_iff]
 
 /-- The fibre of the chart above `(-1,0)` requires `t² = -2`. -/
 theorem A_no_lift : ¬ ∃ t : ℚ, (-1 : ℚ) * t ^ 2 = (-1 : ℚ) ^ 2 + 1 ∧ (-1 + 1) * t = 0 := by

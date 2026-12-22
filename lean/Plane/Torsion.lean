@@ -97,6 +97,6 @@ theorem B_eq_univ_of_finite [Finite X]
   apply Set.eq_univ_of_forall
   intro P
   let _ : Finite G := Finite.of_injective _ (horbit P).injective
-  exact (AddCommGroup.mem_torsion (φ P)).2 (isOfFinAddOrder_of_finite (φ P))
+  exact (AddCommGroup.mem_torsion G (φ P)).2 (isOfFinAddOrder_of_finite (φ P))
 
 end Plane.Torsion

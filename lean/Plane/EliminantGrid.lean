@@ -17,13 +17,13 @@ def zeros (F : Finset Poly) : Set Point :=
 
 /-- Both coordinate lists may overestimate the projections independently. -/
 def filterGrid (F : Finset Poly) (xs ys : Finset ℚ) : Finset Point :=
-  (xs.product ys).filter fun z ↦ ∀ f ∈ F, MvPolynomial.eval ![z.1, z.2] f = 0
+  (xs.product ys).filter fun z ↦ ∀ f ∈ F, Box.evalSparse f z.1 z.2 = 0
 
 theorem filterGrid_eq_zeros (F : Finset Poly) (xs ys : Finset ℚ)
     (h : ∀ z ∈ zeros F, z.1 ∈ xs ∧ z.2 ∈ ys) :
     (filterGrid F xs ys : Set Point) = zeros F := by
   ext z
-  rw [Finset.mem_coe, filterGrid, Finset.mem_filter]
+  simp only [Finset.mem_coe, filterGrid, Finset.mem_filter, Box.evalSparse_eq_eval]
   exact ⟨And.right, fun hz ↦ ⟨Finset.mem_product.mpr (h z hz), hz⟩⟩
 
 /-- Use the existing divisor-based rational-root procedure on each axis. -/
@@ -125,6 +125,7 @@ theorem isolated_eq_filterGrid (F : Finset Poly) (xs ys : Finset ℚ)
   apply congrArg some
   ext z
   rw [filterGrid, Finset.mem_filter, Finset.mem_filter]
+  simp only [Box.evalSparse_eq_eval]
   change (_ ∧ z ∈ points (sumSquares F)) ↔ (_ ∧ z ∈ zeros F)
   rw [points_sumSquares]
 
@@ -157,7 +158,10 @@ private theorem diagonal_elimination :
     let p : ℚ[X] := X ^ 2 - X
     (search F p p : Set Point) = zeros F := by
   intro x y F p
-  have hp : p ≠ 0 := Polynomial.X_pow_sub_X_ne_zero (by decide : 1 < 2)
+  have hp : p ≠ 0 := by
+    intro h
+    have hdeg := congrArg natDegree (sub_eq_zero.mp h)
+    simp at hdeg
   have h₁ : x - y ∈ Ideal.span (F : Set Poly) :=
     Ideal.subset_span (show x - y ∈ F from Finset.mem_insert_self _ _)
   have h₂ : x ^ 2 - x ∈ Ideal.span (F : Set Poly) :=

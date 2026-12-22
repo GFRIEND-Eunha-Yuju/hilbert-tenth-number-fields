@@ -56,7 +56,7 @@ theorem backward_forward (S : Finset ℚ) (c : ℚ) (p : ℚ × ℚ) (hp : p.1 �
 
 theorem mem_cut_iff (f : MvPolynomial (Fin 2) ℚ) (S : Finset ℚ) (c : ℚ) (p : ℚ × ℚ) :
     p ∈ points (cut f S c) ↔ forward S c p ∈ points f := by
-  simp only [points, Set.mem_ofPred_eq, eval_cut, forward]
+  simp only [points, Set.mem_setOf_eq, eval_cut, forward]
 
 theorem fst_notMem (f : MvPolynomial (Fin 2) ℚ) (S : Finset ℚ) (c : ℚ)
     (h : ∀ s ∈ S, eval ![s, c] f ≠ 0) {p : ℚ × ℚ} (hp : p ∈ points (cut f S c)) :
@@ -96,7 +96,7 @@ theorem cut_infinite_iff (f : MvPolynomial (Fin 2) ℚ) (S : Finset ℚ) (c : �
 
 theorem mem_prod_iff {ι : Type*} (t : Finset ι) (f : ι → MvPolynomial (Fin 2) ℚ)
     (p : ℚ × ℚ) : p ∈ points (∏ i ∈ t, f i) ↔ ∃ i ∈ t, p ∈ points (f i) := by
-  simp only [points, Set.mem_ofPred_eq, map_prod, Finset.prod_eq_zero_iff]
+  simp only [points, Set.mem_setOf_eq, map_prod, Finset.prod_eq_zero_iff]
 
 theorem prod_nonempty_iff {ι : Type*} (t : Finset ι) (f : ι → MvPolynomial (Fin 2) ℚ) :
     (points (∏ i ∈ t, f i)).Nonempty ↔ ∃ i ∈ t, (points (f i)).Nonempty := by
